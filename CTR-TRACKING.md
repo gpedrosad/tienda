@@ -2,6 +2,15 @@
 
 Registro de cambios hechos para ganar el clic. Las métricas «antes» salen del encargo (Search Console), no de un pull nuevo de este entorno.
 
+## 2026-11-29 — Lote 47: guía de medidas de mesa de centro
+
+GSC 28d (2026-11-01..2026-11-28) `/guias/medidas-mesa-de-centro`: 1 clic / 1115 impr / CTR 0.09 % / pos 8.9. Title → `Medidas Mesa de Centro y Altura Mesa Ratona | Guía`; meta nueva con largo/altura separados. Modelo claude-opus-5-5. Aplicado 2026-11-29. Medir 2026-12-13 (14 d).
+
+### Medición 14 d del lote del 2026-11-15 (antes 02/11–14/11, después 16/11–28/11; sin control, no causal)
+- `/collections/percheros`: 1/150 (0.67 %, pos 4.5) → 2/1151 (0.17 %, pos 3.5)
+- `/products/mesa-comedor-tripode-redonda`: 1/60 (1.67 %, pos 5.7) → 0/60 (0 %, pos 11.0)
+- `/guias/cotizar-muebles-a-medida`: 0/20 (0 %, pos 6.0) → 1/23 (4.35 %, pos 11.9)
+
 ## 2026-11-27 — Lote 46: CTR de la guía de medidas de mesa de comedor
 
 Search Console (último día 2026-11-26). 90d: 983 clics / 62.689 impr / CTR 1.57 % / pos 8.5. 7d (2026-11-20..2026-11-26): 130 clics / 10.319 impr / CTR 1.26 % / pos 7.7 vs prev7 (2026-11-13..2026-11-19): 111 clics / 9.043 impr / CTR 1.23 % / pos 7.7. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. Páginas cambiadas en los últimos 7 días (11-21, 11-23, 11-25, contenido 11-26) no se tocaron. Medir 2026-12-11 (14 d). Test Opus 11-08: 14 d medido el 2026-11-23; re-medición 28 d desde 2026-12-06.
