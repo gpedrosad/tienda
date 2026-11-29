@@ -2,10 +2,10 @@ import type { GuideConfig } from "@/lib/guides";
 
 export const medidasMesaCentroGuideConfig: GuideConfig = {
   canonicalPath: "/guias/medidas-mesa-de-centro",
-  updatedAt: "2026-11-21",
-  pageTitle: "Medidas Mesa de Centro: Cuánto Debe Medir y Qué Altura",
+  updatedAt: "2026-11-29",
+  pageTitle: "Medidas Mesa de Centro y Altura Mesa Ratona | Guía",
   pageDescription:
-    "¿Cuánto debe medir una mesa de centro o mesa ratona? El largo va entre la mitad y dos tercios del sofá; la altura, cerca de la del asiento.",
+    "¿Cuánto mide una mesa de centro o mesa ratona? Largo: entre la mitad y dos tercios del sofá. Altura: cerca de la del asiento. Incluye medidas del catálogo.",
   keywords: [
     "medidas mesa de centro",
     "medidas mesa ratona",
@@ -25,7 +25,7 @@ export const medidasMesaCentroGuideConfig: GuideConfig = {
     caption: "En estas fichas, Hairpin tiene 50 cm de fondo.",
   },
   heroImageAfterSection: 2,
-  updatedDate: "2026-10-17",
+  updatedDate: "2026-11-29",
   sections: [
     {
       title: "El largo respecto al sofá",

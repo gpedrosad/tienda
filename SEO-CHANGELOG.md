@@ -1,5 +1,14 @@
 # SEO Changelog — Idea Madera
 
+## 2026-11-29 — Lote 47: CTR de la guía de medidas de mesa de centro
+
+### `/guias/medidas-mesa-de-centro` (src/lib/centro-guide.ts)
+- GSC 28d (2026-11-01..2026-11-28): 1 clic / 1.115 impr / CTR 0,09 % / pos 8,9. Consultas: «medidas mesa de centro» pos 21,8; «altura mesa ratona» pos 8,8.
+- Title `Medidas Mesa de Centro: Cuánto Debe Medir y Qué Altura` → `Medidas Mesa de Centro y Altura Mesa Ratona | Guía`. Meta → «¿Cuánto mide una mesa de centro o mesa ratona? Largo: entre la mitad y dos tercios del sofá. Altura: cerca de la del asiento. Incluye medidas del catálogo.» (datos que ya estaban en la página). H1 igual. updatedAt/updatedDate → 2026-11-29.
+- Canibalización «mesa ratona»: /mesas-de-centro queda como primaria de compra; esta guía como primaria de medidas (el title lo marca como guía).
+- Modelo: claude-opus-5-5 (high). Medir 2026-12-13 (14 d).
+- No aplicado: `/mesas-de-centro` (editada 13/11, en recuperación).
+
 ## 2026-11-28 — Contenido nuevo: landing /mesas-de-comedor y boost de /puertas-a-medida
 
 ### `src/app/mesas-de-comedor/page.tsx` (nueva)
