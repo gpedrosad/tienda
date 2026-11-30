@@ -1,5 +1,25 @@
 # SEO Changelog — Idea Madera
 
+## 2026-11-30 — Contenido nuevo: refuerzo de /escaleras-de-madera (sin página nueva)
+
+### Nueva página: SKIP
+- No se creó ninguna URL. Todas las intenciones con demanda en puertas y peldaños ya tienen página: «puertas para dormitorios» (41 impr, p14,4) → `/puertas-interiores`; «peldaños para escaleras» (283 impr, p14,1) → `/peldanos-a-medida`; «cornisas de madera» (537 impr, p9,8) → `/molduras-a-medida`. Esas páginas están congeladas por tests CTR o cambios recientes y una página nueva canibalizaría.
+- «medidas de velador» ya se publicó el 26/11 (`/guias/medidas-velador`).
+- Watchlist: página de cornisas cuando termine el test de `/molduras-a-medida`.
+
+### `/escaleras-de-madera` (`escalerasMaderaLandingConfig` en `src/lib/peldanos-cluster.ts`)
+GSC 28 d (al 28/11): 957 impr, 10 clics, pos 9,1 (x8 vs ritmo previo). Sin cambios en pageTitle, pageDescription, h1, heroParagraph, eyebrow ni keywords (rutina CTR).
+- Nueva sección «Escalera con descanso de madera: cómo se piden las huellas»: medición por tramo, largo distinto por tramo, tablero del descanso no incluido salvo confirmación, qué enviar; enlace a `/guias/medidas-peldanos-escalera`. Queries: «escalera con descanso de madera» 44 impr p5,0; «escaleras con descanso de madera» 8 impr p4,6.
+- Nueva sección «Escalera interior o exterior»: misma huella, cambia terminación y exposición; especie (lenga austral o pino premium, secos en cámara) y terminación se confirman al cotizar; enlace a `/guias/elegir-madera-peldanos`. Queries: «escalera de madera interior» 6 impr p10,0; «escalera exterior de madera» 3 impr p15,3; «escalera de madera para casa» 3 impr p14,0.
+- Nueva sección «Escala, grada o escalerilla: cómo se llama cada cosa»: sinónimos chilenos, el taller fabrica la huella; escalerilla/escala de mano no es producto; graderías solo como caso a consultar. Queries: «escala de madera» 13 impr p8,0; «escala madera» 7 p6,1; «escalas de madera» 5 p7,0; «escalerilla de madera» 5 p2,8; «graderias de madera» 7 p11,4; «gradas de madera» 4 p48,0.
+- 4 FAQs nuevas (antes de «¿Envían las huellas a todo Chile?»): «¿Fabrican escaleras de madera a medida?» («escalera a medida» 5 p6,2; «fabrica de escaleras de madera» 4 p12,8; «escaleras de madera» 123 p10,9; «escalera de madera» 122 p10,3), «¿Qué necesito para cotizar una escalera con descanso?», «¿Sirven las huellas para una escalera exterior?», «¿Atienden escaleras de madera en Santiago u otras ciudades?» («fabrica de escaleras de madera en santiago de chile» 22 p31,5) — fabricación en Chillán y despacho a todo Chile, sin montaje ni oficina en Santiago.
+- updatedAt: 2026-11-10 → 2026-11-30 (lastmod del sitemap).
+
+### Enlaces
+- Sin cambios: la página ya está enlazada desde `/peldanos-a-medida`, `/guias`, el footer y las guías de peldaños (archivos congelados). Sitemap sin tocar (usa updatedAt).
+
+Medir: 2026-12-14 (14 d) y 2026-12-28 (28 d)
+
 ## 2026-11-29 — Lote 47: CTR de la guía de medidas de mesa de centro
 
 ### `/guias/medidas-mesa-de-centro` (src/lib/centro-guide.ts)
