@@ -418,7 +418,7 @@ export const peldanosConcretoLandingConfig: ServiceLandingConfig = {
 
 export const escalerasMaderaLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/escaleras-de-madera",
-  updatedAt: "2026-11-10",
+  updatedAt: "2026-11-30",
   breadcrumbLabel: "Escaleras de madera",
   breadcrumbParent: peldanosParent,
   pageTitle: "Escalera de Madera: Huellas a Medida | Idea Madera",
@@ -501,6 +501,44 @@ export const escalerasMaderaLandingConfig: ServiceLandingConfig = {
         "El montaje en obra sigue la misma regla. Fabricamos y despachamos desde Chillán a todo Chile. Quien instala la escalera es parte de la obra, salvo un acuerdo explícito en la cotización.",
       ],
     },
+    {
+      title: "Escalera con descanso de madera: cómo se piden las huellas",
+      paragraphs: [
+        "En una escalera con descanso, cada tramo se mide aparte. Las huellas del primer tramo pueden tener otro largo que las del segundo, y así las cotizamos: tramo por tramo, con su cantidad y sus medidas. El tablero del descanso no se asume incluido; solo entra si lo pides y lo confirmamos en la cotización.",
+        "Antes de escribirnos, anota los datos de cada tramo por separado y junta una foto o un plano de la escalera completa. [La guía de medidas](/guias/medidas-peldanos-escalera) explica cómo leer el largo y el fondo de la huella como referencia general.",
+      ],
+      bullets: [
+        "Cantidad de huellas de cada tramo",
+        "Largo y fondo de las huellas de cada tramo",
+        "Espesor de la tabla",
+        "Si quieres que evaluemos también el tablero del descanso",
+        "Foto o plano de la escalera",
+      ],
+    },
+    {
+      title: "Escalera interior o exterior",
+      paragraphs: [
+        "Para una escalera de madera interior o una escalera exterior de madera, la huella se fabrica igual: tabla maciza cortada a la medida que nos confirmas. Lo que cambia es la terminación y dónde queda la escalera: bajo techo o a la intemperie.",
+        "Si la escalera va a la intemperie, dilo al cotizar. La especie —lenga austral o pino premium, secos en cámara— y la terminación se confirman en la cotización con ese dato. [La guía de madera para peldaños](/guias/elegir-madera-peldanos) ordena esa decisión.",
+      ],
+      bullets: [
+        "Interior: dentro de la casa",
+        "Exterior bajo techo: indícalo al cotizar",
+        "A la intemperie: indícalo siempre al cotizar",
+      ],
+    },
+    {
+      title: "Escala, grada o escalerilla: cómo se llama cada cosa",
+      paragraphs: [
+        "En Chile se dice escala, escalera o grada, y a la pieza donde pisas le dicen peldaño, escalón o grada. Para cualquiera de esos nombres, lo que fabricamos es la huella de madera a medida.",
+        "Una escalerilla portátil o una escala de mano armada no es un producto del taller. Con las graderías la regla es la misma: si lo que necesitas son tablas de pisada a medida, cuéntanos el caso y te respondemos si corresponde cotizarlo.",
+      ],
+      bullets: [
+        "Escala, escalera o grada: la escalera completa",
+        "Peldaño, escalón o grada: la pieza donde pisas",
+        "Huella: la tabla horizontal que fabricamos",
+      ],
+    },
   ],
   stepsTitle: "Cómo encargar las huellas de tu escalera",
   steps: [
@@ -558,6 +596,26 @@ export const escalerasMaderaLandingConfig: ServiceLandingConfig = {
       question: "¿Hacen pasamanos o barandas de madera?",
       answer:
         "No es una línea de producto. Pasamanos y barandas no se asumen incluidos. Si los necesitas, consúltalo al cotizar: solo vale lo que confirmemos en la respuesta.",
+    },
+    {
+      question: "¿Fabrican escaleras de madera a medida?",
+      answer:
+        "Fabricamos la parte de madera donde pisas: las huellas, cortadas a medida en Chillán. La estructura, las zancas, el pasamanos y el montaje no forman parte del pedido, salvo un acuerdo explícito en la cotización.",
+    },
+    {
+      question: "¿Qué necesito para cotizar una escalera con descanso?",
+      answer:
+        "La cantidad de huellas de cada tramo, el largo y el fondo de cada tramo, el espesor y una foto o un plano. Si quieres que evaluemos el tablero del descanso, pídelo: no se asume incluido.",
+    },
+    {
+      question: "¿Sirven las huellas para una escalera exterior?",
+      answer:
+        "Se pueden cotizar. Cuéntanos que la escalera va al exterior y si queda bajo techo o a la intemperie: con ese dato definimos la madera y la terminación en la cotización. Solo vale lo que confirmemos en la respuesta.",
+    },
+    {
+      question: "¿Atienden escaleras de madera en Santiago u otras ciudades?",
+      answer:
+        "Fabricamos en Chillán y despachamos las huellas a todo Chile; el despacho se coordina según la comuna al cotizar. El montaje no está incluido: la instalación la resuelve la obra.",
     },
     {
       question: "¿Envían las huellas a todo Chile?",
