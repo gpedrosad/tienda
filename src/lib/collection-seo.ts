@@ -297,11 +297,11 @@ export const collectionSeoByHandle: Record<string, CollectionSeo> = {
     ],
   },
   sitiales: {
-    updatedAt: "2026-10-31",
+    updatedAt: "2026-12-01",
     h1: "Sitiales de madera",
-    metadataTitle: "Sitiales y Sillones de Madera | Living Chile",
+    metadataTitle: "Sitiales de Madera desde $459.990",
     description:
-      "Sitiales y sillones de madera para living, comedor y espacios de estar. Estructura sólida, fabricación chilena y cotización directa por WhatsApp.",
+      "Sitiales de madera desde $459.990: Sitial Hank en nogal o barniz negro, para living, sala de lectura u oficina. Fabricación chilena. Cotiza por WhatsApp.",
     intro:
       "Los sitiales de madera de este catálogo son el Sitial Hank Nogal y el Sitial Hank Negro, para living, comedor y espacios de estar. El Hank Nogal es de madera nogal, para living, hall o espacios de descanso, y el Hank Negro es un sillón individual de madera maciza con barniz negro, para living, sala de lectura, oficina o dormitorio principal. Para cotizar, revisa [muebles a medida](/muebles-a-medida) o la [mueblería en Chillán](/muebles-chillan).",
   },

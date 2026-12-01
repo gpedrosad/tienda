@@ -2,6 +2,29 @@
 
 Registro de cambios hechos para ganar el clic. Las métricas «antes» salen del encargo (Search Console), no de un pull nuevo de este entorno.
 
+## 2026-12-01 — Lote 48: CTR de la colección de sitiales
+
+Search Console (último día completo 2026-11-30). 90d: 1030 clics / 68.775 impr / CTR 1.5 % / pos 8.4. 7d (2026-11-24..2026-11-30): 126 clics / 12.089 impr / CTR 1.04 % / pos 7.8 vs prev7 (2026-11-17..2026-11-23): 126 clics / 9.311 impr / CTR 1.35 % / pos 7.7. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días ni las del test Opus 11-08 (medición 28 d el 2026-12-06). Medir 2026-12-15 (14 d).
+
+### `/collections/sitiales`
+
+Antes: 28d (2026-11-03..2026-11-30): 1 clics / 233 impr / CTR 0.43 % / pos 5.5; 7d 1/106 vs prev7 0/91. Consultas: «sitiales de madera» 0 clics/149 impr, pos 4.3; «sitial madera» 0 clics/28 impr, pos 4.2; «sitial de madera» 0 clics/11 impr, pos 4.6; «sitiales madera» 0 clics/4 impr, pos 6.2.
+Consulta objetivo: «sitiales de madera». Title `Sitiales y Sillones de Madera | Living Chile | Idea Madera` → `Sitiales de Madera desde $459.990 | Idea Madera`. Meta → «Sitiales de madera desde $459.990: Sitial Hank en nogal o barniz negro, para living, sala de lectura u oficina. Fabricación chilena. Cotiza por WhatsApp.». H1: igual. Motivo: «sitiales de madera» tiene 0 clics en 149 impresiones en posición 4,3 con el snippet sin cambios desde octubre; el nuevo title empieza con la consulta exacta, suma el precio real de products.ts y la meta nombra los dos modelos Hank.
+Modelo: claude-opus-5-5. Aplicado 2026-12-01. Medir 2026-12-15 (14 d).
+
+No aplicado: `/mesas-de-centro`: Se editó el 13/11 y los datos posteriores son pocos (0/131 vs 2/134 en 7d, diferencia no significativa). El title ya empieza con «Mesa Ratona de Madera para Living», que calza con «mesa ratona» y «mesas de living», y la meta ya incluye «ratonera» y los modelos. No hay una mejora clara y conviene evitar la rotación de snippets.
+
+### Mediciones (sin control, no causal)
+
+- L17 (11-17) `/products/velador-cubo`: 2026-11-03..2026-11-16 0/47 (CTR 0.0 %, pos 4.3) → 2026-11-18..2026-11-30 1/40 (CTR 2.5 %, pos 6.6)
+- L17 (11-17) `/guias/cuidado-muebles-madera`: 2026-11-03..2026-11-16 0/35 (CTR 0.0 %, pos 5.3) → 2026-11-18..2026-11-30 0/36 (CTR 0.0 %, pos 6.8)
+- L17 (11-17) `/products/mesa-comedor-cantabria`: 2026-11-03..2026-11-16 0/24 (CTR 0.0 %, pos 4.6) → 2026-11-18..2026-11-30 0/28 (CTR 0.0 %, pos 6.1)
+- L21 (11-21, parcial 10d) `/kit-pergola`: 2026-11-11..2026-11-20 8/653 (CTR 1.23 %, pos 7.0) → 2026-11-21..2026-11-30 19/939 (CTR 2.02 %, pos 7.2)
+- L21 (11-21, parcial 10d) `/guias/elegir-sillas-madera-comedor`: 2026-11-11..2026-11-20 0/310 (CTR 0.0 %, pos 8.2) → 2026-11-21..2026-11-30 3/410 (CTR 0.73 %, pos 9.6)
+
+Lectura: L17 se cierra (muestras chicas; solo praxias orofaciales empeoró de forma visible y se reintenta hoy). L21 es parcial (10 d) y se mide completo el 2026-12-05.
+
+
 ## 2026-11-29 — Lote 47: guía de medidas de mesa de centro
 
 GSC 28d (2026-11-01..2026-11-28) `/guias/medidas-mesa-de-centro`: 1 clic / 1115 impr / CTR 0.09 % / pos 8.9. Title → `Medidas Mesa de Centro y Altura Mesa Ratona | Guía`; meta nueva con largo/altura separados. Modelo claude-opus-5-5. Aplicado 2026-11-29. Medir 2026-12-13 (14 d).
