@@ -424,7 +424,7 @@ export const puertasExterioresLandingConfig: ServiceLandingConfig = {
 
 export const puertasCorrederasLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/puertas-correderas",
-  updatedAt: "2026-11-09",
+  updatedAt: "2026-12-02",
   breadcrumbItems: [
     { name: "Inicio", path: "/" },
     { name: "Puertas a medida", path: "/puertas-a-medida" },
@@ -438,6 +438,9 @@ export const puertasCorrederasLandingConfig: ServiceLandingConfig = {
     "puerta corredera madera y vidrio",
     "puerta corredera a medida",
     "puertas correderas chillán",
+    "puerta corredera de madera",
+    "puertas corredizas de madera",
+    "corredera de madera",
   ],
   eyebrow: "Puertas correderas",
   h1: "Puertas correderas de madera a medida en Chillán",
@@ -532,6 +535,28 @@ export const puertasCorrederasLandingConfig: ServiceLandingConfig = {
         "Si necesitas que coticemos el riel, dilo",
       ],
     },
+    {
+      title: "Puerta corredera o puerta de bisagras: cómo elegir",
+      paragraphs: [
+        "Una puerta corredera no necesita espacio de giro. La hoja no barre el piso de la pieza ni choca con muebles al abrir. Por eso suele pensarse para pasillos, piezas estrechas o rincones donde una hoja abatible estorba.",
+        "A cambio, la hoja corre hacia un costado del vano o dentro del muro, y eso hay que decirlo al medir. Anota el vano y también el espacio libre al lado, donde quedará la hoja abierta. Cómo se monta en tu caso se conversa en la cotización: no publicamos un sistema de corredera.",
+        "La puerta de bisagras sigue siendo la opción por defecto y está en [puertas interiores](/puertas-interiores). Si dudas entre las dos, envía una foto del vano con su entorno y lo revisamos contigo. Ninguna de las dos se presenta acá como puerta aislante: no prometemos aislación acústica ni térmica.",
+      ],
+    },
+    {
+      title: "Corredera de madera de interior: qué mirar antes de cotizar",
+      paragraphs: [
+        "Antes de escribir, revisa estos puntos. Hacen que la respuesta sea más directa. Cómo medir paso a paso está en la [guía de medidas y madera de puertas](/guias/medidas-y-madera-puertas).",
+        "Si la hoja lleva vidrio, revisa también [puertas de madera con vidrio](/puertas-de-madera-con-vidrio). El tipo de vidrio se confirma al cotizar.",
+      ],
+      bullets: [
+        "Espacio libre a un lado del vano, donde quedará la hoja abierta",
+        "Tipo de vano: muro o tabique",
+        "Si lleva vidrio (la referencia publicada es de madera y vidrio)",
+        "Terminación que buscas, con una foto si la tienes",
+        "Riel y herrajes se piden aparte: si los necesitas, dilo en el mensaje",
+      ],
+    },
   ],
   faqItems: [
     {
@@ -573,6 +598,26 @@ export const puertasCorrederasLandingConfig: ServiceLandingConfig = {
       question: "¿La puerta corredera viene como kit con riel?",
       answer:
         "No. No vendemos la foto como conjunto armado. El riel y el resto de herrajes no se asumen incluidos, igual que el marco y la instalación. Si necesitas que coticemos el riel, dilo.",
+    },
+    {
+      question: "¿Hacen puertas correderas a medida?",
+      answer:
+        "Sí. El taller fabrica la hoja corredera a la medida de tu vano, en Chillán. Envía alto, ancho y espesor, la comuna y una foto del vano o de tu referencia. Marco, riel, herrajes e instalación no se asumen incluidos.",
+    },
+    {
+      question: "¿Cuál es la diferencia entre puerta corredera y corrediza?",
+      answer:
+        "En el uso cotidiano son dos nombres para lo mismo: una puerta cuya hoja se desliza hacia un costado en vez de abrir con bisagras. Puedes escribirnos con cualquiera de los dos. Lo que importa para cotizar es el vano y el espacio libre al lado.",
+    },
+    {
+      question: "¿Sirve una puerta corredera para un dormitorio o un baño?",
+      answer:
+        "Como referencia, sí: la corredera publicada es de interior. Lo que se confirma es el vano y el espacio libre al lado, donde corre la hoja. No prometemos aislación acústica. Si la privacidad es importante para ti, coméntalo al cotizar.",
+    },
+    {
+      question: "¿Puedo cotizar solo la hoja de una puerta corredera?",
+      answer:
+        "Sí. Lo que se cotiza es la hoja. Riel, marco e instalación se confirman solo si los pides en el mismo mensaje.",
     },
   ],
   relatedLinks: relatedExcept("/puertas-correderas"),
