@@ -1,5 +1,45 @@
 # SEO Changelog — Idea Madera
 
+## 2026-12-02 — Contenido nuevo: boost de /puertas-correderas (sin página nueva)
+
+### Nueva página: SKIP
+- No se crea ninguna URL. La mayor demanda sin buena URL es «sillas de madera (para comedor)» (≈470 impr en 90 d, pos 24–45, hoy rankeando en `/collections/sillas`). Pero el catálogo tiene una sola silla de comedor (Milán Lenga; la Kentucky es de descanso y el sitio dice que no es de comedor). Una landing nueva sería delgada y canibalizaría `/collections/sillas` y la guía congelada `/guias/elegir-sillas-madera-comedor`.
+- Queda como oportunidad: optimizar `/collections/sillas` cuando haya más modelos de comedor.
+- Puertas y peldaños ya tienen URL por intención, todas congeladas:
+  - dormitorio → `/puertas-interiores`
+  - cornisas → `/molduras-a-medida`
+  - peldaños → `/peldanos-a-medida`
+
+### `/puertas-correderas` (`src/lib/door-landings.ts` → `puertasCorrederasLandingConfig`)
+- Contexto GSC 28 d: 614 impr, 9 clics, pos 8,8 (x8,2 vs ritmo previo).
+- Todas las queries de 90 d están en pos 6–14. Se expande el contenido para empujarlas al top 5.
+- Sin cambios en pageTitle, pageDescription, h1, canonicalPath ni heroParagraph.
+
+**2 extraSections nuevas** (al final, después de «Qué no viene en la foto»):
+- «Puerta corredera o puerta de bisagras: cómo elegir»:
+  - Comparación práctica sin cifras: sin espacio de giro, útil en pasillos o piezas estrechas.
+  - La hoja corre al costado o dentro del muro: hay que medir el vano y el espacio libre al lado.
+  - Enlace a [puertas interiores](/puertas-interiores) como opción por defecto.
+  - Sin prometer aislación acústica ni térmica y sin especificar sistemas de montaje.
+  - Foco: «puerta corredera» (38 impr, p13,9), «puertas correderas» (14, p13,2), «puertas interior correderas» (9, p11,1).
+- «Corredera de madera de interior: qué mirar antes de cotizar»:
+  - Bullets: espacio libre lateral, muro o tabique, vidrio, terminación, riel y herrajes aparte.
+  - Enlaces a `/guias/medidas-y-madera-puertas` y `/puertas-de-madera-con-vidrio`.
+  - Foco: «corredera de madera» (39, p10,2), «puerta corredera madera» (26, p8,4), «medidas puertas correderas interior» (2, p11,5).
+
+**4 FAQs nuevas**:
+- «¿Hacen puertas correderas a medida?» → «puertas correderas a medida» (11, p6,5) y «puerta corredera a medida» (10, p7,1).
+- «¿Cuál es la diferencia entre puerta corredera y corrediza?» → «puertas corredizas de madera» (30, p10,3) y «puerta corrediza de madera» (15, p11,5).
+- «¿Sirve una puerta corredera para un dormitorio o un baño?» → «puertas interior correderas» (9, p11,1).
+- «¿Puedo cotizar solo la hoja de una puerta corredera?» → refuerza que la hoja se cotiza sola y que riel, marco e instalación se confirman aparte.
+
+**Keywords y fecha**:
+- Keywords agregadas: «puerta corredera de madera» (20, p9,7), «puertas corredizas de madera» (30, p10,3), «corredera de madera» (39, p10,2).
+- `updatedAt`: 2026-11-09 → 2026-12-02.
+- No se editaron otros archivos. `relatedLinks` ya usa `relatedExcept`.
+
+Medir: 2026-12-16 (14 d) y 2026-12-30 (28 d)
+
 ## 2026-12-01 — Lote 48: CTR de la colección de sitiales
 
 Search Console (último día completo 2026-11-30). 90d: 1030 clics / 68.775 impr / CTR 1.5 % / pos 8.4. 7d (2026-11-24..2026-11-30): 126 clics / 12.089 impr / CTR 1.04 % / pos 7.8 vs prev7 (2026-11-17..2026-11-23): 126 clics / 9.311 impr / CTR 1.35 % / pos 7.7. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días ni las del test Opus 11-08 (medición 28 d el 2026-12-06). Medir 2026-12-15 (14 d).
