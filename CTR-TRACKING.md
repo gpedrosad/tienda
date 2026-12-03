@@ -2,6 +2,31 @@
 
 Registro de cambios hechos para ganar el clic. Las métricas «antes» salen del encargo (Search Console), no de un pull nuevo de este entorno.
 
+## 2026-12-03 — Lote 49: CTR de mesas ratonas y guía de medidas de velador
+
+Search Console (último día completo 2026-12-02). 90d: 1038 clics / 72.126 impr / CTR 1.44 % / pos 8.3. 7d (2026-11-26..2026-12-02): 123 clics / 12.440 impr / CTR 0.99 % / pos 7.8 vs prev7 (2026-11-19..2026-11-25): 129 clics / 10.013 impr / CTR 1.29 % / pos 7.7. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días ni las del test Opus 11-08 (medición 28 d el 2026-12-06). Medir 2026-12-17 (14 d).
+
+### `/mesas-de-centro`
+
+Antes: 28d (2026-11-05..2026-12-02): 2 clics / 510 impr / CTR 0.39 % / pos 5.3; 7d 0/117 vs prev7 2/135. Consultas: «mesa ratona» 0 clics/163 impr, pos 5.9; «mesas de living» 0 clics/24 impr, pos 2.0; «mesas para living» 0 clics/19 impr, pos 3.5; «mesas ratonas» 1 clics/16 impr, pos 3.0.
+Consulta objetivo: «mesa ratona». Title `Mesa Ratona de Madera para Living | Chillán` → `Mesa Ratona de Madera a Medida | Envío a todo Chile`. Meta → «Mesa ratona o ratonera de madera para living, a medida: Trípode, Roma, Ferrara y Hairpin, de 40-50 cm de alto. Envío a todo Chile. Cotiza por WhatsApp.». H1: igual. Motivo: Con 0/163 en «mesa ratona», el title cambia «Chillán» (local) por «a medida» y «envío a todo Chile», que le hablan a quien compra en cualquier región. La meta mantiene «ratonera», los modelos reales y los 40-50 cm, y suma envío y WhatsApp.
+Modelo: claude-opus-5-5. Aplicado 2026-12-03. Medir 2026-12-17 (14 d).
+
+### `/guias/medidas-velador`
+
+Antes: 28d (2026-11-05..2026-12-02): 1 clics / 555 impr / CTR 0.18 % / pos 6.7; 7d 1/555 vs prev7 0/0. Consultas: «medidas velador» 0 clics/41 impr, pos 30.9; «medidas de un velador de cama» 0 clics/20 impr, pos 5.7; «altura de velador» 0 clics/16 impr, pos 5.2; «altura de veladores de cama» 0 clics/13 impr, pos 3.2.
+Consulta objetivo: «altura de veladores de cama». Title `Medidas de Velador: Qué Altura Debe Tener y Cuánto Mide` → `Altura de Velador de Cama y Medidas: Cuánto Mide`. Meta → «¿Cuánto mide un velador de cama? La altura se compara con tu colchón; el ancho y el fondo, con el espacio. Ej.: Lenga Austral, 55 × 38 × 46 cm (referencia).». H1: igual. Motivo: La mayoría de las impresiones en top 5 son de «altura (de) velador (de) cama» y «cuanto mide un velador de cama», así que el title parte con esa frase exacta. La meta abre con la pregunta tal como se busca y agrega una medida real del catálogo como ejemplo concreto.
+Modelo: claude-opus-5-5. Aplicado 2026-12-03. Medir 2026-12-17 (14 d).
+
+### Mediciones (sin control, no causal)
+
+- L42 tienda #40 (11-19; 7 d hasta el re-cambio del 27/11) `/guias/medidas-mesa-comedor`: 2026-11-12..2026-11-18 5/1237 (CTR 0.4 %, pos 6.8) → 2026-11-20..2026-11-26 1/1181 (CTR 0.08 %, pos 8.1)
+- L21 (11-21, parcial 12d) `/kit-pergola`: 2026-11-09..2026-11-20 10/807 (CTR 1.24 %, pos 7.1) → 2026-11-21..2026-12-02 25/1192 (CTR 2.1 %, pos 7.3)
+- L21 (11-21, parcial 12d) `/guias/elegir-sillas-madera-comedor`: 2026-11-09..2026-11-20 0/349 (CTR 0.0 %, pos 8.4) → 2026-11-21..2026-12-02 3/465 (CTR 0.65 %, pos 9.5)
+
+Lectura: L21 sigue parcial (12 d); la medición completa es el 2026-12-05. L42 (medidas-mesa-comedor) empeoró en los 7 d previos al re-cambio del 27/11; el reintento se mide el 2026-12-11.
+
+
 ## 2026-12-01 — Lote 48: CTR de la colección de sitiales
 
 Search Console (último día completo 2026-11-30). 90d: 1030 clics / 68.775 impr / CTR 1.5 % / pos 8.4. 7d (2026-11-24..2026-11-30): 126 clics / 12.089 impr / CTR 1.04 % / pos 7.8 vs prev7 (2026-11-17..2026-11-23): 126 clics / 9.311 impr / CTR 1.35 % / pos 7.7. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días ni las del test Opus 11-08 (medición 28 d el 2026-12-06). Medir 2026-12-15 (14 d).

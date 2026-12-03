@@ -18,9 +18,9 @@ import {
 import { buildWhatsAppUrl, getProductPath } from "@/lib/whatsapp";
 
 const canonicalPath = "/mesas-de-centro";
-const pageTitle = "Mesa Ratona de Madera para Living | Chillán";
+const pageTitle = "Mesa Ratona de Madera a Medida | Envío a todo Chile";
 const pageDescription =
-  "Mesa ratona o ratonera de madera para living, altura 40-50 cm ideal para sofá: Trípode, Roma, Ferrara, Hairpin. Fabricación en Chile. Cotiza por WhatsApp.";
+  "Mesa ratona o ratonera de madera para living, a medida: Trípode, Roma, Ferrara y Hairpin, de 40-50 cm de alto. Envío a todo Chile. Cotiza por WhatsApp.";
 
 const MESA_CENTRO_IDS = [
   "set-mesas-centro-nido-cruz",
