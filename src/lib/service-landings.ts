@@ -1645,7 +1645,7 @@ export const mueblesChillanLandingConfig: ServiceLandingConfig = {
 
 export const mueblesAMedidaLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/muebles-a-medida",
-  updatedAt: "2026-10-24",
+  updatedAt: "2026-12-04",
   pageTitle: "Muebles a Medida en Madera | Fabricación Chile",
   pageDescription:
     "Muebles de madera a medida en Chile: cubiertas, puertas, peldaños, molduras y cocinas personalizadas. Cotiza tu proyecto por WhatsApp con envío nacional.",
@@ -1795,6 +1795,11 @@ export const mueblesAMedidaLandingConfig: ServiceLandingConfig = {
       href: "/guias/cotizar-muebles-a-medida",
       title: "Cómo cotizar a medida",
       description: "Guía para cotizar proyectos personalizados por WhatsApp.",
+    },
+    {
+      href: "/guias/madera-para-muebles",
+      title: "Madera para muebles",
+      description: "Cómo elegir entre lenga austral y pino premium según el uso.",
     },
     {
       href: "/cubiertas-a-medida",
