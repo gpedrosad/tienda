@@ -244,7 +244,7 @@ export const puertasInterioresLandingConfig: ServiceLandingConfig = {
 
 export const puertasExterioresLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/puertas-exteriores",
-  updatedAt: "2026-11-03",
+  updatedAt: "2026-12-04",
   breadcrumbItems: [
     { name: "Inicio", path: "/" },
     { name: "Puertas a medida", path: "/puertas-a-medida" },
@@ -259,6 +259,9 @@ export const puertasExterioresLandingConfig: ServiceLandingConfig = {
     "puerta principal a medida",
     "puertas de entrada chillán",
     "puerta exterior madera a medida",
+    "puertas dobles de madera",
+    "puerta doble de madera",
+    "puerta de madera exterior",
   ],
   eyebrow: "Puertas de entrada",
   h1: "Puertas de entrada de madera a medida en Chillán",
@@ -364,6 +367,22 @@ export const puertasExterioresLandingConfig: ServiceLandingConfig = {
         "El criterio para elegir madera, sin inventar una especie, está en la [guía de medidas y madera](/guias/medidas-y-madera-puertas) y en [puertas de madera nativa](/puertas-madera-nativa). Otros muebles del mismo proyecto se cotizan en [muebles a medida](/muebles-a-medida).",
       ],
     },
+    {
+      title: "Puertas dobles de madera para la entrada",
+      paragraphs: [
+        "Las referencias publicadas en esta página son puertas dobles de madera: una en fachada con vidrios, otra en un muro de piedra y otra con montante y dintel. Una puerta doble se piensa cuando el vano es ancho o cuando la entrada principal pide más presencia que una hoja simple. No publicamos un ancho mínimo: lo define tu vano.",
+        "Cada hoja se fabrica a la medida del vano. Para cotizar una puerta doble hoja, manda el alto y el ancho total del vano, en centímetros, y una foto de la fachada o de la entrada.",
+        "Si buscas una puerta doble de madera con vidrio, hay referencias en [puertas de madera con vidrio](/puertas-de-madera-con-vidrio); el tipo de vidrio se confirma si tu diseño lo pide. Marco, herrajes e instalación se confirman aparte: no se asumen incluidos.",
+      ],
+    },
+    {
+      title: "Puertas de madera exterior: qué cambia frente a una interior",
+      paragraphs: [
+        "Una puerta de madera exterior queda en la fachada; una interior, entre ambientes. Esa diferencia cambia la elección de la madera y del acabado. Publicamos madera nativa seca en cámara, y la especie se confirma al cotizar según el uso exterior.",
+        "La orientación también cuenta: si la entrada recibe lluvia o sol directo, o si está protegida bajo un alero, cuéntalo al cotizar. No prometemos resistencia a la intemperie sin ver el caso, y el acabado de una puerta exterior necesita mantención con el tiempo; te orientamos en la respuesta.",
+        "Si la puerta es para un dormitorio, baño o cocina, revisa [puertas interiores](/puertas-interiores). Las medidas habituales y el criterio de madera están en la [guía de medidas y madera de puertas](/guias/medidas-y-madera-puertas). Fabricamos la hoja en nuestro taller de Chillán y coordinamos el despacho a tu comuna; el costo de envío se indica al cotizar.",
+      ],
+    },
   ],
   faqItems: [
     {
@@ -405,6 +424,26 @@ export const puertasExterioresLandingConfig: ServiceLandingConfig = {
       question: "¿La puerta de entrada puede llevar vidrio?",
       answer:
         "Hay referencias con vidrio. No publicamos un tipo de vidrio: se confirma si tu diseño lo pide. Las fotos son obras, no modelos a la venta.",
+    },
+    {
+      question: "¿Fabrican puertas dobles de madera?",
+      answer:
+        "Sí. Las referencias publicadas de puertas de entrada son hojas dobles: en fachada, en un muro de piedra y con montante. Se cotiza con las medidas del vano y una foto. Marco, herrajes e instalación no se asumen incluidos.",
+    },
+    {
+      question: "¿Qué madera conviene para una puerta exterior?",
+      answer:
+        "Madera nativa seca en cámara. La especie y el acabado se confirman al cotizar según el uso exterior: si la puerta recibe lluvia o sol directo, cuéntalo en el mensaje.",
+    },
+    {
+      question: "¿Hacen puertas de madera en Chillán?",
+      answer:
+        "Sí. Nuestro taller está en Chillán y fabrica desde 1993. Cotizas por WhatsApp con las medidas y una foto del vano. Coordinamos el despacho a todo Chile y el costo de envío se indica al cotizar.",
+    },
+    {
+      question: "¿Qué medidas mando para cotizar una puerta de entrada?",
+      answer:
+        "Alto y ancho del vano en centímetros, el espesor si lo tienes, si es de una o dos hojas, una foto de la fachada o del vano y tu comuna. Más detalle en la guía de medidas y madera de puertas.",
     },
   ],
   relatedLinks: relatedExcept("/puertas-exteriores"),

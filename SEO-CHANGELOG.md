@@ -1,5 +1,24 @@
 # SEO Changelog — Idea Madera
 
+## 2026-12-04 — Contenido nuevo: guía de madera para muebles y refuerzo de /puertas-exteriores
+
+### `/guias/madera-para-muebles` (nueva)
+- Archivo `src/lib/madera-muebles-guide.ts` (`maderaMueblesGuideConfig`), patrón de `velador-guide.ts`, sin heroImage.
+- Motivo (GSC 90 d, fin 2026-12-02): «madera para muebles» 60 impr, pos 26, y «madera para mesa» 19 impr, pos 32, rankean solo con la home (transaccional). En 28 d «madera para muebles» ya suma 27 impr. No existía una guía general para elegir la madera de un mueble.
+- Contenido: criterios (uso, peso, terminación, interior/exterior); lenga austral y pino premium secos en cámara con tabla sin cifras; sección «Madera para mesa»; dormitorio y living con ejemplos reales del catálogo (Velador Lenga Austral, Velador Cubo, Repisa J60 Small, Sitial Hank Nogal); terminación, cuidado y datos para cotizar. 6 FAQs basadas en las queries.
+- Anticanibalización: escaleras, mesones y puertas solo con una frase y enlace a `/guias/elegir-madera-peldanos`, `/guias/madera-para-meson-quincho`, `/guias/medidas-y-madera-puertas` y `/puertas-madera-nativa`.
+- Enlazado interno: la guía se enlaza desde el índice `/guias` y desde `/muebles-a-medida`, y se incluye en el sitemap.
+- Cableado (Grok Bot): `src/app/guias/madera-para-muebles/page.tsx` (GuidePage), tarjeta «Madera» en `src/app/guias/page.tsx`, `maderaMueblesGuideConfig` en `datedConfigs` y `/guias` → 2026-12-04 en `content-updated-at.ts`, relatedLink en `mueblesAMedidaLandingConfig` (updatedAt 2026-12-04). El sitemap la toma del directorio `src/app/guias/`.
+
+### `/puertas-exteriores` (boost)
+- Motivo (GSC 28 d): 581 impr, 14 clics, pos 8,0 (x10 vs ritmo previo). Queries 90 d: «puertas dobles de madera» 19 impr p10,1; «puertas chillan» 17 p11,2; «puerta doble de madera» 12 p9,5; «puerta de madera exterior» 11 p28; «puerta doble» 11 p7,7; «puertas dobles» 10 p10; «puerta madera exterior» 9 p16,4; «puerta de entrada» 8 p8,6; «puerta doble hoja» 5 p9,2; «puertas dobles de madera exterior» 4 p9,8; «puerta doble de madera con vidrio» 2 p8.
+- 2 secciones nuevas en `extraSections`: «Puertas dobles de madera para la entrada» y «Puertas de madera exterior: qué cambia frente a una interior» (madera nativa seca en cámara, especie al cotizar, orientación lluvia/sol, sin prometer resistencia; taller en Chillán y despacho coordinado).
+- 4 FAQs nuevas: puertas dobles, madera para puerta exterior, puertas en Chillán, medidas para cotizar puerta de entrada.
+- Keywords: «puertas dobles de madera», «puerta doble de madera», «puerta de madera exterior». `updatedAt` 2026-11-03 → 2026-12-04.
+- Sin cambios en pageTitle, pageDescription, h1, heroParagraph, breadcrumbs ni fotos.
+
+Medir: 2026-12-18 (14 d) y 2027-01-01 (28 d)
+
 ## 2026-12-03 — Lote 49: CTR de mesas ratonas y guía de medidas de velador
 
 Search Console (último día completo 2026-12-02). 90d: 1038 clics / 72.126 impr / CTR 1.44 % / pos 8.3. 7d (2026-11-26..2026-12-02): 123 clics / 12.440 impr / CTR 0.99 % / pos 7.8 vs prev7 (2026-11-19..2026-11-25): 129 clics / 10.013 impr / CTR 1.29 % / pos 7.7. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días ni las del test Opus 11-08 (medición 28 d el 2026-12-06). Medir 2026-12-17 (14 d).

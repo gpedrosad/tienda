@@ -102,6 +102,12 @@ const guides = [
       "Altura respecto al colchón, ancho y fondo según el espacio junto a la cama, y las medidas del Velador Cubo y Lenga Austral.",
     href: "/guias/medidas-velador",
     category: "Dormitorio",
+  },  {
+    title: "Madera para muebles: cuál elegir según el uso",
+    description:
+      "Qué mirar al elegir la madera de un mueble: uso, peso y terminación, lenga austral o pino premium, y madera para mesa, dormitorio y living.",
+    href: "/guias/madera-para-muebles",
+    category: "Madera",
   },
 ];
 
