@@ -70,15 +70,15 @@ const tallerFamiliar = {
 
 export const puertasInterioresLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/puertas-interiores",
-  updatedAt: "2026-11-13",
+  updatedAt: "2026-12-05",
   breadcrumbItems: [
     { name: "Inicio", path: "/" },
     { name: "Puertas a medida", path: "/puertas-a-medida" },
     { name: "Puertas interiores", path: "/puertas-interiores" },
   ],
-  pageTitle: "Puertas Interiores de Madera a Medida para Dormitorio",
+  pageTitle: "Puertas Interiores de Madera a Medida: Dormitorio y Baño",
   pageDescription:
-    "Puertas interiores de madera a medida para dormitorio, baño o cocina, en Chillán. Cotiza la hoja por WhatsApp con alto, ancho y foto. Envío a todo Chile.",
+    "Puerta interior de madera a medida para dormitorio, habitación o baño, hecha en Chillán. Cotiza por WhatsApp con alto, ancho y foto. Envío a todo Chile.",
   keywords: [
     "puertas interiores de madera",
     "puertas interiores a medida",

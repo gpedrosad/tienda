@@ -180,15 +180,15 @@ export const puertasVidrioLandingConfig: ServiceLandingConfig = {
 
 export const puertasLocalesLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/puertas-para-locales",
-  updatedAt: "2026-10-29",
+  updatedAt: "2026-12-05",
   breadcrumbItems: [
     { name: "Inicio", path: "/" },
     { name: "Puertas a medida", path: "/puertas-a-medida" },
     { name: "Puertas para locales", path: "/puertas-para-locales" },
   ],
-  pageTitle: "Puertas de Madera para Locales | Chillán",
+  pageTitle: "Puertas de Madera para Negocio, Local u Oficina | Chillán",
   pageDescription:
-    "Puertas de madera a medida para local, oficina o bodega en Chillán. Cotiza la hoja por WhatsApp con el vano. Marco y herrajes aparte.",
+    "Puerta de madera a medida para negocio, local, oficina o bodega. Cotiza la hoja por WhatsApp con el vano. Marco y herrajes aparte. Taller en Chillán.",
   keywords: [
     "puertas de madera para local",
     "puertas de madera para negocio",
