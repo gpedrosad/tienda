@@ -2,6 +2,30 @@
 
 Registro de cambios hechos para ganar el clic. Las métricas «antes» salen del encargo (Search Console), no de un pull nuevo de este entorno.
 
+## 2026-12-05 — Lote 50: CTR de puertas interiores y puertas para locales
+
+Search Console (último día completo 2026-12-04). 90d: 1066 clics / 75.156 impr / CTR 1.42 % / pos 8.3. 7d (2026-11-28..2026-12-04): 126 clics / 12.723 impr / CTR 0.99 % / pos 8.0 vs prev7 (2026-11-21..2026-11-27): 126 clics / 10.718 impr / CTR 1.18 % / pos 7.7. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días ni las del test Opus 11-08 (medición 28 d el 2026-12-06). Medir 2026-12-19 (14 d).
+
+### `/puertas-interiores`
+
+Antes: 28d (2026-11-07..2026-12-04): 7 clics / 1136 impr / CTR 0.62 % / pos 11.4; 7d 4/417 vs prev7 2/253. Consultas: «puerta interior» 1 clics/77 impr, pos 12.4; «puertas interiores» 0 clics/43 impr, pos 13.8; «puerta de interior» 0 clics/31 impr, pos 18.4; «puerta dormitorio» 0 clics/29 impr, pos 17.9.
+Consulta objetivo: «puerta interior». Title `Puertas Interiores de Madera a Medida para Dormitorio` → `Puertas Interiores de Madera a Medida: Dormitorio y Baño`. Meta → «Puerta interior de madera a medida para dormitorio, habitación o baño, hecha en Chillán. Cotiza por WhatsApp con alto, ancho y foto. Envío a todo Chile.». H1: igual. Motivo: El title suma «baño» («puerta interior baño») sin perder dormitorio ni madera. La meta abre con «puerta interior» literal y agrega «habitación» («puerta habitacion»).
+Modelo: claude-opus-5-5. Aplicado 2026-12-05. Medir 2026-12-19 (14 d).
+
+### `/puertas-para-locales`
+
+Antes: 28d (2026-11-07..2026-12-04): 0 clics / 202 impr / CTR 0.00 % / pos 6.4; 7d 0/53 vs prev7 0/60. Consultas: «puerta de negocio» 0 clics/5 impr, pos 7.4; «fabricacion e instalacion de puertas de madera» 0 clics/4 impr, pos 11.8; «puertas para negocio» 0 clics/4 impr, pos 26.8; «puerta para negocio» 0 clics/3 impr, pos 10.0.
+Consulta objetivo: «puerta de negocio». Title `Puertas de Madera para Locales | Chillán` → `Puertas de Madera para Negocio, Local u Oficina | Chillán`. Meta → «Puerta de madera a medida para negocio, local, oficina o bodega. Cotiza la hoja por WhatsApp con el vano. Marco y herrajes aparte. Taller en Chillán.». H1: igual. Motivo: En posición 6,4 tiene 0 clics. El title no usaba «negocio» ni «oficina», que son las consultas reales. La meta las nombra todas (negocio, local, oficina, bodega) y mantiene «Marco y herrajes aparte».
+Modelo: claude-opus-5-5. Aplicado 2026-12-05. Medir 2026-12-19 (14 d).
+
+### Mediciones (sin control, no causal)
+
+- L21 (11-21, completa 14d) `/kit-pergola`: 2026-11-07..2026-11-20 12/941 (CTR 1.28 %, pos 7.1) → 2026-11-21..2026-12-04 32/1398 (CTR 2.29 %, pos 7.4)
+- L21 (11-21, completa 14d) `/guias/elegir-sillas-madera-comedor`: 2026-11-07..2026-11-20 0/380 (CTR 0.0 %, pos 8.5) → 2026-11-21..2026-12-04 3/523 (CTR 0.57 %, pos 9.5)
+
+Lectura: L21 cerrada (14 d completos). Mejoró o se mantiene: kit-pergola, elegir-sillas, cada-cuanto-ir-al-psicologo (se dejan). Sin mejora o peor: dislexia-vs-dislalia (0,07 → 0,12 %, sigue muy bajo), dislalia-vs-disartria (0,23 → 0 %) y cuanto-cobra-un-psicologo (0,42 → 0,18 %): reintento hoy con Opus 5.5. agendapp-vs-agendapro 0 → 0 con caída de posición (7,9 → 11,4): problema de posición, no se reintenta snippet.
+
+
 ## 2026-12-03 — Lote 49: CTR de mesas ratonas y guía de medidas de velador
 
 Search Console (último día completo 2026-12-02). 90d: 1038 clics / 72.126 impr / CTR 1.44 % / pos 8.3. 7d (2026-11-26..2026-12-02): 123 clics / 12.440 impr / CTR 0.99 % / pos 7.8 vs prev7 (2026-11-19..2026-11-25): 129 clics / 10.013 impr / CTR 1.29 % / pos 7.7. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días ni las del test Opus 11-08 (medición 28 d el 2026-12-06). Medir 2026-12-17 (14 d).
