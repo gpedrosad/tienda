@@ -184,7 +184,7 @@ export const medidasPeldanosGuideConfig: GuideConfig = {
 
 export const elegirMaderaPeldanosGuideConfig: GuideConfig = {
   canonicalPath: "/guias/elegir-madera-peldanos",
-  updatedAt: "2026-10-27",
+  updatedAt: "2026-12-06",
   pageTitle: "Cómo Elegir Madera para Peldaños | Idea Madera",
   pageDescription:
     "Criterios para peldaños: tránsito, espesor y terminación. Lenga austral o pino premium se confirman al cotizar. Escríbenos por WhatsApp.",
@@ -208,7 +208,7 @@ export const elegirMaderaPeldanosGuideConfig: GuideConfig = {
       "En las fotos del taller hay peldaños gruesos de madera maciza y tablas más delgadas recién cepilladas: son referencias de fabricación, no dos modelos con nombre.",
   },
   heroImageAfterSection: 0,
-  updatedDate: "2026-10-17",
+  updatedDate: "2026-12-06",
   serviceName: "Asesoría y fabricación de peldaños de madera",
   serviceType: "Huellas de madera maciza a medida",
   sections: [
@@ -246,6 +246,33 @@ export const elegirMaderaPeldanosGuideConfig: GuideConfig = {
       content: [
         "Las escaleras de las fotos son de interior, con huella barnizada. Esta guía está pensada para ese uso. Una escalera a la intemperie pide otra conversación: no prometemos resistencia al sol o a la lluvia sin conocer el proyecto, el mismo criterio que usamos cuando una cubierta queda expuesta.",
         "El pasamanos no ayuda a elegir la madera de la huella, y además no es una línea del taller. Si lo estás buscando junto con la escalera, míralo en [escaleras de madera](/escaleras-de-madera): ahí queda dicho que la baranda no se asume incluida.",
+      ],
+    },
+    {
+      title: "Madera para escaleras interiores: qué pesa más en la decisión",
+      content: [
+        "Al elegir madera para escaleras de una casa, el primer criterio es cuánto se usa. La escalera principal se pisa todos los días. Un tramo secundario se usa de vez en cuando. No es lo mismo pedir madera para escalera interior de paso diario que para un tramo de poco uso, así que dinos cuál es tu caso antes de hablar de especies.",
+        "El segundo criterio es la terminación. Si quieres el peldaño claro u oscuro, la madera y el acabado se definen juntos. Entre lenga austral y pino premium no hay una mejor en abstracto. Pesa más lo que buscas para tu escalera que una lista cerrada.",
+        "El tercero es el espesor y quién instala. La madera para peldaños de escalera se corta al grosor que definas con la persona que va a montar las huellas, sobre todo si van sobre una escalera que ya existe. Con el tránsito, la terminación y el espesor, la especie se confirma al cotizar.",
+      ],
+    },
+    {
+      title: "¿Sirve cualquier tabla o tablón como peldaño?",
+      content: [
+        "Una tabla o un tablón de uso general se vende para muchos destinos. No está pensado como peldaño ni viene cortado a la medida de tu huella. Si estás buscando tablones de madera para escalera, conviene partir por las medidas de tu proyecto y no por una pieza estándar.",
+        "En el taller fabricamos la huella de madera maciza a medida, con el largo, el fondo y el espesor que nos indiques. Puedes ver cómo pedirla en [peldaños a medida](/peldanos-a-medida).",
+      ],
+    },
+    {
+      title: "Según el tipo de escalera",
+      content: [
+        "Si ya sabes qué escalera tienes o cuál quieres, estas páginas ordenan el pedido según el caso.",
+      ],
+      bullets: [
+        "Escalera completa de madera: [escaleras de madera](/escaleras-de-madera).",
+        "Huellas de madera sobre una escalera de concreto: [peldaños sobre escalera de concreto](/peldanos-escalera-concreto).",
+        "Peldaños flotantes: [peldaños flotantes](/peldanos-flotantes).",
+        "Huella y contrahuella antes de cotizar: [guía de medidas](/guias/medidas-peldanos-escalera).",
       ],
     },
     {
@@ -293,6 +320,21 @@ export const elegirMaderaPeldanosGuideConfig: GuideConfig = {
       question: "¿La madera incluye el pasamanos?",
       answer:
         "No. Elegir la madera de la huella no incluye pasamanos ni baranda. Esas piezas no son una línea de producto del taller.",
+    },
+    {
+      question: "¿Cuál es la mejor madera para escaleras interiores?",
+      answer:
+        "No hay una sola. En el taller trabajamos lenga austral y pino premium, secos en cámara. Cuál conviene depende del tránsito de tu escalera y de la terminación que buscas, y se confirma al cotizar.",
+    },
+    {
+      question: "¿Puedo poner peldaños de madera sobre una escalera de concreto?",
+      answer:
+        "Sí. Lo explicamos en [peldaños sobre escalera de concreto](/peldanos-escalera-concreto). Ten en cuenta que el espesor de la madera suma altura, así que defínelo con quien instala antes de cotizar.",
+    },
+    {
+      question: "¿Sirve una tabla o tablón cualquiera como peldaño?",
+      answer:
+        "Una tabla de uso general no está pensada como peldaño. En el taller la huella se fabrica de madera maciza, a la medida de tu escalera. Puedes cotizarla en [peldaños a medida](/peldanos-a-medida).",
     },
   ],
   relatedLinks: [

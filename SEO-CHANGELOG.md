@@ -1,5 +1,41 @@
 # SEO Changelog — Idea Madera
 
+## 2026-12-06 — Contenido nuevo: boost de /guias/elegir-madera-peldanos
+
+Hoy no se crea una página nueva: el único hueco con demanda («puerta(s) de dormitorio», ~196 impr en 90 d, pos 14–21) cae en `/puertas-interiores`, en test de CTR desde el 05/12. Se refuerza la guía que ya gana impresiones para la intención «madera para escalera(s)». Esa intención hoy está repartida con /peldanos-a-medida y /escaleras-de-madera.
+
+### `/guias/elegir-madera-peldanos`
+
+- **Datos de la página en GSC (28 d):** 346 impresiones, posición media 11,2.
+- **Nueva sección «Madera para escaleras interiores: qué pesa más en la decisión»:**
+  - Ordena los criterios: tránsito diario vs. tramo secundario, terminación clara u oscura, y espesor junto con quien instala.
+  - Recuerda que la especie (lenga austral o pino premium) se confirma al cotizar.
+  - No agrega comparaciones de dureza más allá de la orientación ya publicada.
+  - Queries objetivo (28 d):
+    - «madera para escaleras interior»: 15 impr., pos. 22,7
+    - «madera para escaleras»: 14 impr., pos. 34,1
+    - «madera para escalera»: 8 impr., pos. 10
+    - «madera para peldaños de escalera»: 7 impr., pos. 10
+    - «maderas para escaleras interiores»: 3 impr., pos. 10
+    - «madera para escalera interior»: 1 impr., pos. 12
+- **Nueva sección «¿Sirve cualquier tabla o tablón como peldaño?»:**
+  - Explica que una tabla de uso general no está pensada como peldaño y que el taller fabrica la huella de madera maciza a medida.
+  - Enlaza a /peldanos-a-medida.
+  - Queries objetivo (28 d):
+    - «tablones de madera para escalera»: 1 impr., pos. 9
+    - «tablones de madera para escaleras»: 1 impr., pos. 35
+- **Nueva sección «Según el tipo de escalera»:**
+  - Bullets hacia /escaleras-de-madera, /peldanos-escalera-concreto, /peldanos-flotantes y /guias/medidas-peldanos-escalera.
+  - Busca repartir la intención con las páginas transaccionales en vez de competir con ellas.
+- **3 FAQ nuevas:**
+  - «¿Cuál es la mejor madera para escaleras interiores?». Query objetivo: «cual es la mejor madera para escaleras interiores», 3 impr., pos. 9,3.
+  - «¿Puedo poner peldaños de madera sobre una escalera de concreto?». Enlaza a /peldanos-escalera-concreto.
+  - «¿Sirve una tabla o tablón cualquiera como peldaño?».
+- **Fechas:** `updatedAt` y `updatedDate` pasan a 2026-12-06.
+- **Sin cambios en:** pageTitle, pageDescription, h1, intro ni keywords.
+
+Medir: 2026-12-20 (14 d) y 2027-01-03 (28 d)
+
 ## 2026-12-05 — Lote 50: CTR de puertas interiores y puertas para locales
 
 Search Console (último día completo 2026-12-04). 90d: 1066 clics / 75.156 impr / CTR 1.42 % / pos 8.3. 7d (2026-11-28..2026-12-04): 126 clics / 12.723 impr / CTR 0.99 % / pos 8.0 vs prev7 (2026-11-21..2026-11-27): 126 clics / 10.718 impr / CTR 1.18 % / pos 7.7. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días ni las del test Opus 11-08 (medición 28 d el 2026-12-06). Medir 2026-12-19 (14 d).
