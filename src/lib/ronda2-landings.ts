@@ -10,15 +10,15 @@ const quoteBullets = [
 
 export const puertasVidrioLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/puertas-de-madera-con-vidrio",
-  updatedAt: "2026-11-25",
+  updatedAt: "2026-12-07",
   breadcrumbItems: [
     { name: "Inicio", path: "/" },
     { name: "Puertas a medida", path: "/puertas-a-medida" },
     { name: "Puertas con vidrio", path: "/puertas-de-madera-con-vidrio" },
   ],
-  pageTitle: "Puertas de Madera con Vidrio a Medida | Interior y Entrada",
+  pageTitle: "Puertas de Madera con Vidrio a Medida | Chile",
   pageDescription:
-    "Puertas de madera con vidrio a medida para interior o entrada. Envía vano y foto por WhatsApp; el vidrio se confirma al cotizar. Envío a todo Chile.",
+    "Puertas de madera con vidrio a medida en Chillán. Cotiza la hoja por WhatsApp con el vano y una foto. El vidrio se confirma. Envío a Chile.",
   keywords: [
     "puertas de madera con vidrio",
     "puertas vidriadas de madera",

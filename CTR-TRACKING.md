@@ -2,6 +2,37 @@
 
 Registro de cambios hechos para ganar el clic. Las métricas «antes» salen del encargo (Search Console), no de un pull nuevo de este entorno.
 
+## 2026-12-07 — Lote 51: reversión CTR de puertas con vidrio, peldaños a medida y cubiertas (test Opus 28 d)
+
+Search Console (último día completo 2026-12-06). 90d: 1088 clics / 78.146 impr / CTR 1.39 % / pos 8.3. 7d (2026-11-30..2026-12-06): 119 clics / 12.804 impr / CTR 0.93 % / pos 7.9 vs prev7 (2026-11-23..2026-11-29): 138 clics / 11.664 impr / CTR 1.18 % / pos 7.8. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días. Hoy se midió a 28 d el test Opus del 08/11 (antes 10/10–06/11 vs después 09/11–06/12); detalle en ctr-tracking/opus-ctr-test-2026-11-08.md. Medir 2026-12-21 (14 d).
+
+### `/puertas-de-madera-con-vidrio`
+
+Antes: 28d (2026-11-09..2026-12-06): 8 clics / 1155 impr / CTR 0.69 % / pos 8.3; 7d 0/345 vs prev7 0/297. Consultas: «puerta de madera con vidrio» 0 clics/82 impr, pos 10.0; «puerta madera con vidrio» 0 clics/53 impr, pos 9.6; «puertas de madera con vidrio» 0 clics/44 impr, pos 9.9; «puertas madera con vidrio» 0 clics/21 impr, pos 10.0.
+Consulta objetivo: «puerta de madera con vidrio». Title `Puertas de Madera con Vidrio a Medida | Interior y Entrada` → `Puertas de Madera con Vidrio a Medida | Chile`. Meta → «Puertas de madera con vidrio a medida en Chillán. Cotiza la hoja por WhatsApp con el vano y una foto. El vidrio se confirma. Envío a Chile.». H1: igual. Motivo: (a) REVERTIR: el snippet previo al 08/11 rendía 2,18 % y los dos intentos posteriores empeoraron hasta 0/551 con posición estable. Se restaura literal (title 45 car., meta 139 car.).
+Modelo: claude-opus-5-5. Aplicado 2026-12-07. Medir 2026-12-21 (14 d).
+
+### `/peldanos-a-medida`
+
+Antes: 28d (2026-11-09..2026-12-06): 21 clics / 1182 impr / CTR 1.78 % / pos 9.0; 7d 3/289 vs prev7 4/296. Consultas: «peldaños para escaleras» 0 clics/84 impr, pos 11.4; «peldaños de madera para escaleras» 0 clics/61 impr, pos 9.1; «peldaños de madera» 0 clics/54 impr, pos 10.5; «tablones para escaleras» 1 clics/26 impr, pos 10.3.
+Consulta objetivo: «peldaños de madera para escaleras». Title `Peldaños para Escaleras: Huellas de Madera a Medida` → `Peldaños de Madera para Escalera a Medida | Chile`. Meta → «Peldaños y huellas de madera para escalera a medida. Cotiza largo, ancho, espesor y cantidad por WhatsApp. Envíos a todo Chile.». H1: igual. Motivo: (a) REVERTIR: el snippet previo tenía CTR 2,96 % frente a 1,78 % después, con posición estable ~9. Se restaura literal el title con «Peldaños de Madera» al inicio (49 car.) y la meta (127 car.).
+Modelo: claude-opus-5-5. Aplicado 2026-12-07. Medir 2026-12-21 (14 d).
+
+### `/cubiertas-a-medida`
+
+Antes: 28d (2026-11-09..2026-12-06): 14 clics / 1110 impr / CTR 1.26 % / pos 7.8; 7d 4/277 vs prev7 4/286. Consultas: «mesones de madera» 0 clics/66 impr, pos 9.1; «meson quincho» 0 clics/33 impr, pos 7.1; «madera para meson» 0 clics/27 impr, pos 9.1; «meson para quincho» 0 clics/26 impr, pos 8.3.
+Consulta objetivo: «meson para quincho». Title `Mesones de Madera para Quincho y Cubiertas a Medida` → `Mesones para Quincho y Cubiertas de Madera a Medida`. Meta → «Mesones para quincho, barras y cubiertas de madera a medida. Lenga austral, pino premium. Cotiza tu mesón de quincho por WhatsApp con envío a todo Chile.». H1: igual. Motivo: (a) REVERTIR: la aproximación del 23/11 solo subió a 1,42 %, lejos del 2,80 % original con posición idéntica (7,8). Se restaura literal el title (51 car.) y la meta (153 car.) que funcionaban.
+Modelo: claude-opus-5-5. Aplicado 2026-12-07. Medir 2026-12-21 (14 d).
+
+### Mediciones (sin control, no causal)
+
+- L23 (11-23, 14d) `/guias/medidas-peldanos-escalera`: 2026-11-09..2026-11-22 3/1669 (CTR 0.18 %, pos 5.3) → 2026-11-23..2026-12-06 13/2614 (CTR 0.5 %, pos 5.3)
+- L23 (11-23, 14d) `/cubiertas-a-medida`: 2026-11-09..2026-11-22 6/547 (CTR 1.1 %, pos 7.8) → 2026-11-23..2026-12-06 8/563 (CTR 1.42 %, pos 7.7)
+- L23 (11-23, 14d) `/collections/percheros`: 2026-11-09..2026-11-22 2/726 (CTR 0.28 %, pos 2.5) → 2026-11-23..2026-12-06 3/1466 (CTR 0.2 %, pos 4.8)
+
+Lectura: L23 cerrada (14 d). Mejoró: medidas-peldanos-escalera (0,18 → 0,50 %), el-tel-se-cura (1,08 → 2,13 %), pareja-con-adiccion-al-juego (muestra chica): se dejan. cubiertas-a-medida subió poco (1,10 → 1,42 %) y sigue lejos del 2,80 % previo al test: hoy se revierte al snippet original. percheros 0,28 → 0,20 % con caída de posición (2,5 → 4,8): posición y canibalización con la ficha Verona. hitos-del-lenguaje 0,29 → 0,24 % (sin cambio claro; Opus prefiere esperar). agendapp-vs-gendu 0/130 → 0/87 (consultas de marca de la competencia; no se reintenta). como-funciona-la-terapia-psicologica-online 0/15 → 0/32 con caída de posición (problema de posición).
+
+
 ## 2026-12-05 — Lote 50: CTR de puertas interiores y puertas para locales
 
 Search Console (último día completo 2026-12-04). 90d: 1066 clics / 75.156 impr / CTR 1.42 % / pos 8.3. 7d (2026-11-28..2026-12-04): 126 clics / 12.723 impr / CTR 0.99 % / pos 8.0 vs prev7 (2026-11-21..2026-11-27): 126 clics / 10.718 impr / CTR 1.18 % / pos 7.7. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días ni las del test Opus 11-08 (medición 28 d el 2026-12-06). Medir 2026-12-19 (14 d).

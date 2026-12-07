@@ -257,11 +257,11 @@ const sharedCtaBullets = [
 
 export const peldanosLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/peldanos-a-medida",
-  updatedAt: "2026-11-26",
+  updatedAt: "2026-12-07",
   breadcrumbLabel: "Peldaños a medida",
-  pageTitle: "Peldaños para Escaleras: Huellas de Madera a Medida",
+  pageTitle: "Peldaños de Madera para Escalera a Medida | Chile",
   pageDescription:
-    "Huellas de madera a medida para escaleras nuevas o remodelaciones. Cotiza con largo, ancho, espesor y cantidad por WhatsApp. Envíos a todo Chile.",
+    "Peldaños y huellas de madera para escalera a medida. Cotiza largo, ancho, espesor y cantidad por WhatsApp. Envíos a todo Chile.",
   keywords: [
     "peldaños a medida",
     "peldaños de madera a medida",
@@ -561,10 +561,10 @@ export const peldanosLandingConfig: ServiceLandingConfig = {
 
 export const cubiertasLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/cubiertas-a-medida",
-  updatedAt: "2026-11-23",
-  pageTitle: "Mesones de Madera para Quincho y Cubiertas a Medida",
+  updatedAt: "2026-12-07",
+  pageTitle: "Mesones para Quincho y Cubiertas de Madera a Medida",
   pageDescription:
-    "Mesones de madera para quincho, cocina o barra, hechos a medida en lenga austral o pino premium. Cotiza tu mesón por WhatsApp con envío a todo Chile.",
+    "Mesones para quincho, barras y cubiertas de madera a medida. Lenga austral, pino premium. Cotiza tu mesón de quincho por WhatsApp con envío a todo Chile.",
   keywords: [
     "mesones para quinchos",
     "mesones para quincho",
