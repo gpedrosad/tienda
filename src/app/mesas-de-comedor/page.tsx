@@ -89,6 +89,11 @@ const MESAS_REDONDAS = [
 
 const RELATED_LINKS = [
   {
+    href: "/mesas-redondas-de-madera",
+    title: "Mesas redondas de madera",
+    description: "Todos los modelos redondos, de Ø140 y Ø150 cm.",
+  },
+  {
     href: "/collections/mesas",
     title: "Colección de mesas",
     description: "Mesas de comedor y mesas ratonas en un mismo catálogo.",
@@ -323,6 +328,13 @@ export default function MesasDeComedorPage() {
                 </li>
               ))}
             </ul>
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted md:text-base">
+              Todas las redondas del catálogo, con sus diámetros, están juntas en{" "}
+              <Link href="/mesas-redondas-de-madera" className={linkClass}>
+                mesas redondas de madera
+              </Link>
+              .
+            </p>
             <p className="mt-4 text-sm leading-relaxed text-ink-muted md:text-base">
               La{" "}
               <Link href="/products/mesa-comedor-roma-natural" className={linkClass}>

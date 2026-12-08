@@ -325,7 +325,7 @@ export const puertasLocalesLandingConfig: ServiceLandingConfig = {
 
 export const peldanosFlotantesLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/peldanos-flotantes",
-  updatedAt: "2026-10-24",
+  updatedAt: "2026-12-08",
   breadcrumbItems: [
     { name: "Inicio", path: "/" },
     { name: "Peldaños a medida", path: "/peldanos-a-medida" },
@@ -431,6 +431,30 @@ export const peldanosFlotantesLandingConfig: ServiceLandingConfig = {
         "Comuna de despacho",
       ],
     },
+    {
+      title: "Tablas y tablones de madera para escalera flotante",
+      paragraphs: [
+        "En una escalera flotante el tablón queda a la vista y es la pisada: no hay contrahuella que lo cubra por delante. Por eso aquí la tabla para escalera se fabrica a medida, en madera maciza, para la estructura que ya tienes; no es una tabla de uso general cortada al largo del paso.",
+        "Si buscas un tablón para escalera o tablas para escaleras de huella abierta, el pedido es el mismo: cantidad, largo y fondo de cada pieza. El espesor del tablón lo fija quien arma la estructura; nosotros no publicamos un espesor estándar.",
+      ],
+    },
+    {
+      title: "Madera y terminación de las huellas",
+      paragraphs: [
+        "Para encargos a medida, el taller publica lenga austral y pino premium, secos en cámara. La especie de tus huellas se confirma al cotizar, junto con la terminación, y ambas quedan en la propuesta.",
+        "Si quieres comparar antes de escribirnos, el detalle de cada especie está en [cómo elegir madera para peldaños](/guias/elegir-madera-peldanos).",
+      ],
+    },
+    {
+      title: "Según tu escalera",
+      paragraphs: ["Si tu escalera no es flotante o quieres otro punto de partida, estas páginas cubren cada caso."],
+      bullets: [
+        "[Peldaños a medida](/peldanos-a-medida): la cotización general de cualquier huella de madera.",
+        "[Peldaños para escalera de concreto](/peldanos-escalera-concreto): madera para cubrir una escalera de hormigón que ya existe.",
+        "[Escaleras de madera](/escaleras-de-madera): qué parte de una escalera de madera fabricamos.",
+        "[Peldaños en Chillán](/peldanos-madera-chillan): huellas a medida para obras en Chillán.",
+      ],
+    },
   ],
   stepsTitle: "Cómo cotizar peldaños flotantes",
   steps: [
@@ -477,6 +501,21 @@ export const peldanosFlotantesLandingConfig: ServiceLandingConfig = {
       question: "¿Envían las huellas a todo Chile?",
       answer:
         "Sí. Fabricamos en Chillán y coordinamos el despacho según la comuna al cotizar.",
+    },
+    {
+      question: "¿Hacen tablones para escalera a medida?",
+      answer:
+        "Sí. Fabricamos el tablón, la huella, en madera maciza a la medida de tu escalera flotante. Envía cantidad, largo, fondo y el espesor que definió quien arma la estructura. La estructura metálica, los anclajes y el montaje no se incluyen.",
+    },
+    {
+      question: "¿Sirve cualquier tabla como peldaño flotante?",
+      answer:
+        "Aquí no trabajamos con tablas de uso general: en una escalera flotante la tabla queda a la vista y es la pisada, así que la fabricamos a medida en madera maciza para la estructura existente. El espesor lo define quien arma esa estructura, porque no publicamos uno estándar.",
+    },
+    {
+      question: "¿Qué madera usan para los peldaños flotantes?",
+      answer:
+        "Para encargos a medida el taller publica lenga austral y pino premium, secos en cámara. La especie de tus huellas se confirma al cotizar por WhatsApp. El detalle está en la guía para elegir madera para peldaños.",
     },
   ],
   relatedLinks: peldanosRelatedLinks("/peldanos-flotantes"),

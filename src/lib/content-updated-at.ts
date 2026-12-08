@@ -65,6 +65,7 @@ const PAGE_FILE_UPDATED_AT: Record<string, string> = {
   "/comedores-nordicos": "2026-10-26",
   "/mesas-de-centro": "2026-11-13",
   "/mesas-de-comedor": "2026-11-28",
+  "/mesas-redondas-de-madera": "2026-12-08",
 };
 
 const datedConfigs: Array<{ canonicalPath: string; updatedAt?: string; updatedDate?: string }> = [
