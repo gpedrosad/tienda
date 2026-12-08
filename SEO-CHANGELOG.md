@@ -1,5 +1,42 @@
 # SEO Changelog — Idea Madera
 
+## 2026-12-08 — Contenido nuevo: categoría de mesas redondas y boost de peldaños flotantes
+
+### `/mesas-redondas-de-madera` (nueva)
+- Página de categoría por forma, creada con el patrón técnico de `/mesas-de-comedor`: grid de ProductCard, ItemList, BreadcrumbList (Inicio > Mesas de comedor > Mesas redondas de madera) y FAQPage.
+- Incluye los 5 modelos redondos (Trípode redonda, Ferrara, Frida redonda, Trípode redonda negra y Novara), filtrados con `hasProductImage`.
+- Title, H1 y anclas usan siempre «redonda(s)» para no competir con `/mesas-de-comedor` por «mesas de comedor» genérico.
+- Secciones:
+  - Modelos con diámetro × alto publicados.
+  - ¿Qué diámetro elegir?: referencias Ø120/Ø140 de la guía de medidas, como referencia práctica.
+  - ¿Redonda o rectangular?
+  - Mesa redonda a medida.
+  - 5 FAQ y 6 enlaces relacionados.
+- Queries reales (GSC, 90 d, fin 2026-12-06):
+  - «mesa redonda madera»: 40 impr, pos 18,5. Hoy rankean /collections/mesas (p25,8) y fichas sueltas.
+  - «mesa redonda»: 27 impr, pos 33,6. Hoy rankea la ficha Trípode redonda.
+  - «mesa redonda antofagasta»: 29 impr, pos 28,3. Hoy rankea la ficha Ferrara. No se menciona la ciudad; solo Chillán y envío a todo Chile.
+- Cableado: enlace desde el bloque «Redondas» y desde «También te puede interesar» de `/mesas-de-comedor` (solo enlace; sin tocar title/meta/H1); fecha 2026-12-08 en `content-updated-at.ts`; entra sola al sitemap (descubrimiento de rutas).
+
+### `/peldanos-flotantes` (boost, `peldanosFlotantesLandingConfig`)
+- Tres extraSections nuevas después de «Medidas para una escalera flotante»:
+  - «Tablas y tablones de madera para escalera flotante».
+  - «Madera y terminación de las huellas»: lenga austral y pino premium secos en cámara, especie confirmada al cotizar, enlace a la guía de madera para peldaños.
+  - «Según tu escalera»: enlaces a /peldanos-a-medida, /peldanos-escalera-concreto, /escaleras-de-madera y /peldanos-madera-chillan.
+- 3 FAQ nuevas: tablones a medida, si sirve cualquier tabla y qué madera se usa.
+- `updatedAt` pasa a 2026-12-08. No se tocaron title, description, keywords, h1 ni heroParagraph.
+- Contexto: 351 impr en 28 d, pos 12,9, ritmo x4,8 respecto del período previo.
+- Queries reales (28 d, fin 2026-12-06):
+  - «tabla para escalera»: 16i, p10,6.
+  - «tablon para escalera»: 13i, p10,4.
+  - «tablas para escaleras»: 11i, p9,9.
+  - «peldaño madera»: 7i, p10,1.
+  - «tablón para escalera»: 6i, p10,5.
+  - «peldaños de escalera»: 27i, p14,8.
+  - «escalera flotante de madera»: 2i, p4.
+
+Medir: 2026-12-22 (14 d) y 2027-01-05 (28 d)
+
 ## 2026-12-07 — Lote 51: reversión CTR de puertas con vidrio, peldaños a medida y cubiertas (test Opus 28 d)
 
 Search Console (último día completo 2026-12-06). 90d: 1088 clics / 78.146 impr / CTR 1.39 % / pos 8.3. 7d (2026-11-30..2026-12-06): 119 clics / 12.804 impr / CTR 0.93 % / pos 7.9 vs prev7 (2026-11-23..2026-11-29): 138 clics / 11.664 impr / CTR 1.18 % / pos 7.8. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días. Hoy se midió a 28 d el test Opus del 08/11 (antes 10/10–06/11 vs después 09/11–06/12); detalle en ctr-tracking/opus-ctr-test-2026-11-08.md. Medir 2026-12-21 (14 d).
