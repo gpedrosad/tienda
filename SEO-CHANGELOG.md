@@ -1,5 +1,25 @@
 # SEO Changelog — Idea Madera
 
+## 2026-12-09 — Lote 52: reversión CTR de la guía de medidas de puertas al snippet del 08/11 (medición 14 d)
+
+Search Console (último día completo 2026-12-08). 90d: 1122 clics / 81.323 impr / CTR 1.38 % / pos 8.2. 7d (2026-12-02..2026-12-08): 133 clics / 12.473 impr / CTR 1.07 % / pos 7.9 vs prev7 (2026-11-25..2026-12-01): 123 clics / 12.219 impr / CTR 1.01 % / pos 7.8. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días (02–08/12). Hoy se midió a 14 d el lote del 25/11 (antes 11–24/11 vs después 25/11–08/12). Medir 2026-12-23 (14 d).
+
+### `/guias/medidas-y-madera-puertas`
+
+Antes: 28d (2026-11-11..2026-12-08): 17 clics / 4708 impr / CTR 0.36 % / pos 4.6; 7d 5/1481 vs prev7 3/1369. Consultas: «medidas de puertas» 0 clics/112 impr, pos 6.6; «medidas de puertas interiores» 0 clics/51 impr, pos 7.6; «medidas puertas» 0 clics/50 impr, pos 5.1; «cuanto mide una puerta» 0 clics/44 impr, pos 5.7.
+Consulta objetivo: «medidas de puertas». Title `Medidas de puertas en Chile: 70 a 90 × 200 cm | Idea Madera` → `Medidas de puertas en Chile y qué madera usar | Idea Madera`. Meta → «Hojas de 70, 75, 80 y 90 × 200 cm se ven seguido en Chile. Cómo medir el vano y elegir madera para interior o exterior. Cotiza a medida.». H1: igual. Motivo: Opción (a): revierto literal al snippet del 08/11, que tuvo el mejor CTR medido (0,61 %). Con la posición estable (4,8→4,5), el CTR cayó a 0,28 % con el title actual, que pone las cifras en el título y probablemente resuelve la duda en la SERP sin clic. Un reintento nuevo no tiene evidencia mejor que la versión ya probada.
+Modelo: claude-opus-5-5. Aplicado 2026-12-09. Medir 2026-12-23 (14 d).
+
+No aplicado: `/collections/percheros`: Sin una mejora clara del snippet. El CTR bajó de forma continua (1,22 %→0,40 %→0,28 %→0,20 %) a través de dos titles distintos, y la posición cayó de 2,5 a 4,8. Eso apunta a un factor externo y no al texto. Hipótesis: en diciembre, para «perchero(s) de madera» la SERP muestra arriba carruseles de Shopping o fichas gratuitas, anuncios, imágenes y marketplaces, y el resultado orgánico queda bajo el pliegue aunque figure en la posición 2. La canibalización con la ficha Verona es menor (114 impr). Un tercer cambio en menos de un mes solo agregaría ruido. Recomendación: revisar la SERP real en Chile, reforzar los datos estructurados de producto (Product/Offer con el precio existente) para entrar en Shopping o imágenes y re-medir en 14 d. Si no cambia nada, evaluar revertir al title original «Percheros de Madera para Hogar».
+
+### Mediciones (sin control, no causal)
+
+- L25 (11-25, 14d) `/guias/medidas-y-madera-puertas`: 2026-11-11..2026-11-24 9/1858 (CTR 0.48 %, pos 4.8) → 2026-11-25..2026-12-08 8/2850 (CTR 0.28 %, pos 4.5)
+- L25 (11-25, 14d) `/puertas-de-madera-con-vidrio`: 2026-11-11..2026-11-24 7/510 (CTR 1.37 %, pos 7.9) → 2026-11-25..2026-12-08 1/687 (CTR 0.15 %, pos 8.7)
+
+Lectura: L25 cerrada (14 d). medidas-y-madera-puertas empeoró (0,48 → 0,28 %, posición estable 4,8 → 4,5): hoy se revierte al snippet del 08/11 (el mejor medido, 0,61 %). puertas-de-madera-con-vidrio 1,37 → 0,15 % (ya revertida el 07/12; se mide el 21/12). primera-evaluacion-fonoaudiologica-infantil 2/156 → 1/158 con caída de posición 6,8 → 8,4 (muestra chica; se deja). agenda-para-psicologos 1/98 → 4/98 (1,02 → 4,08 %) aunque la posición bajó 6,6 → 10,4: se deja.
+
+
 ## 2026-12-08 — Contenido nuevo: categoría de mesas redondas y boost de peldaños flotantes
 
 ### `/mesas-redondas-de-madera` (nueva)
