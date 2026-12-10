@@ -1,5 +1,26 @@
 # SEO Changelog — Idea Madera
 
+## 2026-12-10 — Contenido nuevo: profundización de la colección de separadores de ambientes
+
+### `src/lib/collection-seo.ts` → `/collections/separadores`
+- `updatedAt` pasa a "2026-12-10". No se tocaron h1, metadataTitle, description ni intro.
+- Se agregaron 3 `textSections` con H2:
+  - «Separador de ambientes de madera: dónde se usa» (living/comedor, entrada, oficina, dormitorio; divide sin cerrar, deja pasar luz y aire).
+  - «Separador de listones a medida» (datos de la ficha: madera sólida, piso a cielo, alto hasta 2,6 m, ancho por metro lineal, sección y separación según el vano, roble natural o nogal, fabricación en Chillán, plazo de la ficha, instalación aparte) con enlace a la ficha `/products/separador-ambientes-listones`.
+  - «Cómo cotizar tu separador por WhatsApp» (ancho y alto del vano, tono, foto, comuna) con enlaces a `/muebles-a-medida` y `/guias/cotizar-muebles-a-medida`.
+- Sin precios nuevos en el texto agregado; el precio sigue solo en el intro existente.
+- 3 FAQs nuevas: separador a medida, tonos de madera y uso entre living/comedor/entrada.
+- `relatedLinks` (3): ficha del separador, `/muebles-a-medida` y `/quienes-somos`.
+- Queries objetivo (28 d hasta 2026-12-08):
+  - Colección (258 impr, pos media 8,1): «separador de ambientes listones de madera» 38 impr p7,4; «separadores de madera» 5 impr p10; «liston separador de ambientes» 4 impr p8,2; «separadores de ambiente de madera» 2 impr p20,5; «separadores a medida» 1 impr p2.
+  - Ficha (425 impr, 31 clics, pos 11): «separador de ambientes madera» 73 impr p25,4; «separadores de ambiente» 34 impr p17,6; «separador de ambiente» 9 impr p17,3; «separador de ambientes a medida» 6 impr p8,3.
+
+### `src/lib/service-landings.ts` → `/muebles-a-medida`
+- Se agregó al final de `mueblesAMedidaLandingConfig.relatedLinks` un enlace a `/collections/separadores` («Separadores de ambientes»), sin precio, para reforzar el enlazado interno hacia el hub.
+
+Medir: 2026-12-24 (14 d) y 2027-01-07 (28 d)
+Copy: claude-opus-5-5 (effort high) vía API de Anthropic; revisado y aplicado por Grok Bot (run-2026-12-10).
+
 ## 2026-12-09 — Lote 52: reversión CTR de la guía de medidas de puertas al snippet del 08/11 (medición 14 d)
 
 Search Console (último día completo 2026-12-08). 90d: 1122 clics / 81.323 impr / CTR 1.38 % / pos 8.2. 7d (2026-12-02..2026-12-08): 133 clics / 12.473 impr / CTR 1.07 % / pos 7.9 vs prev7 (2026-11-25..2026-12-01): 123 clics / 12.219 impr / CTR 1.01 % / pos 7.8. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días (02–08/12). Hoy se midió a 14 d el lote del 25/11 (antes 11–24/11 vs después 25/11–08/12). Medir 2026-12-23 (14 d).

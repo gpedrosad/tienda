@@ -1831,6 +1831,11 @@ export const mueblesAMedidaLandingConfig: ServiceLandingConfig = {
       title: "Comedores nórdicos",
       description: "Mesas, sillas y bancas de estilo escandinavo.",
     },
+    {
+      href: "/collections/separadores",
+      title: "Separadores de ambientes",
+      description: "Listones de madera de piso a cielo para dividir sin cerrar.",
+    },
   ],
   ctaTitle: "Cotiza hoy tu proyecto a medida",
   ctaParagraph:
