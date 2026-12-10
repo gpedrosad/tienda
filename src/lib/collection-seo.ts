@@ -343,13 +343,36 @@ export const collectionSeoByHandle: Record<string, CollectionSeo> = {
     ],
   },
   separadores: {
-    updatedAt: "2026-11-04",
+    updatedAt: "2026-12-10",
     h1: "Separadores de ambientes de listones",
     metadataTitle: "Separadores de Ambientes de Listones",
     description:
       "Separador de ambientes de listones de madera, de piso a cielo. $149.990 por metro lineal, alto hasta 2,6 m. La instalación se cotiza aparte.",
     intro:
       "El separador de ambientes de listones divide el living, la entrada o la oficina sin cerrarlos: listones verticales de madera sólida, de piso a cielo, que dejan pasar la luz y el aire. El precio es $149.990 por metro lineal de ancho. El alto llega hasta 2,6 m. La instalación se cotiza aparte y no está incluida en ese valor. Se fabrica a medida, en tono roble natural o nogal.",
+    textSections: [
+      {
+        title: "Separador de ambientes de madera: dónde se usa",
+        paragraphs: [
+          "Un separador de ambientes de madera divide sin cerrar. Los listones verticales marcan el límite entre dos espacios y dejan pasar la luz, el aire y la vista. Sirve cuando quieres separar ambientes sin levantar un muro.",
+          "Los usos más comunes son entre el living y el comedor, para ordenar un espacio abierto, y en la entrada, para que la puerta no dé directo al living. También se usa en la oficina, para separar zonas de trabajo, o en el dormitorio, para marcar un sector dentro de la misma pieza.",
+        ],
+      },
+      {
+        title: "Separador de listones a medida",
+        paragraphs: [
+          "El [Separador de ambientes de listones](/products/separador-ambientes-listones) se hace con listones verticales de madera sólida, de piso a cielo. El alto llega hasta 2,6 m y el ancho se cobra por metro lineal, según tu vano. La sección del listón y la separación entre ellos no son fijas: se confirman según el vano, al cotizar.",
+          "Se fabrica en Chillán, en tono roble natural o nogal. La ficha indica un plazo de fabricación de 15 días hábiles. La instalación se cotiza aparte. Para la limpieza basta un paño seco o apenas húmedo.",
+        ],
+      },
+      {
+        title: "Cómo cotizar tu separador por WhatsApp",
+        paragraphs: [
+          "Para cotizar, envíanos por WhatsApp el ancho y el alto del vano donde va el separador, el tono que prefieres (roble natural o nogal), una foto del espacio y tu comuna. Con esos datos revisamos la medida y confirmamos la sección y la separación de los listones.",
+          "Si además necesitas otra pieza de madera para el mismo espacio, revisa [muebles a medida](/muebles-a-medida). Para preparar los datos de cualquier proyecto, puedes ver [cómo cotizar muebles a medida](/guias/cotizar-muebles-a-medida).",
+        ],
+      },
+    ],
     faqs: [
       {
         question: "¿El precio del separador es por el mueble completo?",
@@ -360,6 +383,39 @@ export const collectionSeoByHandle: Record<string, CollectionSeo> = {
         question: "¿Hasta qué alto se fabrica?",
         answer:
           "Hasta 2,6 m, de piso a cielo. El ancho se define según tu vano y se cobra por metro lineal. La sección del listón y la separación se confirman al cotizar.",
+      },
+      {
+        question: "¿Se puede hacer un separador de ambientes a medida?",
+        answer:
+          "Sí. El separador de listones se fabrica a medida de tu vano: envías el ancho y el alto, y con esa medida se confirman la sección del listón y la separación entre ellos. Se cotiza por WhatsApp.",
+      },
+      {
+        question: "¿Qué tonos de madera tiene el separador de listones?",
+        answer:
+          "Se fabrica en madera sólida, en tono roble natural o nogal. Si dudas cuál combina mejor con tu piso o tus muebles, envía una foto del espacio por WhatsApp.",
+      },
+      {
+        question: "¿Sirve para separar el living del comedor o la entrada?",
+        answer:
+          "Sí, es uno de sus usos principales. Divide el living del comedor o de la entrada sin cerrarlos, porque los listones dejan pasar la luz y el aire. También se usa en oficinas y dormitorios.",
+      },
+    ],
+    relatedLinks: [
+      {
+        href: "/products/separador-ambientes-listones",
+        title: "Separador de ambientes de listones",
+        description:
+          "Listones verticales de madera sólida, de piso a cielo, en tono roble natural o nogal.",
+      },
+      {
+        href: "/muebles-a-medida",
+        title: "Muebles a medida",
+        description: "Otras piezas de madera fabricadas según tu espacio. Se cotizan por WhatsApp.",
+      },
+      {
+        href: "/quienes-somos",
+        title: "Quiénes somos",
+        description: "Taller de muebles de madera en Chillán desde 1993.",
       },
     ],
     whatsappTitle: "Separadores de ambientes",
