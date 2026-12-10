@@ -11,7 +11,7 @@ import WhatsAppButton from "@/app/components/WhatsAppButton";
 import { buttonClasses } from "@/app/components/ui/Button";
 import Chip, { chipRowClassName } from "@/app/components/ui/Chip";
 import { products } from "@/data/products";
-import { getCategoryOptions, getVisibleProducts, sortProductsForCatalog } from "@/lib/catalog";
+import { foldText, getCategoryOptions, getVisibleProducts, sortProductsForCatalog } from "@/lib/catalog";
 import { ALL_PRODUCTS_HANDLE } from "@/lib/collection-seo";
 import { SINCE_FOUNDING } from "@/lib/founding";
 import { buildGeneralWhatsAppMessage } from "@/lib/whatsapp";
@@ -64,7 +64,7 @@ export default function HomePage() {
   }, [categoryOptions]);
 
   const filteredProducts = sortedProducts.filter((product) => {
-    const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesSearch = foldText(product.name).includes(foldText(searchTerm));
     const matchesCategory = selectedCategory === "Todas" || product.category === selectedCategory;
     return matchesSearch && matchesCategory;
   });
@@ -191,7 +191,7 @@ export default function HomePage() {
             <Link href="/muebles-chillan" className="text-ink underline decoration-wood/40 underline-offset-4 hover:decoration-wood">
               mueblería en Chillán
             </Link>. Encuentra{" "}
-            <Link href="/collections/mesas" className="text-ink underline decoration-wood/40 underline-offset-4 hover:decoration-wood">
+            <Link href="/mesas-de-comedor" className="text-ink underline decoration-wood/40 underline-offset-4 hover:decoration-wood">
               mesas de comedor de madera
             </Link>{" "}para 4, 6 u 8 personas,{" "}
             <Link href="/collections/sillas" className="text-ink underline decoration-wood/40 underline-offset-4 hover:decoration-wood">

@@ -1,4 +1,5 @@
 import type { Product } from "@/data/products";
+import { foldText } from "@/lib/catalog";
 import { clampMetaDescription, DESCRIPTION_LIMIT } from "@/lib/seo";
 import { formatCLP } from "@/lib/whatsapp";
 
@@ -97,8 +98,8 @@ export function buildProductMetadataTitle(product: Product): string {
     return `${name} en Madera`;
   }
 
-  const lower = name.toLowerCase();
-  const hasKeyword = lower.includes(rules.keyword);
+  // Sin tildes: «Futón» debe seguir contando como keyword «futon» (el title no cambia por la tilde).
+  const hasKeyword = foldText(name).includes(rules.keyword);
 
   if (product.category === "Mesas") {
     if (isSideboard(name)) {

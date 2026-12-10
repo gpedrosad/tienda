@@ -191,9 +191,26 @@ const nextConfig: NextConfig = {
         destination: "/guias",
         permanent: true,
       },
+      // QW-4 (2026-12-09): políticas de Shopify con destino equivalente, antes del comodín /policies/:path*.
+      {
+        source: "/policies/refund-policy",
+        destination: "/cambios-y-devoluciones",
+        permanent: true,
+      },
+      {
+        source: "/policies/shipping-policy",
+        destination: "/cambios-y-devoluciones",
+        permanent: true,
+      },
       {
         source: "/policies/:path*",
         destination: "/",
+        permanent: true,
+      },
+      // QW-4 (2026-12-09): Shopify generaba fichas anidadas en colecciones; hoy daban 404.
+      {
+        source: "/collections/:collection/products/:handle",
+        destination: "/products/:handle",
         permanent: true,
       },
       {

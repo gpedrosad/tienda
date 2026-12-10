@@ -29,7 +29,7 @@ function selectRelated(current: Product | undefined, category: string) {
     return {
       title: "También te puede interesar",
       subtitle: "Otras mesas de comedor, por si buscas otra medida o terminación.",
-      href: "/collections/mesas",
+      href: "/mesas-de-comedor",
       products: visible.filter((product) => DINING_TABLE_IDS.has(product.id)),
     };
   }
@@ -38,7 +38,7 @@ function selectRelated(current: Product | undefined, category: string) {
     return {
       title: "Combínala con",
       subtitle: "Mesas de comedor para acompañar esta silla.",
-      href: "/collections/mesas",
+      href: "/mesas-de-comedor",
       products: visible.filter((product) => DINING_TABLE_IDS.has(product.id)),
     };
   }

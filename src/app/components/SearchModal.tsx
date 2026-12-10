@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { Product } from "@/data/products";
-import { getVisibleProducts, productImageAlt } from "@/lib/catalog";
+import { foldText, getVisibleProducts, productImageAlt } from "@/lib/catalog";
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -35,12 +35,12 @@ function useDebounce<T>(value: T, delay: number): T {
 
 function filterProducts(products: Product[], term: string): Product[] {
   if (!term.trim()) return [];
-  const lowerTerm = term.toLowerCase();
+  const lowerTerm = foldText(term);
   return products
     .filter(
       (p) =>
-        p.name.toLowerCase().includes(lowerTerm) ||
-        p.category.toLowerCase().includes(lowerTerm)
+        foldText(p.name).includes(lowerTerm) ||
+        foldText(p.category).includes(lowerTerm)
     )
     .slice(0, 8);
 }

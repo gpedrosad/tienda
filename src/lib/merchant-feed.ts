@@ -2,7 +2,7 @@ import type { Product } from "@/data/products";
 import { getVisibleProducts } from "@/lib/catalog";
 import { COFFEE_TABLE_IDS, DINING_TABLE_IDS } from "@/lib/mesa-groups";
 import { galleryImagesForProduct } from "@/lib/product-gallery";
-import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { absoluteUrl, DEFAULT_PRODUCTION_DAYS, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { getProductPath } from "@/lib/whatsapp";
 
 /**
@@ -78,6 +78,8 @@ function feedItem(product: Product) {
   const length = cmValue(width ?? diameter);
   const productWidth = cmValue(depth ?? diameter);
   const productHeight = cmValue(height);
+  // Plazo de fabricación publicado en la ficha («N días hábiles en total»). Merchant cuenta el handling en días hábiles.
+  const handlingDays = String(product.productionDays ?? DEFAULT_PRODUCTION_DAYS);
 
   const fields: Array<[string, string | undefined]> = [
     ["g:id", product.handle || product.id],
@@ -97,6 +99,8 @@ function feedItem(product: Product) {
     ["g:product_length", length ? `${length} cm` : undefined],
     ["g:product_width", productWidth ? `${productWidth} cm` : undefined],
     ["g:product_height", productHeight ? `${productHeight} cm` : undefined],
+    ["g:min_handling_time", handlingDays],
+    ["g:max_handling_time", handlingDays],
   ];
 
   const body = fields

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { faqAnswerText } from "@/lib/inline-link-text";
-import { absoluteUrl, clampMetaDescription, fitAbsoluteTitle, SITE_NAME } from "@/lib/seo";
+import { absoluteUrl, clampMetaDescription, fitAbsoluteTitle, organizationRef, SITE_NAME } from "@/lib/seo";
 import { peldanosGuidePaths } from "@/lib/peldanos-guides";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -148,19 +148,8 @@ export function buildGuideSchemaGraph(config: GuideConfig) {
       headline: config.h1,
       description: config.pageDescription,
       ...(config.heroImage ? { image: absoluteUrl(config.heroImage.src) } : {}),
-      author: {
-        "@type": "Organization",
-        name: SITE_NAME,
-        url: absoluteUrl("/"),
-      },
-      publisher: {
-        "@type": "Organization",
-        name: SITE_NAME,
-        logo: {
-          "@type": "ImageObject",
-          url: absoluteUrl("/logonegro.png"),
-        },
-      },
+      author: organizationRef(),
+      publisher: organizationRef(),
       ...(dates.published ? { datePublished: dates.published } : {}),
       ...(dates.modified ? { dateModified: dates.modified } : {}),
       inLanguage: "es-CL",
@@ -184,7 +173,7 @@ export function buildGuideSchemaGraph(config: GuideConfig) {
       name: config.serviceName,
       serviceType: config.serviceType,
       url: absoluteUrl(config.canonicalPath),
-      provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
+      provider: organizationRef(),
       areaServed: { "@type": "Country", name: "Chile" },
       description: config.pageDescription,
     });
@@ -446,7 +435,7 @@ export const medidasMesaGuideConfig: GuideConfig = {
   ],
   relatedLinks: [
     {
-      href: "/collections/mesas",
+      href: "/mesas-de-comedor",
       title: "Mesas de comedor de madera",
       description: "Explora mesas de comedor en distintos tamaños y formatos.",
     },

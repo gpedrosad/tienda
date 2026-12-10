@@ -32,6 +32,7 @@ import {
   puertasVidrioLandingConfig,
 } from "@/lib/ronda2-landings";
 import {
+  cambiosDevolucionesLandingConfig,
   contactoLandingConfig,
   cubiertasLandingConfig,
   mueblesAMedidaLandingConfig,
@@ -74,6 +75,7 @@ const datedConfigs: Array<{ canonicalPath: string; updatedAt?: string; updatedDa
   puertasLandingConfig,
   quienesSomosLandingConfig,
   contactoLandingConfig,
+  cambiosDevolucionesLandingConfig,
   mueblesCocinaChillanLandingConfig,
   mueblesChillanLandingConfig,
   mueblesAMedidaLandingConfig,

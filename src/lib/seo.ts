@@ -12,6 +12,27 @@ export const MERCHANT_RETURN_DAYS = 30;
 export const RETURN_POLICY_PATH = "/cambios-y-devoluciones";
 
 /**
+ * Identificadores estables de la entidad (QW-3, 2026-12-09). El layout emite la organización completa
+ * en todas las páginas; el resto del schema (publisher, provider, author, mainEntity) la referencia
+ * con `organizationRef()` en vez de crear una `Organization` nueva sin `@id`.
+ */
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+/** Perfiles oficiales enlazados desde el footer. */
+export const SOCIAL_PROFILES = [
+  "https://instagram.com/ideamadera.cl",
+  "https://www.facebook.com/ideamadera.cl",
+];
+
+export function organizationRef() {
+  return { "@id": ORGANIZATION_ID };
+}
+
+export function websiteRef() {
+  return { "@id": WEBSITE_ID };
+}
+
+/**
  * Quién paga el envío de una devolución.
  * - "unconfirmed": no confirmado. El JSON-LD queda igual que antes (más itemCondition y merchantReturnLink) y la página no afirma quién paga.
  * - "free": la devolución no tiene costo para el cliente (returnFees FreeReturn).
@@ -33,6 +54,12 @@ export const SHIPPING_RATE_CLP: number | null = null;
 export const WARRANTY_MONTHS = 2;
 export const DEFAULT_PRODUCTION_DAYS = 15;
 export const DEFAULT_TRANSIT_DAYS = { min: 3, max: 10 } as const;
+/**
+ * Días en que el taller procesa pedidos. El sitio publica la fabricación en «días hábiles»
+ * (FAQ de la home, ficha, Accordion), así que el schema declara businessDays de lunes a viernes:
+ * sin esto Google interpreta handlingTime/transitTime en días corridos.
+ */
+export const BUSINESS_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const;
 // Nota (SEO-13): se retiraron las constantes PRODUCT_AGGREGATE_RATING ("4.9"/"200")
 // y productReviewSnippets (testimonios genéricos) por no tener procedencia verificable.
 // No publicar ratings ni reseñas hasta contar con fuente real y autorización del negocio.
@@ -176,7 +203,7 @@ export function buildOrganizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "FurnitureStore",
-    "@id": `${SITE_URL}/#organization`,
+    "@id": ORGANIZATION_ID,
     name: SITE_NAME,
     url: SITE_URL,
     logo: absoluteUrl(DEFAULT_OG_IMAGE),
@@ -215,7 +242,7 @@ export function buildOrganizationSchema() {
         closes: "14:00",
       },
     ],
-    sameAs: ["https://instagram.com/ideamadera.cl"],
+    sameAs: SOCIAL_PROFILES,
     contactPoint: {
       "@type": "ContactPoint",
       telephone: SITE_PHONE,
@@ -234,15 +261,12 @@ export function buildWebSiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: SITE_NAME,
     url: SITE_URL,
     description: HOME_DESCRIPTION,
     inLanguage: "es-CL",
-    publisher: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      logo: absoluteUrl(DEFAULT_OG_IMAGE),
-    },
+    publisher: organizationRef(),
   };
 }
 
@@ -356,6 +380,10 @@ export function buildShippingDetails(
     },
     deliveryTime: {
       "@type": "ShippingDeliveryTime",
+      businessDays: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [...BUSINESS_DAYS],
+      },
       handlingTime: {
         "@type": "QuantitativeValue",
         minValue: productionDays,
@@ -387,6 +415,7 @@ export function buildProductOfferSchema(options: {
     price: options.price,
     availability: options.availability,
     itemCondition: "https://schema.org/NewCondition",
+    seller: organizationRef(),
     hasMerchantReturnPolicy: buildMerchantReturnPolicy(),
     shippingDetails: buildShippingDetails(productionDays),
   };

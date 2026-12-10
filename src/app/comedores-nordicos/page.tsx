@@ -12,6 +12,7 @@ import {
   buildBreadcrumbSchema,
   buildFaqPageSchema,
   SITE_NAME,
+  websiteRef,
 } from "@/lib/seo";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -195,11 +196,7 @@ const webPageSchema = {
   description: pageDescription,
   url: absoluteUrl(canonicalPath),
   inLanguage: "es-CL",
-  isPartOf: {
-    "@type": "WebSite",
-    name: SITE_NAME,
-    url: absoluteUrl("/"),
-  },
+  isPartOf: websiteRef(),
 };
 
 const structuredData = [

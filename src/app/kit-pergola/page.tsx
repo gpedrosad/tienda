@@ -9,7 +9,9 @@ import {
   absoluteUrl,
   buildBreadcrumbSchema,
   buildFaqPageSchema,
+  organizationRef,
   SITE_NAME,
+  websiteRef,
 } from "@/lib/seo";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -202,11 +204,7 @@ const serviceSchema = {
   serviceType: "Kit de uniones metálicas para pérgola",
   description: pageDescription,
   image: [absoluteUrl(heroImage), absoluteUrl(systemImage)],
-  provider: {
-    "@type": "Organization",
-    name: SITE_NAME,
-    url: absoluteUrl("/"),
-  },
+  provider: organizationRef(),
   areaServed: {
     "@type": "Country",
     name: "Chile",
@@ -247,11 +245,7 @@ const webPageSchema = {
   description: pageDescription,
   url: absoluteUrl(canonicalPath),
   inLanguage: "es-CL",
-  isPartOf: {
-    "@type": "WebSite",
-    name: SITE_NAME,
-    url: absoluteUrl("/"),
-  },
+  isPartOf: websiteRef(),
   primaryImageOfPage: {
     "@type": "ImageObject",
     url: absoluteUrl(heroImage),

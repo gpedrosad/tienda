@@ -58,6 +58,14 @@ export function getVisibleProducts(items: Product[] = products) {
   return items.filter(hasProductImage);
 }
 
+/** Minúsculas y sin tildes, para comparar textos («Trípode» = «tripode», «Futón» = «futon»). */
+export function foldText(value: string) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
 export function slugifyCategory(category: string) {
   return category
     .normalize("NFD")

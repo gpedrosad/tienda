@@ -5,6 +5,7 @@ import {
   clampMetaDescription,
   fitAbsoluteTitle,
   MERCHANT_RETURN_DAYS,
+  organizationRef,
   RETURN_POLICY_PATH,
   RETURN_SHIPPING_FEES,
   SITE_NAME,
@@ -199,7 +200,7 @@ export function buildLandingSchemaGraph(config: ServiceLandingConfig) {
       "@type": "Service",
       name: config.serviceName,
       serviceType: config.serviceType,
-      provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
+      provider: organizationRef(),
       areaServed: config.areaServed ?? { "@type": "Country", name: "Chile" },
       description: config.pageDescription,
       ...(config.heroImage ? { image: absoluteUrl(config.heroImage.src) } : {}),
@@ -216,14 +217,8 @@ export function buildLandingSchemaGraph(config: ServiceLandingConfig) {
       name: config.pageTitle,
       description: config.pageDescription,
       url: absoluteUrl(config.canonicalPath),
-      mainEntity: {
-        "@type": "Organization",
-        name: SITE_NAME,
-        url: absoluteUrl("/"),
-        foundingDate: FOUNDING_YEAR_LABEL,
-        description: config.pageDescription,
-        areaServed: { "@type": "Country", name: "Chile" },
-      },
+      // La organización completa (foundingDate, areaServed, etc.) la emite el layout con este @id.
+      mainEntity: organizationRef(),
     });
   }
 
@@ -1600,7 +1595,7 @@ export const mueblesChillanLandingConfig: ServiceLandingConfig = {
       description: "Mesones, cubiertas e islas de cocina a medida en madera.",
     },
     {
-      href: "/collections/mesas",
+      href: "/mesas-de-comedor",
       title: "Mesas de comedor de madera",
       description: "Mesas de madera maciza para 4, 6 u 8 personas.",
     },
@@ -1882,6 +1877,8 @@ const RETURN_CONTACT_TEXT = "WhatsApp al +56 9 9549 7838 o al correo hola@ideama
 
 export const cambiosDevolucionesLandingConfig: ServiceLandingConfig = {
   canonicalPath: RETURN_POLICY_PATH,
+  // Publicada el 2026-11-24 (commit 84e588e). Sin esta fecha el sitemap usaba el fallback del 2026-06-15.
+  updatedAt: "2026-11-24",
   pageTitle: `Cambios y devoluciones: ${MERCHANT_RETURN_DAYS} días | Idea Madera`,
   pageDescription: `Cambia o devuelve tu compra en ${MERCHANT_RETURN_DAYS} días si está en su estado original y sin uso. Garantía de ${WARRANTY_MONTHS} meses contra defectos de fabricación. Coordina por WhatsApp.`,
   keywords: [

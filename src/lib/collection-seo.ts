@@ -42,11 +42,13 @@ export const collectionSeoByHandle: Record<string, CollectionSeo> = {
       "Catálogo de muebles de madera fabricados en Chillán: mesas, sillas, bancas, veladores y más. Cotiza por WhatsApp con envío a todo Chile.",
   },
   mesas: {
-    updatedAt: "2026-11-28",
-    h1: "Mesas de comedor de madera y ratonas para living",
-    metadataTitle: "Mesas de Comedor de Madera y Ratonas | Chile",
+    // QW-1 (2026-12-09): la colección pasa a ser el hub genérico «mesas de madera».
+    // «Mesas de comedor» queda para /mesas-de-comedor (evita canibalización).
+    updatedAt: "2026-12-09",
+    h1: "Mesas de madera: comedor, centro y redondas",
+    metadataTitle: "Mesas de Madera: Comedor, Centro y Redondas",
     description:
-      "Mesas de comedor de madera maciza para 4, 6 u 8 personas. También mesas ratonas para living. Fabricación en Chile, desde $159.990. Cotiza por WhatsApp.",
+      "Mesas de madera maciza hechas en Chillán: de comedor, ratonas y redondas, con foto, medidas y precio desde $159.990. Cotiza por WhatsApp.",
     intro:
       "Catálogo de mesas de madera maciza fabricadas en Chillán: mesas de comedor rectangulares y redondas para 4, 6 u 8 personas, y mesas ratonas bajas para el sofá del living. Si buscas una mesa de comedor de madera, aquí encuentras opciones con distintos estilos y medidas. También ofrecemos mesas ratonas (también llamadas mesas de centro) para el living. Cada modelo incluye foto, precio vigente y medidas. Cotizamos medidas especiales, terminaciones y despacho por WhatsApp. Precio desde $159.990.",
     guideTitle: "Cómo elegir tu mesa de comedor de madera",
@@ -92,6 +94,11 @@ export const collectionSeoByHandle: Record<string, CollectionSeo> = {
         href: "/mesas-de-comedor",
         title: "Mesas de comedor de madera",
         description: "Solo mesas de comedor: rectangulares y redondas, en natural o negro.",
+      },
+      {
+        href: "/mesas-redondas-de-madera",
+        title: "Mesas redondas de madera",
+        description: "Los modelos redondos del catálogo, con diámetro y alto publicados.",
       },
       {
         href: "/guias/medidas-mesa-comedor",

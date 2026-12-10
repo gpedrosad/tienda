@@ -188,14 +188,16 @@ export default function Footer({ creditsAnchor = true }: { creditsAnchor?: boole
           </div>
           <p className="text-xs leading-relaxed text-canvas/60">
             © 2026 Idea Madera · Sitio por{' '}
-            <WhatsAppAnchor
+            {/* Enlace simple: no es un contacto de la tienda y no debe contar como whatsapp_click (key event). */}
+            <a
               href="https://wa.me/56968257817"
-              placement="footer_credit"
-              productTitle="Gonzalo Pedrosa"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-fb-disable-auto-event-tracking="true"
               className="underline decoration-white/20 underline-offset-2 transition-colors hover:text-white hover:decoration-white"
             >
               Gonzalo Pedrosa
-            </WhatsAppAnchor>
+            </a>
           </p>
         </div>
       </div>
