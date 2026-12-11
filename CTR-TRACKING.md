@@ -2,6 +2,25 @@
 
 Registro de cambios hechos para ganar el clic. Las métricas «antes» salen del encargo (Search Console), no de un pull nuevo de este entorno.
 
+## 2026-12-11 — Lote 53: reintento CTR de la guía de medidas de mesa de comedor (medición 14 d)
+
+Search Console (último día 2026-12-10; 09–10/12 pueden no ser finales). 90d (2026-09-12..2026-12-10): 1142 clics / 84.160 impr / CTR 1.36 % / pos 8.2. 7d (2026-12-04..2026-12-10): 134 clics / 11.928 impr / CTR 1.12 % / pos 7.8 vs prev7 (2026-11-27..2026-12-03): 119 clics / 12.690 impr / CTR 0.94 % / pos 8.0. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas entre el 04/12 y el 10/12 (incluida la auditoría técnica del 10/12 y el contenido del 10/12). Hoy se midió a 14 d el lote del 27/11 (antes 13–26/11 vs después 27/11–10/12). Medir 2026-12-25 (14 d).
+
+### `/guias/medidas-mesa-comedor`
+
+Antes: 28d (2026-11-13..2026-12-10): 8 clics / 5152 impr / CTR 0.16 % / pos 7.2; 7d 1/1352 vs prev7 3/1391. Consultas: «altura mesa comedor» 0 clics/155 impr, pos 11.8; «altura de mesa comedor» 1 clic/103 impr, pos 16.8; «altura de una mesa de comedor» 0/43, pos 6.3; «medidas mesa comedor 6 personas» 0/41, pos 5.9.
+Consulta objetivo: «altura mesa comedor / cuánto mide una mesa de comedor». Title `Medidas mesa comedor: altura 75 cm y tamaño para 6 personas` → `Altura y medidas de mesa de comedor: tabla por personas`. Meta → «¿Cuánto mide una mesa de comedor? Tabla de largo y ancho según cuántas personas se sientan, mesa rectangular o redonda, altura y circulación.». H1: igual. updatedAt/updatedDate 2026-12-11. Motivo: seis variantes con cifras en title/meta quedaron en 0,1–0,4 %; este snippet prueba la hipótesis de «zero-click» (no da el dato en la SERP y ofrece la tabla y la circulación como motivo de clic). Las cifras siguen intactas en la página. Si a 14 d no supera ~0,40 %, revertir al snippet del 04/11 y no tocar más.
+Modelo: claude-opus-5-5. Aplicado 2026-12-11. Medir 2026-12-25 (14 d).
+
+No aplicado: `/guias/medidas-peldanos-escalera` (28d 17/4432, 0,38 %, pos 5,4): el title del 23/11 ya ganó (0,18 → 0,50 % a 14 d); otro cambio reiniciaría una medición positiva. El empuje en peldaños sigue por otras páginas del clúster.
+
+### Mediciones (sin control, no causal)
+
+- L46 (11-27, 14d) `/guias/medidas-mesa-comedor`: 2026-11-13..2026-11-26 4/2409 (CTR 0.17 %, pos 7.6) → 2026-11-27..2026-12-10 4/2743 (CTR 0.15 %, pos 6.8). Sin cambio claro → reintento distinto hoy.
+- Contenido 11-26 (14d) `/guias/medidas-velador` (nueva): 0/0 → 4/1113 (CTR 0.36 %, pos 7.4).
+- Contenido 11-26 (14d) `/peldanos-a-medida`: 14/587 (2.39 %, pos 8.7) → 8/539 (1.48 %, pos 9.3); su snippet ya se revirtió el 07/12 (se mide el 21/12).
+
+
 ## 2026-12-09 — Lote 52: reversión CTR de la guía de medidas de puertas al snippet del 08/11 (medición 14 d)
 
 Search Console (último día completo 2026-12-08). 90d: 1122 clics / 81.323 impr / CTR 1.38 % / pos 8.2. 7d (2026-12-02..2026-12-08): 133 clics / 12.473 impr / CTR 1.07 % / pos 7.9 vs prev7 (2026-11-25..2026-12-01): 123 clics / 12.219 impr / CTR 1.01 % / pos 7.8. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días (02–08/12). Hoy se midió a 14 d el lote del 25/11 (antes 11–24/11 vs después 25/11–08/12). Medir 2026-12-23 (14 d).
