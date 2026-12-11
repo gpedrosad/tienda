@@ -37,5 +37,13 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/collections/:path*", "/products/:path*"],
+  // Solo corre cuando hay algo que limpiar: page en colecciones o pr_* de Shopify en productos.
+  matcher: [
+    { source: "/collections/:path*", has: [{ type: "query", key: "page" }] },
+    { source: "/products/:path*", has: [{ type: "query", key: "pr_prod_strat" }] },
+    { source: "/products/:path*", has: [{ type: "query", key: "pr_rec_id" }] },
+    { source: "/products/:path*", has: [{ type: "query", key: "pr_rec_pid" }] },
+    { source: "/products/:path*", has: [{ type: "query", key: "pr_ref_pid" }] },
+    { source: "/products/:path*", has: [{ type: "query", key: "pr_seq" }] },
+  ],
 };
