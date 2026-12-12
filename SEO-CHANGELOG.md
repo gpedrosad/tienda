@@ -1,5 +1,36 @@
 # SEO Changelog — Idea Madera
 
+## 2026-12-12 — Contenido nuevo: refuerzo de /peldanos-escalera-concreto (huellas y recubrimiento sobre hormigón)
+
+### `/peldanos-escalera-concreto`
+- `updatedAt` pasa a `2026-12-12`. No cambian pageTitle, pageDescription, h1, eyebrow, heroParagraph ni keywords.
+- Datos de partida (28 d hasta 2026-12-10): 162 impresiones y posición media 10,2. Las impresiones crecen x3,9 respecto del ritmo previo.
+- Nueva sección **«Huellas para escalera de hormigón: peldaño, huella y recubrimiento»**:
+  - Aclara el vocabulario que usa la gente: peldaño, huella, pisada, contrahuella y recubrimiento o revestimiento.
+  - Deja claro que el taller fabrica la huella de madera a medida para una escalera existente.
+  - Deriva las escaleras nuevas a `/peldanos-a-medida` y la estructura metálica a `/peldanos-flotantes`, para no canibalizar «peldaños para escaleras».
+  - Queries objetivo:
+    - «huellas para escalera» (2 impr, p7, 1 clic)
+    - «huellas para escaleras» (1, p7)
+    - «huella de escalera» (1, p2)
+    - «peldaño hormigon» (2, p4)
+    - «peldaños de hormigon» (2, p2,5)
+    - «recubrimiento para escaleras de concreto» (1, p1)
+- Nueva sección **«Antes de cotizar: madera, terminación y espesor»**:
+  - La especie y la terminación se conversan al cotizar.
+  - El espesor se define con quien instala.
+  - La contrahuella solo va si se pide y el montaje no está incluido salvo confirmación.
+  - Enlaza a `/guias/elegir-madera-peldanos` y `/guias/medidas-peldanos-escalera`.
+  - Menciona el taller en Chillán desde 1993 y el despacho a todo Chile.
+- 3 FAQs nuevas al final:
+  - «¿Qué son las huellas para escalera?»
+  - «¿Cómo pido un recubrimiento de madera para una escalera de concreto?»
+  - «¿Hacen también peldaños para una escalera nueva?», con enlace a `/peldanos-a-medida`.
+- Contexto de canibalización: «peldaños para escaleras» (14 impr, p20,6) y «peldaños de escalera» (6, p9,5) se derivan a `/peldanos-a-medida`. Esta página no apunta a esas queries.
+- Medir: 2026-12-26 (14 d) y 2027-01-09 (28 d).
+  - Revisar posición e impresiones de «huellas para escalera», «peldaño hormigon», «peldaños de hormigon» y «recubrimiento para escaleras de concreto».
+  - Confirmar que «peldaños para escaleras» siga posicionando con `/peldanos-a-medida` como URL principal.
+
 ## 2026-12-11 — Lote 53: reintento CTR de la guía de medidas de mesa de comedor (medición 14 d)
 
 Search Console (último día 2026-12-10; 09–10/12 pueden no ser finales). 90d (2026-09-12..2026-12-10): 1142 clics / 84.160 impr / CTR 1.36 % / pos 8.2. 7d (2026-12-04..2026-12-10): 134 clics / 11.928 impr / CTR 1.12 % / pos 7.8 vs prev7 (2026-11-27..2026-12-03): 119 clics / 12.690 impr / CTR 0.94 % / pos 8.0. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas entre el 04/12 y el 10/12 (incluida la auditoría técnica del 10/12 y el contenido del 10/12). Hoy se midió a 14 d el lote del 27/11 (antes 13–26/11 vs después 27/11–10/12). Medir 2026-12-25 (14 d).

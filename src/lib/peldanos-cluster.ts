@@ -260,7 +260,7 @@ export const peldanosChillanLandingConfig: ServiceLandingConfig = {
 
 export const peldanosConcretoLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/peldanos-escalera-concreto",
-  updatedAt: "2026-10-25",
+  updatedAt: "2026-12-12",
   breadcrumbLabel: "Escalera de concreto",
   breadcrumbParent: peldanosParent,
   pageTitle: "Peldaños para Escalera de Concreto | Idea Madera",
@@ -343,6 +343,26 @@ export const peldanosConcretoLandingConfig: ServiceLandingConfig = {
         "Las fotos de peldaños flotantes del taller están sobre estructura metálica, no sobre losa. Sirven para ver la pieza de madera. La fijación —cómo se ancla la huella al concreto— no está descrita en este encargo y no se asume incluida.",
       ],
     },
+    {
+      title: "Huellas para escalera de hormigón: peldaño, huella y recubrimiento",
+      paragraphs: [
+        "Cada persona lo busca con otras palabras: peldaños de hormigón, huellas para escalera, pisadas de madera, recubrimiento o revestimiento de madera para escalera de concreto. Casi siempre se trata de lo mismo. La escalera ya está construida en concreto y quieres cubrir con madera la parte donde se pisa.",
+        "Para esa escalera fabricamos la huella de madera a medida, cortada según los datos de cada escalón. El peldaño de hormigón no lo hacemos ni lo modificamos. Si la escalera todavía no existe o buscas huellas para otra estructura, revisa [peldaños para escaleras a medida](/peldanos-a-medida). Si quieres peldaños a la vista sobre una estructura metálica, revisa [peldaños flotantes](/peldanos-flotantes).",
+      ],
+      bullets: [
+        "Peldaño: el escalón completo. En tu caso es el de hormigón que ya existe.",
+        "Huella o pisada: la superficie horizontal donde apoyas el pie. Es la pieza de madera que cortamos.",
+        "Contrahuella: el frente vertical del escalón.",
+        "Recubrimiento o revestimiento: cubrir la pisada de concreto con madera sin cambiar la estructura.",
+      ],
+    },
+    {
+      title: "Antes de cotizar: madera, terminación y espesor",
+      paragraphs: [
+        "No necesitas llegar con todo resuelto. La especie de madera y la terminación las conversamos al cotizar, según el uso que tendrá la escalera y lo que nos cuentes del lugar. Si quieres llegar con una preferencia, revisa [cómo elegir madera para peldaños](/guias/elegir-madera-peldanos).",
+        "El espesor defínelo con quien va a instalar, porque esa persona conoce el soporte y cómo quedan los encuentros con el piso. Antes de medir, usa como referencia práctica las [medidas de huella y contrahuella](/guias/medidas-peldanos-escalera). La contrahuella solo se fabrica si la pides. El montaje no está incluido, salvo que lo confirmemos en la respuesta. Fabricamos en nuestro taller de Chillán desde 1993 y despachamos a todo Chile.",
+      ],
+    },
   ],
   stepsTitle: "Cómo cotizar el revestimiento de madera",
   steps: [
@@ -400,6 +420,21 @@ export const peldanosConcretoLandingConfig: ServiceLandingConfig = {
       question: "¿Puedo usar estas huellas en una escalera exterior?",
       answer:
         "Las referencias que mostramos son de interior. Si el proyecto queda al sol o a la lluvia, dínoslo al cotizar. No prometemos un comportamiento a la intemperie sin revisar el uso.",
+    },
+    {
+      question: "¿Qué son las huellas para escalera?",
+      answer:
+        "La huella es la parte horizontal del peldaño, donde apoyas el pie. Las huellas para escalera son las piezas de madera que forman o cubren esa pisada. En esta página son huellas para revestir una escalera de concreto u hormigón que ya existe, cortadas a la medida de cada escalón.",
+    },
+    {
+      question: "¿Cómo pido un recubrimiento de madera para una escalera de concreto?",
+      answer:
+        "Escríbenos por WhatsApp. Envía fotos de la escalera de frente y de costado, el largo y el fondo de cada peldaño, el espesor que necesitas y la comuna de despacho. Si también quieres contrahuella o montaje, indícalo en el mismo mensaje.",
+    },
+    {
+      question: "¿Hacen también peldaños para una escalera nueva?",
+      answer:
+        "Sí, fabricamos las huellas de madera a medida. Puedes cotizarlas en [peldaños para escaleras a medida](/peldanos-a-medida). La estructura de la escalera no la hacemos: cortamos la madera según las medidas de esa estructura.",
     },
   ],
   relatedLinks: linksExcept("/peldanos-escalera-concreto"),
