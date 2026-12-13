@@ -3,6 +3,7 @@ import { faqAnswerText } from "@/lib/inline-link-text";
 import {
   absoluteUrl,
   clampMetaDescription,
+  DEFAULT_OG_IMAGE,
   fitAbsoluteTitle,
   MERCHANT_RETURN_DAYS,
   organizationRef,
@@ -110,7 +111,12 @@ export function buildLandingMetadata(config: ServiceLandingConfig): Metadata {
         height: config.heroImage.height,
         alt: config.heroImage.alt,
       }
-    : { url: "/logonegro.png", width: 800, height: 800, alt: SITE_NAME };
+    : {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — muebles de madera en Chile`,
+      };
 
   const title = fitAbsoluteTitle(config.pageTitle);
   const description = clampMetaDescription(config.pageDescription);
@@ -149,37 +155,29 @@ export function buildLandingMetadata(config: ServiceLandingConfig): Metadata {
   };
 }
 
-function buildBreadcrumbFromLabel(config: ServiceLandingConfig) {
+export function getLandingBreadcrumbItems(
+  config: ServiceLandingConfig,
+): Array<{ name: string; path: string }> {
+  if (config.breadcrumbItems) return config.breadcrumbItems;
+
   const breadcrumbName = config.breadcrumbLabel ?? config.h1;
-  const itemListElement: Record<string, unknown>[] = [
-    { "@type": "ListItem", position: 1, name: "Inicio", item: absoluteUrl("/") },
-  ];
+  const items: Array<{ name: string; path: string }> = [{ name: "Inicio", path: "/" }];
   if (config.breadcrumbParent) {
-    itemListElement.push({
-      "@type": "ListItem",
-      position: 2,
-      name: config.breadcrumbParent.name,
-      item: absoluteUrl(config.breadcrumbParent.path),
-    });
+    items.push({ name: config.breadcrumbParent.name, path: config.breadcrumbParent.path });
   }
-  itemListElement.push({
-    "@type": "ListItem",
-    position: itemListElement.length + 1,
-    name: breadcrumbName,
-    item: absoluteUrl(config.canonicalPath),
-  });
-  return itemListElement;
+  items.push({ name: breadcrumbName, path: config.canonicalPath });
+  return items;
 }
 
 export function buildLandingSchemaGraph(config: ServiceLandingConfig) {
-  const itemListElement: Record<string, unknown>[] = config.breadcrumbItems
-    ? config.breadcrumbItems.map((item, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: item.name,
-        item: absoluteUrl(item.path),
-      }))
-    : buildBreadcrumbFromLabel(config);
+  const itemListElement: Record<string, unknown>[] = getLandingBreadcrumbItems(config).map(
+    (item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    }),
+  );
   const graph: Record<string, unknown>[] = [
     {
       "@type": "BreadcrumbList",
@@ -1234,7 +1232,7 @@ export const quienesSomosLandingConfig: ServiceLandingConfig = {
 export const contactoLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/contacto",
   updatedAt: "2026-11-04",
-  pageTitle: "Contacto | Cotiza por WhatsApp",
+  pageTitle: "Contacto y Taller en Chillán | Idea Madera",
   pageDescription:
     "Contáctanos para cotizar muebles de madera o piezas a medida. WhatsApp +56 9 9549 7838, hola@ideamadera.cl. Envíos a todo Chile.",
   keywords: [
@@ -1328,7 +1326,7 @@ export const contactoLandingConfig: ServiceLandingConfig = {
 export const mueblesCocinaChillanLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/muebles-de-cocina-chillan",
   updatedAt: "2026-10-30",
-  pageTitle: "Muebles de Cocina a Medida en Chillán | Mesones · Cotiza por WhatsApp",
+  pageTitle: "Muebles de Cocina y Mesones en Chillán | Idea Madera",
   pageDescription:
     "Muebles de cocina a medida en Chillán: mesones, cubiertas, islas de madera. Fabricación local, cotización por WhatsApp. Envío a todo Chile.",
   keywords: [

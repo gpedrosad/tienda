@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import { faqAnswerText } from "@/lib/inline-link-text";
-import { absoluteUrl, clampMetaDescription, fitAbsoluteTitle, organizationRef, SITE_NAME } from "@/lib/seo";
+import {
+  absoluteUrl,
+  clampMetaDescription,
+  DEFAULT_OG_IMAGE,
+  fitAbsoluteTitle,
+  organizationRef,
+  SITE_NAME,
+} from "@/lib/seo";
 import { peldanosGuidePaths } from "@/lib/peldanos-guides";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -73,7 +80,12 @@ export function buildGuideMetadata(config: GuideConfig): Metadata {
         height: config.heroImage.height,
         alt: config.heroImage.alt,
       }
-    : { url: "/logonegro.png", width: 800, height: 800, alt: SITE_NAME };
+    : {
+        url: absoluteUrl(DEFAULT_OG_IMAGE),
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — muebles de madera en Chile`,
+      };
 
   return {
     title: { absolute: title },
@@ -147,7 +159,7 @@ export function buildGuideSchemaGraph(config: GuideConfig) {
       "@type": "Article",
       headline: config.h1,
       description: config.pageDescription,
-      ...(config.heroImage ? { image: absoluteUrl(config.heroImage.src) } : {}),
+      image: absoluteUrl(config.heroImage?.src ?? DEFAULT_OG_IMAGE),
       author: organizationRef(),
       publisher: organizationRef(),
       ...(dates.published ? { datePublished: dates.published } : {}),

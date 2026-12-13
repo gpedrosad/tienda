@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { AiOutlineCar, AiOutlineCreditCard, AiOutlinePhone, AiOutlineSafety, AiOutlineUndo, AiOutlineSetting } from "react-icons/ai";
-import { DEFAULT_PRODUCTION_DAYS, MERCHANT_RETURN_DAYS, WARRANTY_MONTHS } from "@/lib/seo";
+import { DEFAULT_PRODUCTION_DAYS, MERCHANT_RETURN_DAYS, RETURN_POLICY_PATH, WARRANTY_MONTHS } from "@/lib/seo";
 
 export default function Accordion({
   productionDays = DEFAULT_PRODUCTION_DAYS,
@@ -20,7 +21,11 @@ export default function Accordion({
     },
     {
       title: "Cambios y devoluciones",
-      content: `Puedes cambiar o devolver el producto en un plazo de ${MERCHANT_RETURN_DAYS} días, siempre que se encuentre en su estado original y sin uso. Se aplican condiciones y restricciones según el tipo de producto.`
+      content: `Puedes cambiar o devolver el producto en un plazo de ${MERCHANT_RETURN_DAYS} días, siempre que se encuentre en su estado original y sin uso. Se aplican condiciones y restricciones según el tipo de producto.`,
+      link: {
+        href: RETURN_POLICY_PATH,
+        label: "Ver política de cambios y devoluciones",
+      },
     },
     {
       title: "Garantía",
@@ -123,6 +128,16 @@ export default function Accordion({
                 <p className="text-sm md:text-base text-ink-muted leading-relaxed">
                   {item.content}
                 </p>
+                {item.link ? (
+                  <p className="mt-2 text-sm">
+                    <Link
+                      href={item.link.href}
+                      className="text-ink underline decoration-wood/40 underline-offset-4 hover:decoration-wood"
+                    >
+                      {item.link.label}
+                    </Link>
+                  </p>
+                ) : null}
               </div>
             </div>
           </div>

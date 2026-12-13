@@ -24,6 +24,7 @@ import {
   buildFaqPageSchema,
   buildItemListSchema,
   buildOpenGraphDefaults,
+  buildSchemaGraph,
   buildTwitterDefaults,
   clampMetaDescription,
   documentTitle,
@@ -110,12 +111,13 @@ export async function generateMetadata({ params }: CollectionPageProps): Promise
   return {
     title: { absolute: fullTitle },
     description,
-    alternates: {
-      canonical: `/collections/${handle}`,
-    },
     ...(collection.isEmpty
       ? { robots: { index: false, follow: true } }
-      : {}),
+      : {
+          alternates: {
+            canonical: `/collections/${handle}`,
+          },
+        }),
     openGraph: {
       ...ogDefaults,
       title: fullTitle,
@@ -137,33 +139,26 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
   if (!collection) notFound();
 
   const collectionPath = `/collections/${handle}`;
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      buildBreadcrumbSchema([
-        { name: "Inicio", path: "/" },
-        { name: collection.h1, path: collectionPath },
-      ]),
-      // ItemList solo con elementos visibles (SEO-14): una colección vacía
-      // no emite lista para no contradecir el contenido real de la página.
-      ...(!collection.isEmpty
-        ? [
-            buildItemListSchema(
-              `${collection.metadataTitle} | ${SITE_NAME}`,
-              collection.products.map((product) => ({
-                name: product.name,
-                url: getProductPath(product),
-              })),
-            ),
-          ]
-        : []),
-      ...(collection.faqs?.length
-        ? [
-            buildFaqPageSchema(collection.faqs),
-          ]
-        : []),
-    ],
-  };
+  const structuredData = buildSchemaGraph(
+    buildBreadcrumbSchema([
+      { name: "Inicio", path: "/" },
+      { name: collection.h1, path: collectionPath },
+    ]),
+    // ItemList solo con elementos visibles (SEO-14): una colección vacía
+    // no emite lista para no contradecir el contenido real de la página.
+    !collection.isEmpty
+      ? buildItemListSchema(
+          `${collection.metadataTitle} | ${SITE_NAME}`,
+          collection.products.map((product) => ({
+            name: product.name,
+            url: getProductPath(product),
+          })),
+        )
+      : null,
+    !collection.isEmpty && collection.faqs && collection.faqs.length > 0
+      ? buildFaqPageSchema(collection.faqs)
+      : null,
+  );
 
   const whatsappMessage = collection.whatsappLines
     ? ["Hola Idea Madera", ...collection.whatsappLines].join("\n")
@@ -390,7 +385,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
         </section>
       ) : null}
     </main>
-    {whatsappMessage && collection.whatsappTitle ? (
+    {whatsappMessage && collection.whatsappTitle && !collection.isEmpty ? (
       <WhatsappButton
         productTitle={collection.whatsappTitle}
         buttonLabel={`Cotizar ${collection.whatsappTitle.toLowerCase()}`}

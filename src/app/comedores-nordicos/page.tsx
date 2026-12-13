@@ -11,10 +11,13 @@ import {
   absoluteUrl,
   buildBreadcrumbSchema,
   buildFaqPageSchema,
+  buildItemListSchema,
+  buildSchemaGraph,
+  DEFAULT_OG_IMAGE,
   SITE_NAME,
   websiteRef,
 } from "@/lib/seo";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { buildWhatsAppUrl, getProductPath } from "@/lib/whatsapp";
 
 const canonicalPath = "/comedores-nordicos";
 const pageTitle = "Comedor Nórdico de Madera: Mesas, Sillas y Bancas";
@@ -179,18 +182,31 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "es_CL",
     type: "website",
-    images: [{ url: "/logonegro.png", width: 800, height: 800, alt: SITE_NAME }],
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — muebles de madera en Chile`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: pageTitle,
     description: pageDescription,
-    images: [{ url: "/logonegro.png", width: 800, height: 800, alt: SITE_NAME }],
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — muebles de madera en Chile`,
+      },
+    ],
   },
 };
 
 const webPageSchema = {
-  "@context": "https://schema.org",
   "@type": "WebPage",
   name: pageTitle,
   description: pageDescription,
@@ -199,14 +215,21 @@ const webPageSchema = {
   isPartOf: websiteRef(),
 };
 
-const structuredData = [
+const structuredData = buildSchemaGraph(
   webPageSchema,
   buildBreadcrumbSchema([
     { name: "Inicio", path: "/" },
     { name: "Comedores nórdicos", path: canonicalPath },
   ]),
+  buildItemListSchema(
+    "Comedores nórdicos Idea Madera",
+    nordicProducts.map((product) => ({
+      name: product.name,
+      url: getProductPath(product),
+    })),
+  ),
   buildFaqPageSchema(faqItems),
-];
+);
 
 export default function ComedoresNordicosPage() {
   return (
@@ -217,6 +240,19 @@ export default function ComedoresNordicosPage() {
         {/* Hero */}
         <section className="border-b border-line bg-gradient-to-b from-canvas to-white">
           <div className="mx-auto max-w-6xl px-4 pt-24 pb-12 md:pt-32 md:pb-16">
+            <nav aria-label="Breadcrumb" className="mb-4 text-xs tracking-wide text-ink-muted">
+              <ol className="flex flex-wrap items-center gap-1.5">
+                <li>
+                  <Link href="/" className="hover:text-ink">
+                    Inicio
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" className="text-ink">
+                  Comedores nórdicos
+                </li>
+              </ol>
+            </nav>
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight leading-tight font-semibold">
               Comedores nórdicos: mesas y sillas de madera
             </h1>

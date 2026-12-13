@@ -36,22 +36,19 @@ export default function ProductImage({
     ? ({ priority: true, fetchPriority: "high" } as const)
     : ({ loading: "lazy" } as const);
   const fit = `${coverBase ? "object-cover" : "object-contain"} ${coverSm ? "sm:object-cover" : "sm:object-contain"}`;
+  const needsContainBackdrop = !(coverBase && coverSm);
+  const backdrop = needsContainBackdrop
+    ? `${coverBase ? "" : "bg-canvas-deep"} ${coverSm ? "sm:bg-transparent" : "sm:bg-canvas-deep"}`
+    : "";
 
   return (
-    <>
-      {!(coverBase && coverSm) && (
-        <Image
-          src={src}
-          alt=""
-          aria-hidden="true"
-          fill
-          sizes="64px"
-          quality={40}
-          loading="lazy"
-          className={`scale-110 object-cover opacity-60 blur-2xl ${coverBase ? "hidden" : "block"} ${coverSm ? "sm:hidden" : "sm:block"}`}
-        />
-      )}
-      <Image src={src} alt={alt} fill sizes={sizes} className={`${fit} ${className}`} {...loading} />
-    </>
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      sizes={sizes}
+      className={`${fit} ${backdrop} ${className}`.trim()}
+      {...loading}
+    />
   );
 }

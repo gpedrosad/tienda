@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { FaSearch, FaTimes } from "react-icons/fa";
 import WhatsAppCTA, { WhatsAppAnchor } from "@/app/components/ui/WhatsAppCTA";
@@ -29,6 +29,7 @@ function Chevron({ open }: { open: boolean }) {
 
 export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [collectionsExpanded, setCollectionsExpanded] = useState(false);
   const [customExpanded, setCustomExpanded] = useState(false);
@@ -43,9 +44,14 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (searchQuery.trim()) {
-      onClose();
-      window.location.href = `/?search=${encodeURIComponent(searchQuery.trim())}#catalogo`;
+    const trimmed = searchQuery.trim();
+    if (!trimmed) return;
+    onClose();
+    if (pathname === "/") {
+      window.dispatchEvent(new CustomEvent("ideamadera:search", { detail: trimmed }));
+      document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      router.push(`/?search=${encodeURIComponent(trimmed)}#catalogo`);
     }
   };
 

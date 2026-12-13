@@ -53,6 +53,26 @@ const CATEGORY_TITLE_RULES: Record<
     comedorSuffix: "de Madera para Living",
     defaultSuffix: "de Madera",
   },
+  Racks: {
+    keyword: "rack",
+    comedorSuffix: "de Madera para TV y Living",
+    defaultSuffix: "de Madera",
+  },
+  Repisas: {
+    keyword: "repisa",
+    comedorSuffix: "de Madera para Muro",
+    defaultSuffix: "de Madera",
+  },
+  Separadores: {
+    keyword: "separador",
+    comedorSuffix: "de Ambientes en Madera",
+    defaultSuffix: "en Madera",
+  },
+  Escritorios: {
+    keyword: "escritorio",
+    comedorSuffix: "de Madera para Trabajo",
+    defaultSuffix: "de Madera",
+  },
 };
 
 function isSideboard(name: string) {
@@ -88,6 +108,7 @@ export function buildProductMetadataTitle(product: Product): string {
   }
 
   const name = product.name;
+  const hasMadera = foldText(name).includes("madera");
 
   if (nameAlreadyDescriptive(name)) {
     return name;
@@ -95,7 +116,7 @@ export function buildProductMetadataTitle(product: Product): string {
 
   const rules = CATEGORY_TITLE_RULES[product.category];
   if (!rules) {
-    return `${name} en Madera`;
+    return hasMadera ? name : `${name} en Madera`;
   }
 
   // Sin tildes: «Futón» debe seguir contando como keyword «futon» (el title no cambia por la tilde).
@@ -103,10 +124,10 @@ export function buildProductMetadataTitle(product: Product): string {
 
   if (product.category === "Mesas") {
     if (isSideboard(name)) {
-      return `${name} en Madera Maciza`;
+      return hasMadera ? name : `${name} en Madera Maciza`;
     }
     if (hasKeyword) {
-      if (impliesDiningTable(name) && name.length >= 30) {
+      if (hasMadera || (impliesDiningTable(name) && name.length >= 30)) {
         return name;
       }
       if (isLivingRoomTable(name) || impliesDiningTable(name)) {
@@ -118,6 +139,9 @@ export function buildProductMetadataTitle(product: Product): string {
   }
 
   if (hasKeyword) {
+    if (hasMadera) {
+      return name;
+    }
     const suffix =
       product.category === "Sitiales" && rules.livingSuffix
         ? rules.livingSuffix
@@ -134,6 +158,10 @@ export function buildProductMetadataTitle(product: Product): string {
     Percheros: "Perchero de Madera",
     Pisos: "Piso de Madera",
     Futon: "Futón de Madera",
+    Racks: "Rack de Madera",
+    Repisas: "Repisa de Madera",
+    Separadores: "Separador de Madera",
+    Escritorios: "Escritorio de Madera",
   };
 
   return `${name} — ${fallbackByCategory[product.category] ?? "Mueble en Madera"}`;

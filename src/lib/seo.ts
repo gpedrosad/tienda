@@ -149,10 +149,16 @@ export function documentTitle(title: string, limit = TITLE_LIMIT) {
   return compose();
 }
 
-/** Title que ya es el texto final. Si se pasa de 60, aplica la misma regla con marca. */
+/** Title que ya es el texto final. Añade marca si cabe en el límite; si se pasa de 60, aplica la regla con marca. */
 export function fitAbsoluteTitle(title: string, limit = TITLE_LIMIT) {
   const cleaned = title.replace(/\s+/g, " ").trim();
-  if (codePoints(cleaned) <= limit) return cleaned;
+  const hasBrand = cleaned.toLowerCase().includes(SITE_NAME.toLowerCase());
+  if (codePoints(cleaned) <= limit) {
+    if (!hasBrand && codePoints(`${cleaned}${BRAND_SUFFIX}`) <= limit) {
+      return `${cleaned}${BRAND_SUFFIX}`;
+    }
+    return cleaned;
+  }
   return documentTitle(cleaned, limit);
 }
 
@@ -206,7 +212,12 @@ export function buildOrganizationSchema() {
     "@id": ORGANIZATION_ID,
     name: SITE_NAME,
     url: SITE_URL,
-    logo: absoluteUrl(DEFAULT_OG_IMAGE),
+    logo: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/logonegro.png"),
+      width: 799,
+      height: 525,
+    },
     image: absoluteUrl(DEFAULT_OG_IMAGE),
     description: HOME_DESCRIPTION,
     telephone: SITE_PHONE,
@@ -317,6 +328,25 @@ export function buildItemListSchema(
   };
 }
 
+/** Envuelve nodos en un único `@graph` y elimina `@context` repetidos en nodos hijos. */
+export function buildSchemaGraph(
+  ...nodes: Array<Record<string, unknown> | null | undefined | false>
+) {
+  const graph = nodes
+    .filter((node): node is Record<string, unknown> => Boolean(node))
+    .map((node) => {
+      if (!("@context" in node)) return node;
+      const rest = { ...node };
+      delete rest["@context"];
+      return rest;
+    });
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": graph,
+  };
+}
+
 /**
  * Política de devoluciones (MerchantReturnPolicy) para ofertas y para la organización.
  * Con RETURN_SHIPPING_FEES "unconfirmed" se mantiene returnFees ReturnShippingFees sin monto, igual que antes.
@@ -401,18 +431,23 @@ export function buildShippingDetails(
 }
 
 export function buildProductOfferSchema(options: {
+  name?: string;
   url: string;
   price: number;
   availability: string;
   productionDays?: number;
+  priceValidUntil?: string;
 }) {
   const productionDays = options.productionDays ?? DEFAULT_PRODUCTION_DAYS;
+  const priceValidUntil = options.priceValidUntil ?? `${new Date().getUTCFullYear()}-12-31`;
 
   return {
     "@type": "Offer",
+    ...(options.name ? { name: options.name } : {}),
     url: options.url,
     priceCurrency: "CLP",
     price: options.price,
+    priceValidUntil,
     availability: options.availability,
     itemCondition: "https://schema.org/NewCondition",
     seller: organizationRef(),

@@ -31,7 +31,7 @@ function HeroBanner() {
             {SINCE_FOUNDING_LABEL} · Taller familiar en Chillán
           </p>
 
-          <h1 className="font-display hero-enter hero-enter-2 text-4xl md:text-6xl lg:text-7xl leading-[1.05] text-white tracking-tight text-balance font-semibold">
+          <h1 className="font-display text-4xl md:text-6xl lg:text-7xl leading-[1.05] text-white tracking-tight text-balance font-semibold">
             Muebles de madera en Chillán
           </h1>
 

@@ -4,10 +4,12 @@ import JsonLd from "@/app/components/JsonLd";
 import { buttonClasses } from "@/app/components/ui/Button";
 import ProductCard, { CATALOG_GRID_SIZES } from "@/app/components/ProductCard";
 import { getFeaturedProducts } from "@/lib/catalog";
+import { ALL_PRODUCTS_COLLECTION_PATH } from "@/lib/navigation";
 import {
   buildBreadcrumbSchema,
   buildItemListSchema,
   buildOpenGraphDefaults,
+  buildSchemaGraph,
   buildTwitterDefaults,
   clampMetaDescription,
   documentTitle,
@@ -40,22 +42,19 @@ export const metadata: Metadata = {
 
 export default function OfertasPage() {
   const featuredProducts = getFeaturedProducts(12);
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      buildBreadcrumbSchema([
-        { name: "Inicio", path: "/" },
-        { name: "Productos destacados", path: "/ofertas" },
-      ]),
-      buildItemListSchema(
-        "Productos destacados Idea Madera",
-        featuredProducts.map((product) => ({
-          name: product.name,
-          url: getProductPath(product),
-        })),
-      ),
-    ],
-  };
+  const structuredData = buildSchemaGraph(
+    buildBreadcrumbSchema([
+      { name: "Inicio", path: "/" },
+      { name: "Productos destacados", path: "/ofertas" },
+    ]),
+    buildItemListSchema(
+      "Productos destacados Idea Madera",
+      featuredProducts.map((product) => ({
+        name: product.name,
+        url: getProductPath(product),
+      })),
+    ),
+  );
 
   return (
     <>
@@ -90,14 +89,19 @@ export default function OfertasPage() {
                 {featuredProducts.length} productos seleccionados
               </p>
             </div>
-            <Link href="/#catalogo" className={buttonClasses({ variant: "secondary" })}>
+            <Link href={ALL_PRODUCTS_COLLECTION_PATH} className={buttonClasses({ variant: "secondary" })}>
               Ver catálogo completo
             </Link>
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} sizes={CATALOG_GRID_SIZES} />
+            {featuredProducts.map((product, index) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                priority={index === 0}
+                sizes={CATALOG_GRID_SIZES}
+              />
             ))}
           </div>
         </section>

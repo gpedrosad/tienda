@@ -117,10 +117,9 @@ export default function Footer({ creditsAnchor = true }: { creditsAnchor?: boole
                 <Image
                   src="/logonegro.png"
                   alt="Idea Madera"
-                  width={100}
-                  height={100}
+                  width={799}
+                  height={525}
                   sizes="64px"
-                  unoptimized
                   className="h-14 w-14 object-contain md:h-16 md:w-16"
                 />
               </Link>
