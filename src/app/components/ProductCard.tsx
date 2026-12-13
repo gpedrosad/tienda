@@ -1,8 +1,8 @@
 import React from "react";
 import ProductImage from "@/app/components/ui/ProductImage";
 import Link from "next/link";
-import { Product } from "@/data/products";
-import { productImageAlt } from "@/lib/catalog";
+import type { Product } from "@/data/products";
+import { productImageAlt } from "@/lib/catalog-helpers";
 import WhatsAppCTA from "@/app/components/ui/WhatsAppCTA";
 import { buttonClasses } from "@/app/components/ui/Button";
 import { buildProductWhatsAppMessage, buildWhatsAppUrl, getDefaultOrigin, formatCLP } from "@/lib/whatsapp";
@@ -25,8 +25,13 @@ export const RECOMMENDED_GRID_SIZES =
 /** Relacionados en la ficha: 2 columnas y 4 desde `lg`. */
 export const RELATED_GRID_SIZES = "(max-width: 1023px) 50vw, 25vw";
 
+export type ProductCardItem = Pick<
+  Product,
+  "id" | "handle" | "name" | "category" | "price" | "priceNote" | "imageUrl" | "material" | "dimensions" | "finish"
+>;
+
 interface ProductCardProps {
-  product: Product;
+  product: ProductCardItem;
   priority?: boolean;
   cta?: "whatsapp" | "ficha";
   sizes?: string;

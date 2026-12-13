@@ -182,8 +182,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: heroImage,
-        width: 1200,
-        height: 800,
+        width: 476,
+        height: 477,
         alt: "Pérgola modular armada con kit de uniones metálicas sobre suelo",
       },
     ],

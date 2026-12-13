@@ -42,7 +42,17 @@ function featuredProductsFor(ids: string[] | undefined) {
     .slice(0, 3);
 }
 
-function GuideHeroFigure({ image }: { image: NonNullable<GuideConfig["heroImage"]> }) {
+function GuideHeroFigure({
+  image,
+  priority = false,
+}: {
+  image: NonNullable<GuideConfig["heroImage"]>;
+  priority?: boolean;
+}) {
+  const loadingProps = priority
+    ? ({ priority: true, fetchPriority: "high" } as const)
+    : ({ loading: "lazy" } as const);
+
   return (
     <figure className="my-6">
       <Image
@@ -50,9 +60,9 @@ function GuideHeroFigure({ image }: { image: NonNullable<GuideConfig["heroImage"
         alt={image.alt}
         width={image.width}
         height={image.height}
-        loading="lazy"
         sizes="(max-width: 767px) 100vw, 768px"
         className="h-auto max-h-[min(42vw,220px)] w-full rounded-2xl object-cover object-center md:max-h-96"
+        {...loadingProps}
       />
       {image.caption ? (
         <figcaption className="mt-2 text-sm leading-relaxed text-ink-muted">{image.caption}</figcaption>
@@ -247,7 +257,7 @@ export default function GuidePage({ config }: { config: GuideConfig }) {
                 {config.intro}
               </p>
               {leadIndex == null && heroAfter == null && config.heroImage ? (
-                <GuideHeroFigure image={config.heroImage} />
+                <GuideHeroFigure image={config.heroImage} priority />
               ) : null}
               {updatedDate && (
                 <p className="mt-3 text-xs text-ink-muted">

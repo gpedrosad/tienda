@@ -23,7 +23,10 @@ export function getDefaultOrigin() {
   return process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL;
 }
 
-export function buildProductWhatsAppMessage(product: Product, origin = getDefaultOrigin()) {
+export function buildProductWhatsAppMessage(
+  product: Pick<Product, "id" | "handle" | "name" | "price" | "priceNote" | "finish">,
+  origin = getDefaultOrigin(),
+) {
   const cleanOrigin = origin.replace(/\/$/, "");
   const productPath = getProductPath(product);
 

@@ -94,8 +94,13 @@ export default function OfertasPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} sizes={CATALOG_GRID_SIZES} />
+            {featuredProducts.map((product, index) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                priority={index === 0}
+                sizes={CATALOG_GRID_SIZES}
+              />
             ))}
           </div>
         </section>
