@@ -149,10 +149,16 @@ export function documentTitle(title: string, limit = TITLE_LIMIT) {
   return compose();
 }
 
-/** Title que ya es el texto final. Si se pasa de 60, aplica la misma regla con marca. */
+/** Title que ya es el texto final. Añade marca si cabe en el límite; si se pasa de 60, aplica la regla con marca. */
 export function fitAbsoluteTitle(title: string, limit = TITLE_LIMIT) {
   const cleaned = title.replace(/\s+/g, " ").trim();
-  if (codePoints(cleaned) <= limit) return cleaned;
+  const hasBrand = cleaned.toLowerCase().includes(SITE_NAME.toLowerCase());
+  if (codePoints(cleaned) <= limit) {
+    if (!hasBrand && codePoints(`${cleaned}${BRAND_SUFFIX}`) <= limit) {
+      return `${cleaned}${BRAND_SUFFIX}`;
+    }
+    return cleaned;
+  }
   return documentTitle(cleaned, limit);
 }
 

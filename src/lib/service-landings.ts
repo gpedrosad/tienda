@@ -1232,7 +1232,7 @@ export const quienesSomosLandingConfig: ServiceLandingConfig = {
 export const contactoLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/contacto",
   updatedAt: "2026-11-04",
-  pageTitle: "Contacto | Cotiza por WhatsApp",
+  pageTitle: "Contacto y Taller en Chillán | Idea Madera",
   pageDescription:
     "Contáctanos para cotizar muebles de madera o piezas a medida. WhatsApp +56 9 9549 7838, hola@ideamadera.cl. Envíos a todo Chile.",
   keywords: [
@@ -1326,7 +1326,7 @@ export const contactoLandingConfig: ServiceLandingConfig = {
 export const mueblesCocinaChillanLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/muebles-de-cocina-chillan",
   updatedAt: "2026-10-30",
-  pageTitle: "Muebles de Cocina a Medida en Chillán | Mesones · Cotiza por WhatsApp",
+  pageTitle: "Muebles de Cocina y Mesones en Chillán | Idea Madera",
   pageDescription:
     "Muebles de cocina a medida en Chillán: mesones, cubiertas, islas de madera. Fabricación local, cotización por WhatsApp. Envío a todo Chile.",
   keywords: [
