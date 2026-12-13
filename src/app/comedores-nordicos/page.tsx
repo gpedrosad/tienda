@@ -11,11 +11,13 @@ import {
   absoluteUrl,
   buildBreadcrumbSchema,
   buildFaqPageSchema,
+  buildItemListSchema,
+  buildSchemaGraph,
   DEFAULT_OG_IMAGE,
   SITE_NAME,
   websiteRef,
 } from "@/lib/seo";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { buildWhatsAppUrl, getProductPath } from "@/lib/whatsapp";
 
 const canonicalPath = "/comedores-nordicos";
 const pageTitle = "Comedor Nórdico de Madera: Mesas, Sillas y Bancas";
@@ -205,7 +207,6 @@ export const metadata: Metadata = {
 };
 
 const webPageSchema = {
-  "@context": "https://schema.org",
   "@type": "WebPage",
   name: pageTitle,
   description: pageDescription,
@@ -214,14 +215,21 @@ const webPageSchema = {
   isPartOf: websiteRef(),
 };
 
-const structuredData = [
+const structuredData = buildSchemaGraph(
   webPageSchema,
   buildBreadcrumbSchema([
     { name: "Inicio", path: "/" },
     { name: "Comedores nórdicos", path: canonicalPath },
   ]),
+  buildItemListSchema(
+    "Comedores nórdicos Idea Madera",
+    nordicProducts.map((product) => ({
+      name: product.name,
+      url: getProductPath(product),
+    })),
+  ),
   buildFaqPageSchema(faqItems),
-];
+);
 
 export default function ComedoresNordicosPage() {
   return (
