@@ -206,7 +206,12 @@ export function buildOrganizationSchema() {
     "@id": ORGANIZATION_ID,
     name: SITE_NAME,
     url: SITE_URL,
-    logo: absoluteUrl(DEFAULT_OG_IMAGE),
+    logo: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/logonegro.png"),
+      width: 799,
+      height: 525,
+    },
     image: absoluteUrl(DEFAULT_OG_IMAGE),
     description: HOME_DESCRIPTION,
     telephone: SITE_PHONE,

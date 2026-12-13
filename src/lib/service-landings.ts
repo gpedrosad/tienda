@@ -3,6 +3,7 @@ import { faqAnswerText } from "@/lib/inline-link-text";
 import {
   absoluteUrl,
   clampMetaDescription,
+  DEFAULT_OG_IMAGE,
   fitAbsoluteTitle,
   MERCHANT_RETURN_DAYS,
   organizationRef,
@@ -110,7 +111,12 @@ export function buildLandingMetadata(config: ServiceLandingConfig): Metadata {
         height: config.heroImage.height,
         alt: config.heroImage.alt,
       }
-    : { url: "/logonegro.png", width: 800, height: 800, alt: SITE_NAME };
+    : {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — muebles de madera en Chile`,
+      };
 
   const title = fitAbsoluteTitle(config.pageTitle);
   const description = clampMetaDescription(config.pageDescription);

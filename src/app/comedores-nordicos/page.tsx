@@ -11,6 +11,7 @@ import {
   absoluteUrl,
   buildBreadcrumbSchema,
   buildFaqPageSchema,
+  DEFAULT_OG_IMAGE,
   SITE_NAME,
   websiteRef,
 } from "@/lib/seo";
@@ -179,13 +180,27 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "es_CL",
     type: "website",
-    images: [{ url: "/logonegro.png", width: 800, height: 800, alt: SITE_NAME }],
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — muebles de madera en Chile`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: pageTitle,
     description: pageDescription,
-    images: [{ url: "/logonegro.png", width: 800, height: 800, alt: SITE_NAME }],
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — muebles de madera en Chile`,
+      },
+    ],
   },
 };
 
