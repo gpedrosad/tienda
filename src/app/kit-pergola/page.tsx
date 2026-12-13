@@ -153,7 +153,7 @@ const faqItems = [
   },
 ];
 
-const heroImage = "/images/kit-pergola-instalada.png";
+const heroImage = "/images/kit-pergola-instalada.webp";
 const systemImage = "/images/kit-pergola-sistema.png";
 
 export const metadata: Metadata = {
@@ -268,28 +268,7 @@ export default function KitPergolaPage() {
     <>
       <JsonLd data={structuredData} />
 
-      <main className="min-h-screen bg-ink text-white">
-        <header className="border-b border-white/10">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 md:px-6">
-            <Link href="/" className="group">
-              <p className="font-display text-base font-semibold tracking-tight text-white group-hover:text-wood-light">
-                Idea Madera
-              </p>
-              <p className="mt-1 text-sm text-canvas/70">Kit uniones metálicas para pérgola</p>
-            </Link>
-            <WhatsAppCTA
-              href={whatsappHref}
-              label="Cotizar por WhatsApp"
-              placement="kit_pergola_header"
-              size="sm"
-              tone="dark"
-              fullWidthMobile={false}
-              productTitle="Kit pérgola"
-              className="shrink-0"
-            />
-          </div>
-        </header>
-
+      <main className="min-h-screen bg-ink pt-16 text-white md:pt-20">
         <section className="relative overflow-hidden">
           <div className="absolute inset-0">
             <Image

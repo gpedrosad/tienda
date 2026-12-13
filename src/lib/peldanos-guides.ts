@@ -113,7 +113,7 @@ export const medidasPeldanosGuideConfig: GuideConfig = {
       title: "De la medida a la cotización",
       content: [
         "Con largo, fondo, espesor, cantidad y comuna se puede cotizar en [peldaños a medida](/peldanos-a-medida). Si la obra está en Chillán o en Ñuble, la página de [peldaños en Chillán](/peldanos-madera-chillan) es el mismo encargo con el taller a la vista. Para la especie y la terminación, sigue la guía de [cómo elegir madera para peldaños](/guias/elegir-madera-peldanos).",
-        "Otros encargos del taller —cubiertas, puertas, molduras— parten en [muebles a medida](/muebles-a-medida). Esta guía no los cubre.",
+        "Otros encargos del taller —cubiertas, puertas— parten en [muebles a medida](/muebles-a-medida). Esta guía no los cubre.",
       ],
     },
   ],

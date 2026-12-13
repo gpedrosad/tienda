@@ -507,7 +507,7 @@ export const cotizarMueblesGuideConfig: GuideConfig = {
         "Para cotizar un mueble a medida con precisión, nos ayuda muchísimo recibir estos datos desde el primer mensaje:",
       ],
       bullets: [
-        "Tipo de pieza: mesa, cubierta, puerta, peldaño, moldura, mueble de cocina, etc.",
+        "Tipo de pieza: mesa, cubierta, puerta, peldaño, mueble de cocina, etc.",
         "Medidas: largo, ancho, alto, espesor o diámetro según aplique (en centímetros)",
         "Uso: interior, exterior, comedor, quincho, barra, etc.",
         "Comuna de entrega (para calcular despacho)",

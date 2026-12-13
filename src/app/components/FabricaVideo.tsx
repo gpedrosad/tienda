@@ -1,16 +1,8 @@
 import Image from "next/image";
-import { AiOutlineWhatsApp } from "react-icons/ai";
+import Link from "next/link";
 import Reveal from "@/app/components/Reveal";
 import { buttonClasses } from "@/app/components/ui/Button";
-import { WhatsAppAnchor } from "@/app/components/ui/WhatsAppCTA";
 import { SINCE_FOUNDING } from "@/lib/founding";
-import { buildGeneralWhatsAppMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
-
-const storyWhatsAppUrl = buildWhatsAppUrl(
-  buildGeneralWhatsAppMessage("sección Nuestra historia", [
-    "Quiero conocer opciones de fabricación y cotización.",
-  ]),
-);
 
 export default function FabricaVideo() {
   return (
@@ -39,19 +31,12 @@ export default function FabricaVideo() {
             </p>
 
             <div className="pt-2">
-              <WhatsAppAnchor
-                href={storyWhatsAppUrl}
-                placement="home_story"
-                productTitle="Conócenos (Nuestra historia)"
-                className={buttonClasses({ variant: "primary", className: "group" })}
+              <Link
+                href="/quienes-somos"
+                className={buttonClasses({ variant: "primary" })}
               >
-                <span>Conócenos</span>
-                <AiOutlineWhatsApp
-                  size={20}
-                  className="group-hover:scale-110 transition-transform duration-200"
-                  style={{ transitionTimingFunction: "var(--ease-out-quart)" }}
-                />
-              </WhatsAppAnchor>
+                Conócenos
+              </Link>
             </div>
           </Reveal>
         </div>

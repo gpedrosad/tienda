@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import { isAnalyticsHost } from "@/lib/analytics-host";
 import { ensureGoogleTagManager } from "@/lib/gtm";
 
+// GTM-K452JXZZ carga Google Ads (etiqueta AW-310103339, remarketing y vinculador de conversiones).
+// GA4 va directo por gtag en layout.tsx; GTM no tiene etiqueta de GA4.
 const FACEBOOK_PIXEL_ID = "1591255851691449";
 const FALLBACK_DELAY_MS = 8000;
 

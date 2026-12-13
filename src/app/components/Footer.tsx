@@ -18,6 +18,7 @@ type FooterLink = { href: string; label: string };
 const shopLinks: FooterLink[] = [
   { href: ALL_PRODUCTS_COLLECTION_PATH, label: 'Productos' },
   { href: '/ofertas', label: 'Destacados' },
+  { href: '/comedores-nordicos', label: 'Comedores nórdicos' },
   { href: '/kit-pergola', label: 'Kit pérgola' },
   { href: '/tiny-house-dlt', label: 'Tiny house' },
 ];

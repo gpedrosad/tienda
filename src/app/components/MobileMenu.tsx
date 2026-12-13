@@ -266,6 +266,28 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               </li>
 
               <li {...revealClass(380)}>
+                <Link
+                  href="/comedores-nordicos"
+                  onClick={onClose}
+                  aria-current={isActive("/comedores-nordicos") ? "page" : undefined}
+                  className={itemClass}
+                >
+                  Comedores nórdicos
+                </Link>
+              </li>
+
+              <li {...revealClass(410)}>
+                <Link
+                  href="/guias"
+                  onClick={onClose}
+                  aria-current={isActive("/guias") ? "page" : undefined}
+                  className={itemClass}
+                >
+                  Guías
+                </Link>
+              </li>
+
+              <li {...revealClass(440)}>
                 <WhatsAppAnchor
                   href={contactUrl}
                   placement="mobile_nav"
