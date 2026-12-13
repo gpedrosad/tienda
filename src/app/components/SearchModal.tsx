@@ -130,9 +130,14 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (query.trim()) {
-      router.push(`/?search=${encodeURIComponent(query.trim())}#catalogo`);
-      onClose();
+    const trimmed = query.trim();
+    if (!trimmed) return;
+    onClose();
+    if (window.location.pathname === "/") {
+      window.dispatchEvent(new CustomEvent("ideamadera:search", { detail: trimmed }));
+      document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      router.push(`/?search=${encodeURIComponent(trimmed)}#catalogo`);
     }
   };
 

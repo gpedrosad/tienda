@@ -56,15 +56,38 @@ export default function HomePage() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const categoryParam = params.get("cat");
+    const searchParam = params.get("search")?.trim();
     const categoryExists = categoryOptions.some((option) => option.category === categoryParam);
 
     if (categoryParam && categoryExists) {
       setSelectedCategory(categoryParam);
     }
+
+    if (searchParam) {
+      setSearchTerm(searchParam);
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.delete("search");
+      window.history.replaceState(null, "", `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`);
+    }
   }, [categoryOptions]);
 
+  useEffect(() => {
+    const handleExternalSearch = (event: Event) => {
+      const term = (event as CustomEvent<string>).detail?.trim() ?? "";
+      setSearchTerm(term);
+      setSelectedCategory("Todas");
+    };
+
+    window.addEventListener("ideamadera:search", handleExternalSearch);
+    return () => window.removeEventListener("ideamadera:search", handleExternalSearch);
+  }, []);
+
+  const foldedSearch = foldText(searchTerm);
   const filteredProducts = sortedProducts.filter((product) => {
-    const matchesSearch = foldText(product.name).includes(foldText(searchTerm));
+    const matchesSearch =
+      !foldedSearch ||
+      foldText(product.name).includes(foldedSearch) ||
+      foldText(product.category).includes(foldedSearch);
     const matchesCategory = selectedCategory === "Todas" || product.category === selectedCategory;
     return matchesSearch && matchesCategory;
   });
