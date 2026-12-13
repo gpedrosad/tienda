@@ -9,12 +9,9 @@ export function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
 
   if (pathname.startsWith("/collections/") && searchParams.has("page")) {
-    const page = searchParams.get("page");
-    if (!page || page === "1") {
-      const cleanUrl = request.nextUrl.clone();
-      cleanUrl.searchParams.delete("page");
-      return NextResponse.redirect(cleanUrl, 308);
-    }
+    const cleanUrl = request.nextUrl.clone();
+    cleanUrl.searchParams.delete("page");
+    return NextResponse.redirect(cleanUrl, 308);
   }
 
   // Parámetros de recomendaciones Shopify que aún aparecen en GSC
