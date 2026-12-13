@@ -153,7 +153,7 @@ const faqItems = [
   },
 ];
 
-const heroImage = "/images/kit-pergola-instalada.png";
+const heroImage = "/images/kit-pergola-instalada.webp";
 const systemImage = "/images/kit-pergola-sistema.png";
 
 export const metadata: Metadata = {
