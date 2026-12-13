@@ -1367,8 +1367,8 @@ export const mueblesCocinaChillanLandingConfig: ServiceLandingConfig = {
   heroImage: {
     src: "/images/taller-idea-madera.webp",
     alt: "Taller de Idea Madera en Chillán, con muebles de madera en fabricación",
-    width: 1920,
-    height: 1920,
+    width: 1200,
+    height: 1200,
   },
   sectionTitle: "Muebles de cocina a medida en Chillán",
   sectionParagraph:
@@ -1509,8 +1509,8 @@ export const mueblesChillanLandingConfig: ServiceLandingConfig = {
   heroImage: {
     src: "/images/taller-idea-madera.webp",
     alt: "Taller de Idea Madera en Chillán, con muebles de madera en fabricación",
-    width: 1920,
-    height: 1920,
+    width: 1200,
+    height: 1200,
   },
   sectionTitle: "Fábrica de muebles en Chillán para cada espacio del hogar",
   sectionParagraph:

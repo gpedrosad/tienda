@@ -45,7 +45,7 @@ import {
 } from "@/lib/service-landings";
 
 /** Fotos que la página del kit muestra. No viven en un ServiceLandingConfig. */
-const KIT_PERGOLA_IMAGES = ["/images/kit-pergola-instalada.png", "/images/kit-pergola-sistema.png"];
+const KIT_PERGOLA_IMAGES = ["/images/kit-pergola-instalada.webp", "/images/kit-pergola-sistema.png"];
 
 const landingConfigs: ServiceLandingConfig[] = [
   peldanosLandingConfig,

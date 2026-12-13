@@ -41,7 +41,6 @@ const NORDIC_PRODUCT_IDS = [
   "banca-griega",
   "mesa-comedor-niza",
   "mesa-comedor-bolonia",
-  "futon-noruega",
 ];
 
 const nordicProducts = products
