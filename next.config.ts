@@ -2,12 +2,6 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "cdn.shopify.com",
-      },
-    ],
     // Menos variantes = menos transformaciones en Vercel (formato × ancho × calidad).
     formats: ["image/webp"],
     deviceSizes: [640, 828, 1080, 1200, 1920],

@@ -18,10 +18,6 @@ export const GUIDE_GRID_SIZES = "(max-width: 639px) 100vw, 33vw";
 export const THREE_COL_GRID_SIZES =
   "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw";
 
-/** Carrusel de recomendados: 1 / 2 / 4. */
-export const RECOMMENDED_GRID_SIZES =
-  "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw";
-
 /** Relacionados en la ficha: 2 columnas y 4 desde `lg`. */
 export const RELATED_GRID_SIZES = "(max-width: 1023px) 50vw, 25vw";
 
