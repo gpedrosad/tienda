@@ -212,12 +212,6 @@ export default function MesasDeCentroPage() {
               reducida (entre 40 y 50 cm) que sirve para apoyar objetos, decoración o bandejas mientras
               estás sentado en el sofá.
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-ink-muted md:text-base">
-              Al elegir una mesa ratona de madera, considera primero la altura del sofá. Si tu sofá tiene
-              cojines gruesos o muy blandos, prefiere una mesa más alta (cercana a los 50 cm) para compensar
-              el hundimiento del asiento. Si el sofá es bajo o firme, una mesa de 40 cm funciona bien. La idea
-              es que puedas alcanzar la superficie de la mesa cómodamente sin agacharte.
-            </p>
 
             <h2 className="font-display mt-10 text-2xl tracking-tight md:text-3xl font-semibold">
               Altura recomendada de una mesa ratona según el sofá
@@ -360,7 +354,7 @@ export default function MesasDeCentroPage() {
                 <p className="mt-1 text-xs text-ink-muted">Patas inclinadas, 100×60×40 cm, para living.</p>
               </Link>
               <Link href="/collections/mesas" className="rounded-xl border border-line bg-white p-4 shadow-sm hover:border-wood/40 transition-colors">
-                <p className="text-sm font-medium text-ink">Mesas ratonas de madera</p>
+                <p className="text-sm font-medium text-ink">Ver todas las mesas de comedor y living</p>
                 <p className="mt-1 text-xs text-ink-muted">Explora todas las mesas ratonas y de comedor en el catálogo.</p>
               </Link>
             </div>
@@ -374,8 +368,8 @@ export default function MesasDeCentroPage() {
               Cotiza tu mesa de centro
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-canvas/70 md:text-base">
-              Escribenos por WhatsApp para consultar precio, medidas, terminacion y despacho a tu
-              comuna. Fabricamos en madera maciza con envio a todo Chile.
+              Escríbenos por WhatsApp para consultar precio, medidas, terminación y despacho a tu
+              comuna. Fabricamos en madera maciza con envío a todo Chile.
             </p>
             <WhatsAppCTA
               href={whatsappHref}

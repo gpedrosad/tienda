@@ -90,10 +90,7 @@ export default function HomePage() {
             <Link href="/muebles-chillan" className="text-ink underline decoration-wood/40 underline-offset-4 hover:decoration-wood">
               fábrica de muebles en Chillán
             </Link>{" "}
-            {SINCE_FOUNDING}. Si buscas atención local desde Ñuble, entra a nuestra página de{" "}
-            <Link href="/muebles-chillan" className="text-ink underline decoration-wood/40 underline-offset-4 hover:decoration-wood">
-              mueblería en Chillán
-            </Link>. Encuentra{" "}
+            {SINCE_FOUNDING}. Encuentra{" "}
             <Link href="/mesas-de-comedor" className="text-ink underline decoration-wood/40 underline-offset-4 hover:decoration-wood">
               mesas de comedor de madera
             </Link>{" "}para 4, 6 u 8 personas,{" "}
