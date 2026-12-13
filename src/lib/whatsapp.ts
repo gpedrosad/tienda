@@ -1,5 +1,6 @@
 import type { Product } from "@/data/products";
 import { isAnalyticsHost } from "@/lib/analytics-host";
+import { ensureGoogleTagManager, pushDataLayerEvent } from "@/lib/gtm";
 
 export const WHATSAPP_PHONE = "56995497838";
 export const DEFAULT_SITE_URL = "https://www.ideamadera.cl";
@@ -96,6 +97,20 @@ export async function trackWhatsAppClick({
     };
   }
   win.gtag("event", "whatsapp_click", eventParams);
+
+  // Conversión de Google Ads (GTM-K452JXZZ escucha el evento custom
+  // "whatsapp_conversion"). Primero se asegura GTM: si aún no cargó, se carga
+  // ahora (una sola vez) y el evento queda encolado detrás de gtm.js; GTM lo
+  // procesa al terminar de cargar. La página sigue viva porque WhatsApp abre en
+  // otra pestaña/app. Las claves van siempre (undefined si no hay dato) para que
+  // el modelo de datos de GTM no arrastre el producto de un clic anterior.
+  ensureGoogleTagManager();
+  pushDataLayerEvent("whatsapp_conversion", {
+    page_path: eventParams.page_path,
+    placement,
+    product_id: productId,
+    product_name: productTitle,
+  });
 
   try {
     await fetch("/api/facebook-whatsapp", {

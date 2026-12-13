@@ -1201,7 +1201,7 @@ export const quienesSomosLandingConfig: ServiceLandingConfig = {
     {
       question: "¿Venden solo productos de catálogo?",
       answer:
-        "No. Además del catálogo, fabricamos piezas a medida como cubiertas, puertas, peldaños, molduras y proyectos personalizados.",
+        "No. Además del catálogo, fabricamos piezas a medida como cubiertas, puertas, peldaños y proyectos personalizados.",
     },
     {
       question: "¿Hacen envíos a todo Chile?",
@@ -1367,8 +1367,8 @@ export const mueblesCocinaChillanLandingConfig: ServiceLandingConfig = {
   heroImage: {
     src: "/images/taller-idea-madera.webp",
     alt: "Taller de Idea Madera en Chillán, con muebles de madera en fabricación",
-    width: 1920,
-    height: 1920,
+    width: 1200,
+    height: 1200,
   },
   sectionTitle: "Muebles de cocina a medida en Chillán",
   sectionParagraph:
@@ -1509,12 +1509,12 @@ export const mueblesChillanLandingConfig: ServiceLandingConfig = {
   heroImage: {
     src: "/images/taller-idea-madera.webp",
     alt: "Taller de Idea Madera en Chillán, con muebles de madera en fabricación",
-    width: 1920,
-    height: 1920,
+    width: 1200,
+    height: 1200,
   },
   sectionTitle: "Fábrica de muebles en Chillán para cada espacio del hogar",
   sectionParagraph:
-    "Si buscas una mueblería en Chillán con madera maciza y terminación prolija, aquí encuentras mesas de comedor, sillas, bancas, veladores, muebles de living y el [futón de madera](/collections/futon) del catálogo. Somos fábrica de muebles en Chillán: trabajamos para hogares de Ñuble y enviamos al resto de Chile con la misma calidad y atención. Para proyectos personalizados con medidas específicas ([cubiertas](/cubiertas-a-medida), [puertas](/puertas-a-medida), [peldaños](/peldanos-a-medida), molduras), visita nuestra página de [muebles a medida](/muebles-a-medida) en madera.",
+    "Si buscas una mueblería en Chillán con madera maciza y terminación prolija, aquí encuentras mesas de comedor, sillas, bancas, veladores, muebles de living y el [futón de madera](/collections/futon) del catálogo. Somos fábrica de muebles en Chillán: trabajamos para hogares de Ñuble y enviamos al resto de Chile con la misma calidad y atención. Para proyectos personalizados con medidas específicas ([cubiertas](/cubiertas-a-medida), [puertas](/puertas-a-medida), [peldaños](/peldanos-a-medida)), visita nuestra página de [muebles a medida](/muebles-a-medida) en madera.",
   featureCards: [
     {
       title: "Comedor",
@@ -1526,7 +1526,7 @@ export const mueblesChillanLandingConfig: ServiceLandingConfig = {
     },
     {
       title: "Proyectos especiales",
-      description: "Cubiertas, puertas, peldaños, molduras y muebles a pedido.",
+      description: "Cubiertas, puertas, peldaños y muebles a pedido.",
     },
   ],
   stepsTitle: "Cómo comprar muebles en Chillán con Idea Madera",
@@ -1573,12 +1573,12 @@ export const mueblesChillanLandingConfig: ServiceLandingConfig = {
     {
       question: "¿Qué tipo de muebles venden?",
       answer:
-        "Mesas, sillas, bancas, veladores, sitiales y piezas a medida. También cubiertas, puertas, peldaños y molduras.",
+        "Mesas, sillas, bancas, veladores, sitiales y piezas a medida. También cubiertas, puertas y peldaños.",
     },
     {
       question: "¿Hacen muebles a medida en Chillán?",
       answer:
-        "Sí. Además del catálogo de mesas, sillas y bancas de esta página, fabricamos proyectos personalizados: cubiertas, puertas, peldaños, molduras y muebles de cocina según medidas y especificaciones de tu proyecto. Revisa la página de muebles a medida en madera para más detalle.",
+        "Sí. Además del catálogo de mesas, sillas y bancas de esta página, fabricamos proyectos personalizados: cubiertas, puertas, peldaños y muebles de cocina según medidas y especificaciones de tu proyecto. Revisa la página de muebles a medida en madera para más detalle.",
     },
     {
       question: "¿Envían fuera de Chillán?",
@@ -1641,7 +1641,7 @@ export const mueblesAMedidaLandingConfig: ServiceLandingConfig = {
   updatedAt: "2026-12-04",
   pageTitle: "Muebles a Medida en Madera | Fabricación Chile",
   pageDescription:
-    "Muebles de madera a medida en Chile: cubiertas, puertas, peldaños, molduras y cocinas personalizadas. Cotiza tu proyecto por WhatsApp con envío nacional.",
+    "Muebles de madera a medida en Chile: cubiertas, puertas, peldaños y cocinas personalizadas. Cotiza tu proyecto por WhatsApp con envío nacional.",
   keywords: [
     "muebles a medida",
     "muebles de madera a medida",
@@ -1653,7 +1653,7 @@ export const mueblesAMedidaLandingConfig: ServiceLandingConfig = {
   eyebrow: "Fabricación a medida en madera",
   h1: "Muebles de madera a medida para tu proyecto",
   heroParagraph:
-    "Fabricamos piezas de madera a medida desde nuestro taller en Chillán: cubiertas y mesones para quincho o cocina, puertas personalizadas, peldaños para escaleras, molduras con perfil específico y muebles de cocina según tus medidas. Cada proyecto parte de tu idea y especificaciones exactas, con asesoría directa por WhatsApp y envío coordinado a todo Chile. Si buscas muebles de catálogo (mesas, sillas, bancas) fabricados localmente en Chillán, visita nuestra página de muebles en Chillán.",
+    "Fabricamos piezas de madera a medida desde nuestro taller en Chillán: cubiertas y mesones para quincho o cocina, puertas personalizadas, peldaños para escaleras y muebles de cocina según tus medidas. Cada proyecto parte de tu idea y especificaciones exactas, con asesoría directa por WhatsApp y envío coordinado a todo Chile. Si buscas muebles de catálogo (mesas, sillas, bancas) fabricados localmente en Chillán, visita nuestra página de muebles en Chillán.",
   badges: ["Taller en Chillán", "Fabricación a medida", "Envíos a todo Chile"],
   whatsappButtonLabel: "Cotizar proyecto a medida",
   whatsappProductTitle: "Muebles a medida",
@@ -1694,11 +1694,6 @@ export const mueblesAMedidaLandingConfig: ServiceLandingConfig = {
       title: "Peldaños para escaleras",
       description:
         "Peldaños a medida en largo, ancho y espesor para escaleras nuevas o remodelaciones.",
-    },
-    {
-      title: "Molduras y perfiles",
-      description:
-        "Molduras para muros, techos, marcos y vanos con perfil personalizado según referencia.",
     },
     {
       title: "Muebles de cocina",
@@ -1745,7 +1740,7 @@ export const mueblesAMedidaLandingConfig: ServiceLandingConfig = {
     {
       question: "¿Qué tipos de muebles fabrican a medida?",
       answer:
-        "Fabricamos cubiertas y mesones, puertas, peldaños, molduras, muebles de cocina y proyectos especiales en madera según tus medidas.",
+        "Fabricamos cubiertas y mesones, puertas, peldaños, muebles de cocina y proyectos especiales en madera según tus medidas.",
     },
     {
       question: "¿Qué información necesitan para cotizar?",
@@ -1770,12 +1765,12 @@ export const mueblesAMedidaLandingConfig: ServiceLandingConfig = {
     {
       question: "¿Puedo ver los otros servicios en detalle?",
       answer:
-        "Sí. Cada línea tiene su propia página: cubiertas a medida, puertas a medida, peldaños a medida y muebles de cocina en Chillán. Las molduras se cotizan desde esta página. Si buscas mesas, sillas o bancas de catálogo, visita muebles Chillán.",
+        "Sí. Cada línea tiene su propia página: cubiertas a medida, puertas a medida, peldaños a medida y muebles de cocina en Chillán. Si buscas mesas, sillas o bancas de catálogo, visita muebles Chillán.",
     },
     {
       question: "¿Cuál es la diferencia entre muebles a medida y la mueblería en Chillán?",
       answer:
-        "Esta página (muebles a medida) es para proyectos personalizados: cubiertas, puertas, peldaños, molduras, muebles de cocina y mesas de comedor a medida. La página de muebles en Chillán presenta el catálogo de mesas, sillas, bancas y veladores con medidas estándar. Ambos servicios se fabrican en el mismo taller con la misma calidad.",
+        "Esta página (muebles a medida) es para proyectos personalizados: cubiertas, puertas, peldaños, muebles de cocina y mesas de comedor a medida. La página de muebles en Chillán presenta el catálogo de mesas, sillas, bancas y veladores con medidas estándar. Ambos servicios se fabrican en el mismo taller con la misma calidad.",
     },
   ],
   relatedLinks: [

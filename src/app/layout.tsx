@@ -68,7 +68,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es-CL">
       <head>
-        {/* gtag queda definido siempre (las llamadas no fallan), pero la librería solo carga en el host de producción. */}
+        {/* GA4 (G-KBR6DKMXVM) se carga directo con gtag: es la única vía hacia GA4.
+            GTM-K452JXZZ (carga diferida en DeferredThirdPartyScripts) solo tiene etiquetas de Google Ads
+            (AW-310103339), así que no duplica GA4. No agregar GA4 dentro de GTM sin quitar esta carga.
+            gtag queda definido siempre (las llamadas no fallan), pero la librería solo carga en el host de producción. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;if(${ANALYTICS_HOST_CHECK}){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}';document.head.appendChild(s);gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');}`,

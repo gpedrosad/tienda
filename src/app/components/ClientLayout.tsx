@@ -8,11 +8,15 @@ import GaPageTracker from "@/app/components/GaPageTracker";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 
-const STANDALONE_PATHS = ["/kit-pergola"];
+const STANDALONE_PATHS: string[] = [];
+const OWN_CREDITS_ANCHOR_PATHS = ["/kit-pergola"];
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isStandalone = STANDALONE_PATHS.some(
+    (path) => pathname === path || pathname.startsWith(`${path}/`),
+  );
+  const hasOwnCreditsAnchor = OWN_CREDITS_ANCHOR_PATHS.some(
     (path) => pathname === path || pathname.startsWith(`${path}/`),
   );
 
@@ -31,19 +35,9 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         />
       </noscript>
 
-      {isStandalone ? (
-        <>
-          {children}
-          {/* La página trae su propio header. El ancla del sticky ya está en el cuerpo. */}
-          <Footer creditsAnchor={false} />
-        </>
-      ) : (
-        <>
-          <Header />
-          {children}
-          <Footer />
-        </>
-      )}
+      {!isStandalone && <Header />}
+      {children}
+      <Footer creditsAnchor={!isStandalone && !hasOwnCreditsAnchor} />
     </>
   );
 }
