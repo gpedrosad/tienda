@@ -30,6 +30,7 @@ import { InlineLinkedText, plainTextFromInlineLinks } from "@/lib/inline-links";
 import { isDiningTableId, showsCoffeeTableGuide } from "@/lib/mesa-groups";
 import { galleryImagesForProduct } from "@/lib/product-gallery";
 import { getProductSeo } from "@/lib/product-seo";
+import { REPISA_J60_ID, REPISA_J60_PRESETS } from "@/lib/repisa-j60";
 import {
   buildProductWhatsAppMessage,
   formatCLP,
@@ -234,16 +235,34 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const productFeatures = product.features?.slice(0, 4) ?? [];
   const productionDays = product.productionDays ?? DEFAULT_PRODUCTION_DAYS;
   const heroSpecLine = getHeroSpecLine(product);
-  const availability = product.inStock === false ? "https://schema.org/PreOrder" : "https://schema.org/InStock";
+  const availability = product.inStock === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock";
   const offer =
-    Number.isFinite(product.price) && product.price > 0
-      ? buildProductOfferSchema({
+    product.id === REPISA_J60_ID
+      ? {
+          "@type": "AggregateOffer",
           url: canonicalUrl,
-          price: product.price,
-          availability,
-          productionDays,
-        })
-      : undefined;
+          priceCurrency: "CLP",
+          lowPrice: REPISA_J60_PRESETS[0].price,
+          highPrice: REPISA_J60_PRESETS[REPISA_J60_PRESETS.length - 1].price,
+          offerCount: REPISA_J60_PRESETS.length,
+          offers: REPISA_J60_PRESETS.map((preset) =>
+            buildProductOfferSchema({
+              name: `${productH1} (${preset.cm} cm)`,
+              url: canonicalUrl,
+              price: preset.price,
+              availability,
+              productionDays,
+            }),
+          ),
+        }
+      : Number.isFinite(product.price) && product.price > 0
+        ? buildProductOfferSchema({
+            url: canonicalUrl,
+            price: product.price,
+            availability,
+            productionDays,
+          })
+        : undefined;
 
   const categoryHandle = slugifyCategory(product.category);
   const categoryPath = `/collections/${categoryHandle}`;
@@ -254,6 +273,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   const productSchema = {
     "@type": "Product",
+    "@id": `${canonicalUrl}#product`,
+    url: canonicalUrl,
     name: productH1,
     ...(allProductImages.length > 0 ? { image: allProductImages } : {}),
     description: plainTextFromInlineLinks(productDescription),

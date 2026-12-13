@@ -23,6 +23,8 @@ const GOOGLE_CATEGORY_BY_CATEGORY: Record<string, string> = {
   Futon: "Furniture > Futons",
   Sitiales: "Furniture > Chairs > Arm Chairs, Recliners & Sleeper Chairs",
   Pisos: "Furniture > Chairs > Table & Bar Stools",
+  Percheros:
+    "Home & Garden > Household Supplies > Storage & Organization > Clothing & Closet Storage > Coat Racks & Stands",
 };
 
 const MAX_ADDITIONAL_IMAGES = 10;
@@ -80,6 +82,7 @@ function feedItem(product: Product) {
   const productHeight = cmValue(height);
   // Plazo de fabricación publicado en la ficha («N días hábiles en total»). Merchant cuenta el handling en días hábiles.
   const handlingDays = String(product.productionDays ?? DEFAULT_PRODUCTION_DAYS);
+  const isPerLinearMeter = Boolean(product.priceNote && /metro\s+lineal/i.test(product.priceNote));
 
   const fields: Array<[string, string | undefined]> = [
     ["g:id", product.handle || product.id],
@@ -90,6 +93,8 @@ function feedItem(product: Product) {
     ...additional.map((src): [string, string] => ["g:additional_image_link", absoluteUrl(src)]),
     ["g:availability", product.inStock === false ? "out_of_stock" : "in_stock"],
     ["g:price", `${product.price} CLP`],
+    ["g:unit_pricing_measure", isPerLinearMeter ? "1 m" : undefined],
+    ["g:unit_pricing_base_measure", isPerLinearMeter ? "1 m" : undefined],
     ["g:condition", "new"],
     ["g:brand", SITE_NAME],
     ["g:identifier_exists", "no"],

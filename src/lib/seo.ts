@@ -401,18 +401,23 @@ export function buildShippingDetails(
 }
 
 export function buildProductOfferSchema(options: {
+  name?: string;
   url: string;
   price: number;
   availability: string;
   productionDays?: number;
+  priceValidUntil?: string;
 }) {
   const productionDays = options.productionDays ?? DEFAULT_PRODUCTION_DAYS;
+  const priceValidUntil = options.priceValidUntil ?? `${new Date().getUTCFullYear()}-12-31`;
 
   return {
     "@type": "Offer",
+    ...(options.name ? { name: options.name } : {}),
     url: options.url,
     priceCurrency: "CLP",
     price: options.price,
+    priceValidUntil,
     availability: options.availability,
     itemCondition: "https://schema.org/NewCondition",
     seller: organizationRef(),
