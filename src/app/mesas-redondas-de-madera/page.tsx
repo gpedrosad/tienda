@@ -12,6 +12,7 @@ import {
   buildFaqPageSchema,
   buildItemListSchema,
   buildOpenGraphDefaults,
+  buildSchemaGraph,
   buildTwitterDefaults,
   SITE_NAME,
 } from "@/lib/seo";
@@ -160,24 +161,21 @@ export const metadata: Metadata = {
 };
 
 export default function MesasRedondasDeMaderaPage() {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      buildBreadcrumbSchema([
-        { name: "Inicio", path: "/" },
-        { name: "Mesas de comedor", path: "/mesas-de-comedor" },
-        { name: "Mesas redondas de madera", path: canonicalPath },
-      ]),
-      buildItemListSchema(
-        `Mesas Redondas de Madera | ${SITE_NAME}`,
-        mesasRedondas.map((product) => ({
-          name: product.name,
-          url: getProductPath(product),
-        })),
-      ),
-      buildFaqPageSchema(faqItems),
-    ],
-  };
+  const structuredData = buildSchemaGraph(
+    buildBreadcrumbSchema([
+      { name: "Inicio", path: "/" },
+      { name: "Mesas de comedor", path: "/mesas-de-comedor" },
+      { name: "Mesas redondas de madera", path: canonicalPath },
+    ]),
+    buildItemListSchema(
+      `Mesas Redondas de Madera | ${SITE_NAME}`,
+      mesasRedondas.map((product) => ({
+        name: product.name,
+        url: getProductPath(product),
+      })),
+    ),
+    buildFaqPageSchema(faqItems),
+  );
 
   return (
     <>

@@ -317,6 +317,25 @@ export function buildItemListSchema(
   };
 }
 
+/** Envuelve nodos en un único `@graph` y elimina `@context` repetidos en nodos hijos. */
+export function buildSchemaGraph(
+  ...nodes: Array<Record<string, unknown> | null | undefined | false>
+) {
+  const graph = nodes
+    .filter((node): node is Record<string, unknown> => Boolean(node))
+    .map((node) => {
+      if (!("@context" in node)) return node;
+      const rest = { ...node };
+      delete rest["@context"];
+      return rest;
+    });
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": graph,
+  };
+}
+
 /**
  * Política de devoluciones (MerchantReturnPolicy) para ofertas y para la organización.
  * Con RETURN_SHIPPING_FEES "unconfirmed" se mantiene returnFees ReturnShippingFees sin monto, igual que antes.

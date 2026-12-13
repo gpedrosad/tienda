@@ -8,6 +8,7 @@ import {
   buildBreadcrumbSchema,
   buildItemListSchema,
   buildOpenGraphDefaults,
+  buildSchemaGraph,
   buildTwitterDefaults,
   clampMetaDescription,
   documentTitle,
@@ -40,22 +41,19 @@ export const metadata: Metadata = {
 
 export default function OfertasPage() {
   const featuredProducts = getFeaturedProducts(12);
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      buildBreadcrumbSchema([
-        { name: "Inicio", path: "/" },
-        { name: "Productos destacados", path: "/ofertas" },
-      ]),
-      buildItemListSchema(
-        "Productos destacados Idea Madera",
-        featuredProducts.map((product) => ({
-          name: product.name,
-          url: getProductPath(product),
-        })),
-      ),
-    ],
-  };
+  const structuredData = buildSchemaGraph(
+    buildBreadcrumbSchema([
+      { name: "Inicio", path: "/" },
+      { name: "Productos destacados", path: "/ofertas" },
+    ]),
+    buildItemListSchema(
+      "Productos destacados Idea Madera",
+      featuredProducts.map((product) => ({
+        name: product.name,
+        url: getProductPath(product),
+      })),
+    ),
+  );
 
   return (
     <>

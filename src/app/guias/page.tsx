@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/app/components/JsonLd";
 import { buttonClasses } from "@/app/components/ui/Button";
-import { buildBreadcrumbSchema, buildOpenGraphDefaults, buildTwitterDefaults } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildOpenGraphDefaults,
+  buildSchemaGraph,
+  buildTwitterDefaults,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: { absolute: "Guías de Muebles de Madera | Idea Madera" },
@@ -112,15 +117,12 @@ const guides = [
 ];
 
 export default function GuiasPage() {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      buildBreadcrumbSchema([
-        { name: "Inicio", path: "/" },
-        { name: "Guías", path: "/guias" },
-      ]),
-    ],
-  };
+  const structuredData = buildSchemaGraph(
+    buildBreadcrumbSchema([
+      { name: "Inicio", path: "/" },
+      { name: "Guías", path: "/guias" },
+    ]),
+  );
 
   return (
     <>

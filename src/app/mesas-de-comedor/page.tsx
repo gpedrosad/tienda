@@ -12,6 +12,7 @@ import {
   buildFaqPageSchema,
   buildItemListSchema,
   buildOpenGraphDefaults,
+  buildSchemaGraph,
   buildTwitterDefaults,
   SITE_NAME,
 } from "@/lib/seo";
@@ -206,23 +207,20 @@ export const metadata: Metadata = {
 };
 
 export default function MesasDeComedorPage() {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      buildBreadcrumbSchema([
-        { name: "Inicio", path: "/" },
-        { name: "Mesas de comedor", path: canonicalPath },
-      ]),
-      buildItemListSchema(
-        `Mesas de Comedor de Madera | ${SITE_NAME}`,
-        mesasComedor.map((product) => ({
-          name: product.name,
-          url: getProductPath(product),
-        })),
-      ),
-      buildFaqPageSchema(faqItems),
-    ],
-  };
+  const structuredData = buildSchemaGraph(
+    buildBreadcrumbSchema([
+      { name: "Inicio", path: "/" },
+      { name: "Mesas de comedor", path: canonicalPath },
+    ]),
+    buildItemListSchema(
+      `Mesas de Comedor de Madera | ${SITE_NAME}`,
+      mesasComedor.map((product) => ({
+        name: product.name,
+        url: getProductPath(product),
+      })),
+    ),
+    buildFaqPageSchema(faqItems),
+  );
 
   return (
     <>

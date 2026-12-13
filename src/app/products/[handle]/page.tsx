@@ -17,6 +17,7 @@ import {
   buildBreadcrumbSchema,
   buildFaqPageSchema,
   buildProductOfferSchema,
+  buildSchemaGraph,
   clampMetaDescription,
   documentTitle,
   SITE_NAME,
@@ -288,18 +289,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
     ...(offer ? { offers: offer } : {}),
   };
 
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      productSchema,
-      buildBreadcrumbSchema([
-        { name: "Inicio", path: "/" },
-        { name: product.category, path: categoryPath },
-        { name: productH1, path: productPath },
-      ]),
-      buildFaqPageSchema(productFaqItems),
-    ],
-  };
+  const structuredData = buildSchemaGraph(
+    productSchema,
+    buildBreadcrumbSchema([
+      { name: "Inicio", path: "/" },
+      { name: product.category, path: categoryPath },
+      { name: productH1, path: productPath },
+    ]),
+    buildFaqPageSchema(productFaqItems),
+  );
 
   const trustItems = [
     "Retiro en taller (Chillán) o envío a todo Chile",
