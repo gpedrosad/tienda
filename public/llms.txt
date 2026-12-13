@@ -23,29 +23,57 @@ Idea Madera es una empresa familiar que diseña y fabrica muebles de madera maci
 - [Sitiales](https://www.ideamadera.cl/collections/sitiales): Sitiales y sillones de madera para living.
 - [Percheros](https://www.ideamadera.cl/collections/percheros): Percheros de madera para hogar.
 - [Futones](https://www.ideamadera.cl/collections/futon): Futones con estructura de madera.
+- [Repisas](https://www.ideamadera.cl/collections/repisas): Repisa J60 Small de pino natural con labio frontal, para libros y cuadros.
+- [Separadores de ambientes](https://www.ideamadera.cl/collections/separadores): Separador de ambientes de listones de madera, de piso a cielo, por metro lineal.
+- [Pisos](https://www.ideamadera.cl/collections/pisos): Pisos y asientos altos de madera para barras de cocina.
 
 ## Colecciones especiales
 
+- [Mesas de comedor de madera](https://www.ideamadera.cl/mesas-de-comedor): Mesas de comedor de madera maciza, rectangulares y redondas, en natural o negro.
+- [Mesas redondas de madera](https://www.ideamadera.cl/mesas-redondas-de-madera): Mesas redondas de madera maciza para comedor, Ø140 y Ø150 cm, en natural o negro.
 - [Comedores nórdicos](https://www.ideamadera.cl/comedores-nordicos): Mesas, sillas y bancas de estilo escandinavo en madera maciza.
 - [Mesas de centro y ratonas](https://www.ideamadera.cl/mesas-de-centro): Mesas bajas para living: trípode, hairpin, Roma y Ferrara.
 
 ## Servicios a medida
 
 - [Muebles a medida](https://www.ideamadera.cl/muebles-a-medida): Hub de fabricación personalizada en madera.
+- [Mesa de comedor a medida](https://www.ideamadera.cl/mesas-de-comedor-a-medida): Mesas de comedor en largo o diámetro fuera del catálogo, cotizadas por WhatsApp.
 - [Cubiertas a medida](https://www.ideamadera.cl/cubiertas-a-medida): Tablones y cubiertas para quinchos, barras y mesones.
 - [Puertas a medida](https://www.ideamadera.cl/puertas-a-medida): Puertas de madera personalizadas para hogares y negocios.
 - [Puertas interiores](https://www.ideamadera.cl/puertas-interiores): Hoja interior a medida para dormitorio, baño, cocina u oficina.
 - [Puertas de entrada](https://www.ideamadera.cl/puertas-exteriores): Entrada principal y uso exterior. La madera y el acabado cambian.
 - [Puertas correderas](https://www.ideamadera.cl/puertas-correderas): Hoja corredera. Referencia de interior en madera y vidrio. Herrajes no incluidos por defecto.
 - [Puertas de madera nativa](https://www.ideamadera.cl/puertas-madera-nativa): Madera nativa seca en cámara. La especie se confirma al cotizar.
-- [Medidas y madera para puertas](https://www.ideamadera.cl/guias/medidas-y-madera-puertas): Medidas habituales en Chile y cómo pensar la madera. No es un catálogo.
+- [Puertas de madera con vidrio](https://www.ideamadera.cl/puertas-de-madera-con-vidrio): Puertas de madera con vidrio a medida para interior o exterior.
+- [Puertas para locales](https://www.ideamadera.cl/puertas-para-locales): Puertas de madera a medida para locales comerciales y oficinas.
 - [Peldaños a medida](https://www.ideamadera.cl/peldanos-a-medida): Peldaños para escaleras en largo, ancho y espesor personalizados.
+- [Escaleras de madera](https://www.ideamadera.cl/escaleras-de-madera): Huellas macizas de escalera cortadas a medida en Chillán. Sin estructura ni pasamanos.
+- [Peldaños para escalera de concreto](https://www.ideamadera.cl/peldanos-escalera-concreto): Huellas y recubrimiento de madera a medida para escaleras de concreto.
+- [Peldaños flotantes](https://www.ideamadera.cl/peldanos-flotantes): Peldaños macizos a medida para escaleras flotantes.
+- [Peldaños de madera en Chillán](https://www.ideamadera.cl/peldanos-madera-chillan): Fabricación local de peldaños y huellas de madera en Chillán y Ñuble.
 - [Muebles de cocina en Chillán](https://www.ideamadera.cl/muebles-de-cocina-chillan): Mesones, cubiertas e islas de cocina en madera.
+- [Tiny house de madera (DLT)](https://www.ideamadera.cl/tiny-house-dlt): Tiny house de madera prefabricada en Chile con paneles DLT desde el taller en Chillán.
+
+## Guías
+
+- [Todas las guías](https://www.ideamadera.cl/guias): Guías prácticas sobre muebles de madera, medidas, mantención y cotización.
+- [Cómo medir la huella y la contrahuella](https://www.ideamadera.cl/guias/medidas-peldanos-escalera): Referencia general de confort para peldaños y qué medidas enviar para cotizar.
+- [Cómo elegir la madera de un peldaño](https://www.ideamadera.cl/guias/elegir-madera-peldanos): Tránsito, espesor y terminación; lenga austral o pino premium.
+- [Cómo cuidar y mantener tus muebles de madera maciza](https://www.ideamadera.cl/guias/cuidado-muebles-madera): Limpieza diaria, barniz, manchas y protección.
+- [Cómo elegir las medidas de tu mesa de comedor](https://www.ideamadera.cl/guias/medidas-mesa-comedor): Tamaño según cantidad de personas, altura estándar (75 cm) y circulación.
+- [Cómo elegir las medidas de una mesa de centro](https://www.ideamadera.cl/guias/medidas-mesa-de-centro): Largo respecto al sofá, altura del asiento y medidas del catálogo.
+- [Qué madera usar en un mesón de quincho](https://www.ideamadera.cl/guias/madera-para-meson-quincho): Lenga austral o pino premium, secos en cámara, y acabado bajo techo o al aire.
+- [Cómo elegir sillas de madera para el comedor](https://www.ideamadera.cl/guias/elegir-sillas-madera-comedor): Altura ideal, ancho, cuántas sillas por mesa y mantención.
+- [Cómo cotizar un mueble a medida por WhatsApp](https://www.ideamadera.cl/guias/cotizar-muebles-a-medida): Qué información enviar y qué esperar en la respuesta.
+- [Medidas estándar de puertas y cómo elegir la madera](https://www.ideamadera.cl/guias/medidas-y-madera-puertas): Medidas habituales de hoja en Chile y cómo pensar la madera.
+- [Medidas de velador y qué altura debe tener](https://www.ideamadera.cl/guias/medidas-velador): Altura respecto al colchón, ancho y fondo junto a la cama.
+- [Madera para muebles: cuál elegir según el uso](https://www.ideamadera.cl/guias/madera-para-muebles): Uso, peso y terminación; lenga austral o pino premium.
 
 ## Páginas institucionales
 
 - [Quiénes somos](https://www.ideamadera.cl/quienes-somos): Historia, equipo y valores de Idea Madera.
 - [Contacto](https://www.ideamadera.cl/contacto): Teléfono, email, dirección y formulario.
+- [Cambios y devoluciones](https://www.ideamadera.cl/cambios-y-devoluciones): Política de cambios y devoluciones (30 días).
 - [Muebles en Chillán](https://www.ideamadera.cl/muebles-chillan): Landing local para la región de Ñuble.
 
 ## Producto destacado
@@ -58,6 +86,7 @@ Idea Madera es una empresa familiar que diseña y fabrica muebles de madera maci
 - Materiales: Lenga austral y pino premium seco en cámara
 - Envío: Todo Chile
 - Cotización: Por WhatsApp, directa y sin intermediarios
-- Garantía: 12 meses contra defectos de fabricación
+- Garantía: 2 meses contra defectos de fabricación
+- Cambios y devoluciones: 30 días (ver https://www.ideamadera.cl/cambios-y-devoluciones)
 - Pago: Transferencia, tarjeta de crédito, tarjeta de débito
 - Producción: ~15 días hábiles según producto
