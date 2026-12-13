@@ -24,6 +24,8 @@ const navItems: Array<
   { label: "A medida", id: "medida", links: customMadeNavLinks },
   { label: "Kit pérgola", href: KIT_PERGOLA_PATH },
   { label: "Tiny house", href: "/tiny-house-dlt" },
+  { label: "Comedores nórdicos", href: "/comedores-nordicos" },
+  { label: "Guías", href: "/guias" },
   { label: "Contacto", href: "/contacto" },
 ];
 
