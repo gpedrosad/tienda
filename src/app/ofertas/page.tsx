@@ -4,6 +4,7 @@ import JsonLd from "@/app/components/JsonLd";
 import { buttonClasses } from "@/app/components/ui/Button";
 import ProductCard, { CATALOG_GRID_SIZES } from "@/app/components/ProductCard";
 import { getFeaturedProducts } from "@/lib/catalog";
+import { ALL_PRODUCTS_COLLECTION_PATH } from "@/lib/navigation";
 import {
   buildBreadcrumbSchema,
   buildItemListSchema,
@@ -88,7 +89,7 @@ export default function OfertasPage() {
                 {featuredProducts.length} productos seleccionados
               </p>
             </div>
-            <Link href="/#catalogo" className={buttonClasses({ variant: "secondary" })}>
+            <Link href={ALL_PRODUCTS_COLLECTION_PATH} className={buttonClasses({ variant: "secondary" })}>
               Ver catálogo completo
             </Link>
           </div>
