@@ -15,7 +15,6 @@ import { products, type Product } from "@/data/products";
 import { hasProductImage, productImageAlt, slugifyCategory } from "@/lib/catalog";
 import {
   buildBreadcrumbSchema,
-  buildFaqPageSchema,
   buildProductOfferSchema,
   buildSchemaGraph,
   clampMetaDescription,
@@ -296,7 +295,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
       { name: product.category, path: categoryPath },
       { name: productH1, path: productPath },
     ]),
-    buildFaqPageSchema(productFaqItems),
   );
 
   const trustItems = [
