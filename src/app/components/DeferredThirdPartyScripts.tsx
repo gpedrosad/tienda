@@ -2,10 +2,10 @@
 
 import { useEffect } from "react";
 import { isAnalyticsHost } from "@/lib/analytics-host";
+import { ensureGoogleTagManager } from "@/lib/gtm";
 
 // GTM-K452JXZZ carga Google Ads (etiqueta AW-310103339, remarketing y vinculador de conversiones).
 // GA4 va directo por gtag en layout.tsx; GTM no tiene etiqueta de GA4.
-const GTM_ID = "GTM-K452JXZZ";
 const FACEBOOK_PIXEL_ID = "1591255851691449";
 const FALLBACK_DELAY_MS = 8000;
 
@@ -35,12 +35,6 @@ function appendScript(id: string, src: string) {
   script.async = true;
   script.src = src;
   document.head.appendChild(script);
-}
-
-function loadGoogleTagManager() {
-  window.dataLayer = window.dataLayer ?? [];
-  window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-  appendScript("gtm-script", `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`);
 }
 
 function loadFacebookPixel() {
@@ -79,7 +73,8 @@ export default function DeferredThirdPartyScripts() {
     const loadThirdParties = () => {
       if (loaded) return;
       loaded = true;
-      loadGoogleTagManager();
+      // Idempotente: un clic de WhatsApp puede haber forzado ya la carga de GTM.
+      ensureGoogleTagManager();
       loadFacebookPixel();
       cleanup();
     };
