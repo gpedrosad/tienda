@@ -111,12 +111,13 @@ export async function generateMetadata({ params }: CollectionPageProps): Promise
   return {
     title: { absolute: fullTitle },
     description,
-    alternates: {
-      canonical: `/collections/${handle}`,
-    },
     ...(collection.isEmpty
       ? { robots: { index: false, follow: true } }
-      : {}),
+      : {
+          alternates: {
+            canonical: `/collections/${handle}`,
+          },
+        }),
     openGraph: {
       ...ogDefaults,
       title: fullTitle,
@@ -154,7 +155,9 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
           })),
         )
       : null,
-    collection.faqs && collection.faqs.length > 0 ? buildFaqPageSchema(collection.faqs) : null,
+    !collection.isEmpty && collection.faqs && collection.faqs.length > 0
+      ? buildFaqPageSchema(collection.faqs)
+      : null,
   );
 
   const whatsappMessage = collection.whatsappLines
@@ -382,7 +385,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
         </section>
       ) : null}
     </main>
-    {whatsappMessage && collection.whatsappTitle ? (
+    {whatsappMessage && collection.whatsappTitle && !collection.isEmpty ? (
       <WhatsappButton
         productTitle={collection.whatsappTitle}
         buttonLabel={`Cotizar ${collection.whatsappTitle.toLowerCase()}`}
