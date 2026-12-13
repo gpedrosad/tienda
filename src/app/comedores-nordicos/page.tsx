@@ -217,6 +217,19 @@ export default function ComedoresNordicosPage() {
         {/* Hero */}
         <section className="border-b border-line bg-gradient-to-b from-canvas to-white">
           <div className="mx-auto max-w-6xl px-4 pt-24 pb-12 md:pt-32 md:pb-16">
+            <nav aria-label="Breadcrumb" className="mb-4 text-xs tracking-wide text-ink-muted">
+              <ol className="flex flex-wrap items-center gap-1.5">
+                <li>
+                  <Link href="/" className="hover:text-ink">
+                    Inicio
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" className="text-ink">
+                  Comedores nórdicos
+                </li>
+              </ol>
+            </nav>
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight leading-tight font-semibold">
               Comedores nórdicos: mesas y sillas de madera
             </h1>

@@ -10,6 +10,7 @@ import {
   buildLandingSchemaGraph,
   buildLandingWhatsAppHref,
   buildLandingWhatsAppMessage,
+  getLandingBreadcrumbItems,
   type LandingImage,
   type LandingRelatedLink,
   type ServiceLandingConfig,
@@ -81,6 +82,7 @@ export default function ServiceLandingPage({ config }: ServiceLandingPageProps) 
   const relatedLinks = config.relatedLinks ?? [];
   const visibleRelatedLinks = relatedLinks.slice(0, 6);
   const moreRelatedLinks = relatedLinks.slice(6);
+  const breadcrumbItems = getLandingBreadcrumbItems(config);
 
   return (
     <>
@@ -89,6 +91,27 @@ export default function ServiceLandingPage({ config }: ServiceLandingPageProps) 
       <main className="bg-white text-ink">
         <section className="border-b border-line bg-gradient-to-b from-canvas to-white">
           <div className="max-w-6xl mx-auto px-4 pt-24 md:pt-32 pb-12 md:pb-16">
+            <nav aria-label="Breadcrumb" className="mb-4 text-xs tracking-wide text-ink-muted">
+              <ol className="flex flex-wrap items-center gap-1.5">
+                {breadcrumbItems.map((item, index) => {
+                  const isLast = index === breadcrumbItems.length - 1;
+                  return (
+                    <li key={item.path} className="inline-flex items-center gap-1.5">
+                      {index > 0 ? <span aria-hidden="true">/</span> : null}
+                      {isLast ? (
+                        <span aria-current="page" className="text-ink">
+                          {item.name}
+                        </span>
+                      ) : (
+                        <Link href={item.path} className="hover:text-ink">
+                          {item.name}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+            </nav>
             <div
               className={
                 config.heroImage

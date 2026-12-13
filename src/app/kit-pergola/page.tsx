@@ -304,6 +304,19 @@ export default function KitPergolaPage() {
           </div>
 
           <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-20 md:px-6 md:pb-24 md:pt-28">
+            <nav aria-label="Breadcrumb" className="mb-4 text-xs tracking-wide text-canvas/70">
+              <ol className="flex flex-wrap items-center gap-1.5">
+                <li>
+                  <Link href="/" className="hover:text-white">
+                    Inicio
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" className="text-white">
+                  Kit pérgola modular
+                </li>
+              </ol>
+            </nav>
             <p className="text-sm font-medium text-wood-light">
               1 módulo · Sobre suelo · No incluye maderas
             </p>
