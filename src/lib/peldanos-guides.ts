@@ -30,7 +30,7 @@ const clusterAndWorkshop = [
 
 export const medidasPeldanosGuideConfig: GuideConfig = {
   canonicalPath: "/guias/medidas-peldanos-escalera",
-  updatedAt: "2026-11-23",
+  updatedAt: "2026-12-14",
   pageTitle: "Huella y contrahuella de escalera: medidas | Idea Madera",
   pageDescription:
     "¿Cuánto mide una contrahuella? Como referencia, 15 a 18 cm, con huella cerca de 25 a 30 cm (2 contrahuellas + huella: cerca de 63 cm). Cómo medirlas.",
@@ -110,6 +110,34 @@ export const medidasPeldanosGuideConfig: GuideConfig = {
       ],
     },
     {
+      title: "Errores frecuentes al medir huella y contrahuella",
+      content: [
+        "Qué es cada pieza y cómo se mide ya está explicado más arriba. Lo que suele fallar es la toma de datos: qué se anota y con qué nombre. En el taller cortamos exactamente lo que nos llega. Un dato cruzado o incompleto termina en una huella que no entra o que no apoya bien.",
+        "Revisa esta lista antes de enviar las medidas. Si la obra es una [escalera de concreto](/peldanos-escalera-concreto) y el piso de abajo o el de arriba todavía no tiene su terminación, avísalo en el mensaje. Cuando llegue ese revestimiento, la altura del primer y del último escalón puede cambiar, y quien instala debería tenerlo resuelto antes de confirmar el pedido.",
+      ],
+      bullets: [
+        "Mezclar largo y fondo: si se invierten, la pieza no sirve",
+        "Medir un solo peldaño y repetir esa cifra para todos, aunque los escalones varíen",
+        "Olvidar el vuelo, o no aclarar si el fondo que mediste lo incluye",
+        "No anotar la terminación pendiente del piso de abajo o de arriba",
+      ],
+    },
+    {
+      title: "Cómo calcular cuántos peldaños lleva una escalera",
+      content: [
+        "El método general parte de la altura total, medida de piso terminado a piso terminado. Esa altura se divide por una contrahuella de referencia dentro del rango de 15 a 18 cm. Rara vez el resultado da exacto. Por eso se redondea a un número entero de contrahuellas y luego se divide la altura total por ese número. Así la altura queda repartida en partes iguales y todas las contrahuellas del tramo miden lo mismo.",
+        "Con la contrahuella ya calculada, se verifica con la regla de confort de más arriba: 2 × contrahuella + huella debe caer en la banda de 60 a 64 cm, con una huella de unos 25 a 30 cm de fondo. Es un cálculo de referencia, no una norma. La medida final la confirma quien diseña o instala la escalera. En [peldaños a medida](/peldanos-a-medida) fabricamos las huellas de madera con las medidas que nos envías; no diseñamos ni construimos la estructura.",
+      ],
+      bullets: [
+        "Mide la altura total de piso terminado a piso terminado",
+        "Divídela por una contrahuella de referencia de 15 a 18 cm",
+        "Redondea a un número entero de contrahuellas",
+        "Divide la altura total por ese número: esa es la contrahuella de cada escalón",
+        "Verifica que 2 × contrahuella + huella quede dentro de 60 a 64 cm",
+        "Cuenta las huellas: si el piso de arriba hace de última pisada, hay una huella menos que contrahuellas",
+      ],
+    },
+    {
       title: "De la medida a la cotización",
       content: [
         "Con largo, fondo, espesor, cantidad y comuna se puede cotizar en [peldaños a medida](/peldanos-a-medida). Si la obra está en Chillán o en Ñuble, la página de [peldaños en Chillán](/peldanos-madera-chillan) es el mismo encargo con el taller a la vista. Para la especie y la terminación, sigue la guía de [cómo elegir madera para peldaños](/guias/elegir-madera-peldanos).",
@@ -162,6 +190,21 @@ export const medidasPeldanosGuideConfig: GuideConfig = {
       question: "¿El descanso de la escalera se mide como una huella?",
       answer:
         "Si el proyecto trae un descanso, mide cada tramo por separado. El tablero del descanso no es una huella y no se asume en el pedido de escaleras de madera.",
+    },
+    {
+      question: "¿Qué es la contrahuella de una escalera?",
+      answer:
+        "Es la altura entre un peldaño y el siguiente, medida en vertical desde la cara de una pisada hasta la de la siguiente. También se le dice contrahuella a la pieza vertical que cierra el frente del escalón. La huella, en cambio, es la superficie horizontal donde apoyas el pie.",
+    },
+    {
+      question: "¿Cómo calculo cuántos peldaños necesito?",
+      answer:
+        "Divide la altura total, de piso terminado a piso terminado, por una contrahuella de referencia de 15 a 18 cm. Redondea a un número entero y divide la altura total por ese número para repartirla en partes iguales. Luego verifica que 2 × contrahuella + huella quede dentro de 60 a 64 cm. Es una referencia: la medida final la confirma quien diseña o instala la escalera.",
+    },
+    {
+      question: "¿Qué datos envío para cotizar huellas de madera?",
+      answer:
+        "Por WhatsApp: el largo (ancho de la escalera), el fondo de la pisada, el espesor de la tabla, la cantidad de huellas, la comuna de la obra y fotos de la escalera, una de costado y otra desde arriba. Con esos datos cotizamos las huellas a medida.",
     },
   ],
   relatedLinks: [
