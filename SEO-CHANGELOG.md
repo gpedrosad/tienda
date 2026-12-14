@@ -1,5 +1,34 @@
 # SEO Changelog — Idea Madera
 
+## 2026-12-14 — Contenido nuevo: boost de la guía de medidas de peldaños
+
+### `/guias/medidas-peldanos-escalera`
+- **Qué se hizo:** expansión de contenido sin tocar el title ni la meta description. Ambos ganaron el test de CTR del 23/11 y se mantienen igual. Tampoco cambian el h1, la intro, las keywords, el heroImage ni los textos existentes.
+  - `updatedAt` pasa a `2026-12-14`.
+  - Dos secciones nuevas, insertadas antes de «De la medida a la cotización», que sigue siendo la última:
+    - **«Errores frecuentes al medir huella y contrahuella».** Las definiciones de huella y contrahuella, y cómo medirlas, ya estaban en la guía, así que la sección se enfoca en errores de medición: mezclar largo y fondo, medir un solo peldaño, olvidar el vuelo y no anotar la terminación pendiente del piso. No agrega cifras nuevas. Enlaza a `/peldanos-escalera-concreto`.
+    - **«Cómo calcular cuántos peldaños lleva una escalera».** Explica el método general: altura total de piso terminado a piso terminado, dividida por una contrahuella de referencia de 15 a 18 cm. El resultado se redondea, la altura se reparte en partes iguales y se verifica con la regla de 60 a 64 cm, con huellas de 25 a 30 cm. Usa solo cifras que ya estaban en la guía. Aclara que la medida final la confirma quien diseña o instala y que el taller fabrica las huellas con las medidas recibidas. Enlaza a `/peldanos-a-medida`.
+  - Tres FAQs nuevas al final:
+    - «¿Qué es la contrahuella de una escalera?»
+    - «¿Cómo calculo cuántos peldaños necesito?». Reemplaza a «¿Cuánto mide la huella de una escalera?», porque «¿Cuál es una medida correcta de huella y contrahuella?» ya da la medida de la huella.
+    - «¿Qué datos envío para cotizar huellas de madera?»
+- **Queries reales que lo motivan (28 d al 2026-12-12, impr / pos):**
+  - huella y contrahuella (182 / 3,8)
+  - contrahuella escalera (133 / 7,6)
+  - huella y contrahuella escaleras (109 / 5,9)
+  - contrahuella (82 / 7,7)
+  - huella escalera (49 / 7,9)
+  - contra huella (44 / 7,7)
+  - huella de escalera (27 / 8,5; 1 clic)
+  - cuanto mide una huella de escalera (19 / 6,0)
+  - cuanto mide un peldaño de escalera (11 / 5,9)
+  - contrahuella de una escalera (9 / 5,6)
+- **Contexto:** la página tiene 4.479 impresiones, 19 clics y posición media 5,4 en 28 días, con crecimiento ×3,4. Las queries de definición («contrahuella», «contra huella», «huella escalera») están entre las posiciones 7 y 8,5 y todavía no tienen clics.
+- **Medir:** 2026-12-28 (14 d) y 2027-01-11 (28 d). Revisar:
+  - posición de «contrahuella», «contrahuella escalera», «contra huella», «huella escalera» y «huella de escalera»;
+  - aparición de queries de cálculo («cuantos peldaños», «cuantos escalones»);
+  - CTR global con el title y la meta sin cambios.
+
 ## 2026-12-12 — Contenido nuevo: refuerzo de /peldanos-escalera-concreto (huellas y recubrimiento sobre hormigón)
 
 ### `/peldanos-escalera-concreto`
