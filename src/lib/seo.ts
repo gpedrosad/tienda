@@ -214,9 +214,9 @@ export function buildOrganizationSchema() {
     url: SITE_URL,
     logo: {
       "@type": "ImageObject",
-      url: absoluteUrl("/logonegro.png"),
-      width: 799,
-      height: 525,
+      url: absoluteUrl("/icon.png"),
+      width: 512,
+      height: 512,
     },
     image: absoluteUrl(DEFAULT_OG_IMAGE),
     description: HOME_DESCRIPTION,
