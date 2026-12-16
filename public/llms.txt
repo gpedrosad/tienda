@@ -72,7 +72,7 @@ Idea Madera es una empresa familiar que diseña y fabrica muebles de madera maci
 ## Páginas institucionales
 
 - [Quiénes somos](https://www.ideamadera.cl/quienes-somos): Historia, equipo y valores de Idea Madera.
-- [Contacto](https://www.ideamadera.cl/contacto): Teléfono, email, dirección y formulario.
+- [Contacto](https://www.ideamadera.cl/contacto): Teléfono, email y dirección.
 - [Cambios y devoluciones](https://www.ideamadera.cl/cambios-y-devoluciones): Política de cambios y devoluciones (30 días).
 - [Muebles en Chillán](https://www.ideamadera.cl/muebles-chillan): Landing local para la región de Ñuble.
 

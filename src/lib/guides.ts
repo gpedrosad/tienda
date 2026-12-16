@@ -160,6 +160,10 @@ export function buildGuideSchemaGraph(config: GuideConfig) {
       headline: config.h1,
       description: config.pageDescription,
       image: absoluteUrl(config.heroImage?.src ?? DEFAULT_OG_IMAGE),
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": absoluteUrl(config.canonicalPath),
+      },
       author: organizationRef(),
       publisher: organizationRef(),
       ...(dates.published ? { datePublished: dates.published } : {}),

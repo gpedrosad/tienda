@@ -79,7 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticPages = discoverStaticRoutes().map(({ route }) =>
     entry(
-      route === "/" ? SITE_URL : `${SITE_URL}${route}`,
+      `${SITE_URL}${route}`,
       staticMeta(route),
       updatedAtForRoute(route),
       sitemapImagesForRoute(route),

@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { FaSearch, FaTimes } from "react-icons/fa";
-import WhatsAppCTA, { WhatsAppAnchor } from "@/app/components/ui/WhatsAppCTA";
+import WhatsAppCTA from "@/app/components/ui/WhatsAppCTA";
 import { ALL_PRODUCTS_COLLECTION_PATH, KIT_PERGOLA_PATH, collectionNavLinks, customMadeNavLinks } from "@/lib/navigation";
 import { buildGeneralWhatsAppMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -288,15 +288,14 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               </li>
 
               <li {...revealClass(440)}>
-                <WhatsAppAnchor
-                  href={contactUrl}
-                  placement="mobile_nav"
-                  productTitle="Contacto"
+                <Link
+                  href="/contacto"
                   onClick={onClose}
+                  aria-current={isActive("/contacto") ? "page" : undefined}
                   className={itemClass}
                 >
                   Contacto
-                </WhatsAppAnchor>
+                </Link>
               </li>
             </ul>
           </nav>

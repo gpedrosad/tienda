@@ -80,7 +80,7 @@ function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) 
         tabIndex={desktop ? -1 : 0}
         className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 md:mb-4 md:block md:min-h-0 md:cursor-default md:pointer-events-none"
       >
-        <h3 className="text-[15px] font-medium text-white">{title}</h3>
+        <span className="text-[15px] font-medium text-white">{title}</span>
         <FaChevronDown
           size={11}
           aria-hidden="true"
