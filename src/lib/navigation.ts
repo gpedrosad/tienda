@@ -2,11 +2,29 @@ import { getCategoryOptions } from "@/lib/catalog";
 
 export const ALL_PRODUCTS_COLLECTION_PATH = "/collections/todos-los-productos";
 
-export const collectionNavLinks = getCategoryOptions().map(({ category, handle, count }) => ({
-  label: category,
-  href: `/collections/${handle}`,
-  count,
-}));
+export type NavLink = {
+  label: string;
+  href: string;
+  count?: number;
+  isSubItem?: boolean;
+};
+
+export const tableSubNavLinks: NavLink[] = [
+  { label: "Mesas de comedor", href: "/mesas-de-comedor", isSubItem: true },
+  { label: "Mesas de centro", href: "/mesas-de-centro", isSubItem: true },
+  { label: "Mesas redondas", href: "/mesas-redondas-de-madera", isSubItem: true },
+];
+
+export const collectionNavLinks: NavLink[] = getCategoryOptions().flatMap(
+  ({ category, handle, count }) => {
+    const entry: NavLink = {
+      label: category,
+      href: `/collections/${handle}`,
+      count,
+    };
+    return handle === "mesas" ? [entry, ...tableSubNavLinks] : [entry];
+  }
+);
 
 export const customMadeNavLinks = [
   { label: "Muebles en Chillán", href: "/muebles-chillan" },

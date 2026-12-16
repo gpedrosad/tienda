@@ -12,7 +12,7 @@ import {
 
 type DropdownId = "collections" | "medida";
 
-type DropdownLink = { label: string; href: string };
+type DropdownLink = { label: string; href: string; isSubItem?: boolean };
 
 const navItems: Array<
   | { label: string; href: string }
@@ -131,9 +131,9 @@ export default function DesktopNav() {
                           <Link
                             href={link.href}
                             aria-current={isActive(link.href) ? "page" : undefined}
-                            className={`block px-3 py-2 text-sm text-ink-muted rounded-lg transition-colors duration-200 hover:bg-canvas hover:text-ink ${
-                              isActive(link.href) ? "bg-canvas text-ink" : ""
-                            }`}
+                            className={`block py-2 text-ink-muted rounded-lg transition-colors duration-200 hover:bg-canvas hover:text-ink ${
+                              link.isSubItem ? "pl-6 pr-3 text-[13px]" : "px-3 text-sm"
+                            } ${isActive(link.href) ? "bg-canvas text-ink" : ""}`}
                           >
                             {link.label}
                           </Link>

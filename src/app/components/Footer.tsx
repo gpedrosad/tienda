@@ -13,7 +13,7 @@ import {
   collectionNavLinks,
 } from '@/lib/navigation';
 
-type FooterLink = { href: string; label: string };
+type FooterLink = { href: string; label: string; isSubItem?: boolean };
 
 const shopLinks: FooterLink[] = [
   { href: ALL_PRODUCTS_COLLECTION_PATH, label: 'Productos' },
@@ -89,7 +89,7 @@ function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) 
       </summary>
       <ul className="pb-4 md:space-y-2.5 md:pb-0">
         {links.map((link) => (
-          <li key={link.href}>
+          <li key={link.href} className={link.isSubItem ? 'pl-3' : undefined}>
             <Link href={link.href} className={linkClass}>
               {link.label}
             </Link>

@@ -27,7 +27,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/collections/mesas-de-comedor",
-        destination: "/collections/mesas",
+        destination: "/mesas-de-comedor",
         permanent: true,
       },
       {

@@ -178,7 +178,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 <div
                   id="mobile-nav-collections"
                   className={`overflow-hidden transition-all duration-500 ${
-                    collectionsExpanded ? "max-h-96 mt-3 opacity-100" : "pointer-events-none invisible max-h-0 opacity-0"
+                    collectionsExpanded ? "max-h-[28rem] mt-3 opacity-100" : "pointer-events-none invisible max-h-0 opacity-0"
                   }`}
                 >
                   <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 px-4">
