@@ -1,5 +1,22 @@
 # SEO Changelog — Idea Madera
 
+## 2026-12-16 — Contenido nuevo: resumen de medidas y cómo medir en la guía de sillas de comedor (boost)
+
+### `/guias/elegir-sillas-madera-comedor`
+- Contexto (GSC, 28 d al 2026-12-14): 991 impresiones, 4 clics, posición media 9,2, con impresiones creciendo x2,5. Casi todas las queries son de medidas.
+- Queries objetivo (28 d): «medida de silla» (81 impr, pos 30,8; 90 d: 188 impr, pos 24,9), «medidas de sillas de madera» (18, pos 7,6), «medidas de una silla» (15, pos 7,4), «medidas de una silla de madera» (12, pos 7,0), «cuanto mide una silla» (10, pos 14,5), «medidas de sillas de comedor» (10, pos 7,7), «cuanto mide una silla de comedor» (8, pos 7,1), «dimensiones de una silla de comedor» (5, pos 7,4), «tamaño silla comedor» (5, pos 6,0) y «altura silla comedor» (4, pos 9,5).
+- Nueva sección «Medidas de una silla de comedor: resumen en una tabla», ubicada justo después de «Ancho y profundidad de asiento». Incluye una tabla Medida / Referencia práctica construida solo con cifras que ya estaban en la guía: asiento de 45-48 cm, 27-30 cm entre asiento y cubierta, mesa de 75 cm, ancho de asiento desde 45 cm (50-55 cm más holgado), fondo de 40-45 cm y 60-70 cm por comensal. Aclara que son referencias ergonómicas generales y que la guía no da cifra para el respaldo. Enlaza a /guias/medidas-mesa-comedor.
+- Nueva sección «Cómo medir una silla que ya tienes»: bullets con qué medir y desde dónde (altura de asiento, ancho, fondo, altura de la mesa) y fotos. No agrega cifras nuevas. Cierra con el CTA de WhatsApp y enlaza a /collections/sillas.
+- 3 FAQs nuevas al final: «¿Cuánto mide una silla de comedor?», «¿Cómo mido una silla para saber si sirve con mi mesa?» y «¿Qué datos envío para cotizar sillas o un comedor?».
+- `updatedAt` cambia a 2026-12-16. Sin cambios en title, description, h1, keywords ni en el texto existente.
+- Medir: 2026-12-30 (14 d) y 2027-01-13 (28 d). Foco: posición de «medida de silla» y CTR de las queries de medidas que hoy están en posición 6-10 sin clics.
+
+## 2026-12-15 — (corrida CTR día por medio, copiado de ctr-tracking) Medición 14 d Lote 48 (sitiales) · sin cambios hoy
+
+Medición 14 d (2026-12-15) del lote CTR 2026-12-01. Ventanas: antes 2026-11-17..11-30 vs después 2026-12-01..12-14 (GSC dataState all, filtro por URL).
+- /collections/sitiales: 1/197 (0,51 %, pos 4,1) → 0/86 (0 %, pos 9,3). «sitiales de madera» p3,3 → p4,5 (129 → 55 impr); «sitial madera» p2,3 → p26 y «sitial de madera» p4,6 → p19. Lectura: empeoró, sobre todo en posición de las variantes en singular tras quitar «Sillones» y pasar a «Sitiales … desde $459.990». No se revierte hoy porque Idea está congelada hasta 20/12 (auditoría Neon tienda#62 + tienda#63–67 de Gonzalo del 13/12). Propuesta con fecha: desde el 21/12, si en 7 d sigue en pos >5, volver al title previo «Sitiales y Sillones de Madera | Living Chile | Idea Madera» (o variante que incluya «sitial» en singular). Modelo: ninguno (medición de Grok Bot).
+- Hoy sin modelo ni PR: todo Idea congelado hasta 20/12; /guias/medidas-peldanos-escalera hasta 21/12 (contenido 12-14).
+
 ## 2026-12-14 — Contenido nuevo: boost de la guía de medidas de peldaños
 
 ### `/guias/medidas-peldanos-escalera`

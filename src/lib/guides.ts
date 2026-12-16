@@ -600,7 +600,7 @@ export const cotizarMueblesGuideConfig: GuideConfig = {
 
 export const elegirSillasGuideConfig: GuideConfig = {
   canonicalPath: "/guias/elegir-sillas-madera-comedor",
-  updatedAt: "2026-11-21",
+  updatedAt: "2026-12-16",
   pageTitle: "Medidas de Sillas de Comedor de Madera y Cuántas Poner",
   pageDescription:
     "Cuánto mide una silla de comedor: asiento de 45-48 cm y cuántas sillas caben según el largo de la mesa. Revisa la colección o cotiza por WhatsApp.",
@@ -632,6 +632,37 @@ export const elegirSillasGuideConfig: GuideConfig = {
       content: [
         "Cada silla debe tener al menos 45 cm de ancho de asiento para que una persona adulta se siente cómoda. Si el asiento es más ancho (50-55 cm), mejor aún.",
         "La profundidad del asiento (de adelante hacia atrás) debe ser de 40-45 cm. Esto permite apoyar la espalda sin que el borde del asiento presione la parte trasera de las rodillas.",
+      ],
+    },
+    {
+      title: "Medidas de una silla de comedor: resumen en una tabla",
+      content: [
+        "Si buscas cuánto mide una silla de comedor, aquí tienes las medidas de esta guía en un solo lugar. Son referencias ergonómicas generales para comer cómodo frente a la mesa, no la ficha de un modelo concreto. Esta guía no da una cifra para el respaldo, porque cambia según el diseño de cada silla. Si todavía no defines la mesa, revisa la [guía de medidas de mesa de comedor](/guias/medidas-mesa-comedor).",
+      ],
+      table: {
+        headers: ["Medida", "Referencia práctica"],
+        rows: [
+          ["Altura de asiento", "45-48 cm desde el piso"],
+          ["Distancia entre asiento y cubierta de la mesa", "27-30 cm"],
+          ["Altura de mesa de referencia", "75 cm"],
+          ["Ancho de asiento", "Mínimo 45 cm; 50-55 cm queda más holgado"],
+          ["Profundidad de asiento", "40-45 cm"],
+          ["Ancho por comensal en la mesa", "60 cm; 70 cm es más cómodo"],
+        ],
+      },
+    },
+    {
+      title: "Cómo medir una silla que ya tienes",
+      content: [
+        "Si quieres comparar tus sillas actuales con una mesa nueva, o pedir sillas a juego con las que ya tienes, mide con huincha sobre un piso plano y anota cada dato en centímetros. Así puedes contrastarlo con la tabla de arriba.",
+      ],
+      bullets: [
+        "Altura de asiento: desde el piso hasta la parte más alta del asiento. Si tiene cojín, mide con el cojín puesto y sin nadie sentado.",
+        "Ancho del asiento: de lado a lado, en la parte más ancha.",
+        "Fondo del asiento: desde el borde delantero hasta donde empieza el respaldo.",
+        "Altura de tu mesa: desde el piso hasta la superficie de la cubierta. Si a esa altura le restas la del asiento, sabes si queda la distancia de referencia entre asiento y cubierta.",
+        "Fotos: la silla de frente y de lado, y la mesa completa, para ver estilo y terminación.",
+        "Con esas medidas y fotos, escríbenos por WhatsApp para cotizar sillas a juego de la [colección de sillas](/collections/sillas) o un comedor completo.",
       ],
     },
     {
@@ -703,6 +734,21 @@ export const elegirSillasGuideConfig: GuideConfig = {
       question: "¿Cómo sé si las sillas que tengo son muy bajas o muy altas?",
       answer:
         "Siéntate en la silla frente a la mesa. Tus piernas deben quedar en ángulo de 90°, con los pies apoyados en el piso y sin que las rodillas choquen con la estructura de la mesa. Si tus rodillas quedan más altas que tus caderas, la silla es muy baja; si tus pies cuelgan, es muy alta.",
+    },
+    {
+      question: "¿Cuánto mide una silla de comedor?",
+      answer:
+        "Como referencia práctica, el asiento va a 45-48 cm del piso para una mesa de 75 cm, y deja 27-30 cm entre el asiento y la cubierta. El ancho de asiento parte en 45 cm (50-55 cm queda más holgado) y la profundidad va de 40 a 45 cm. En la mesa, considera 60 cm por comensal, o 70 cm si quieres más comodidad. Son referencias generales, no la ficha de un modelo.",
+    },
+    {
+      question: "¿Cómo mido una silla para saber si sirve con mi mesa?",
+      answer:
+        "Mide la altura de asiento desde el piso hasta la parte más alta del asiento, y la altura de tu mesa desde el piso hasta la cubierta. Resta una a la otra: si la diferencia queda entre 27 y 30 cm, la silla calza con esa mesa. Mide también el ancho y el fondo del asiento para compararlos con las referencias de esta guía.",
+    },
+    {
+      question: "¿Qué datos envío para cotizar sillas o un comedor?",
+      answer:
+        "Escríbenos por WhatsApp con las medidas de tu mesa (largo, ancho y alto), cuántas personas comen habitualmente, fotos de referencia de lo que te gusta o de tus sillas actuales, y tu comuna. Con eso te orientamos sobre el modelo y la cantidad de sillas.",
     },
   ],
   relatedLinks: [
