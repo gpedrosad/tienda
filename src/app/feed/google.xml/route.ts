@@ -1,14 +1,16 @@
 import { buildMerchantFeed } from "@/lib/merchant-feed";
 
-// Se genera en el build: el feed cambia solo cuando cambia el catálogo (cada deploy).
+// Catálogo estático: se regenera en cada deploy y el CDN lo revalida cada 6 horas.
+export const revalidate = 21600;
 export const dynamic = "force-static";
 
 export function GET() {
   return new Response(buildMerchantFeed(), {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
-      "X-Robots-Tag": "noindex, nofollow",
+      "Cache-Control": "public, max-age=0, s-maxage=21600, stale-while-revalidate=86400",
+      // noindex evita que el XML compita en la búsqueda. No impide el fetch de Merchant.
+      "X-Robots-Tag": "noindex",
     },
   });
 }

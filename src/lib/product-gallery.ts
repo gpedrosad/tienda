@@ -173,6 +173,8 @@ export const productImagesById: Record<string, string[]> = {
 };
 
 export function galleryImagesForProduct(product: Product): string[] {
-  const productId = product.handle || product.id;
-  return productImagesById[productId] ?? (product.imageUrl ? [product.imageUrl] : []);
+  const mapped =
+    productImagesById[product.id] ?? (product.handle ? productImagesById[product.handle] : undefined);
+  if (mapped && mapped.length > 0) return mapped;
+  return product.imageUrl ? [product.imageUrl] : [];
 }
