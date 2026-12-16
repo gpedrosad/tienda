@@ -13,7 +13,7 @@ import {
   collectionNavLinks,
 } from '@/lib/navigation';
 
-type FooterLink = { href: string; label: string };
+type FooterLink = { href: string; label: string; isSubItem?: boolean };
 
 const shopLinks: FooterLink[] = [
   { href: ALL_PRODUCTS_COLLECTION_PATH, label: 'Productos' },
@@ -80,7 +80,7 @@ function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) 
         tabIndex={desktop ? -1 : 0}
         className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 md:mb-4 md:block md:min-h-0 md:cursor-default md:pointer-events-none"
       >
-        <h3 className="text-[15px] font-medium text-white">{title}</h3>
+        <span className="text-[15px] font-medium text-white">{title}</span>
         <FaChevronDown
           size={11}
           aria-hidden="true"
@@ -89,7 +89,7 @@ function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) 
       </summary>
       <ul className="pb-4 md:space-y-2.5 md:pb-0">
         {links.map((link) => (
-          <li key={link.href}>
+          <li key={link.href} className={link.isSubItem ? 'pl-3' : undefined}>
             <Link href={link.href} className={linkClass}>
               {link.label}
             </Link>

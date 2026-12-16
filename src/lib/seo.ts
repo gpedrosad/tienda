@@ -214,9 +214,9 @@ export function buildOrganizationSchema() {
     url: SITE_URL,
     logo: {
       "@type": "ImageObject",
-      url: absoluteUrl("/logonegro.png"),
-      width: 799,
-      height: 525,
+      url: absoluteUrl("/icon.png"),
+      width: 512,
+      height: 512,
     },
     image: absoluteUrl(DEFAULT_OG_IMAGE),
     description: HOME_DESCRIPTION,
@@ -430,6 +430,14 @@ export function buildShippingDetails(
   };
 }
 
+export function buildQuantitativeValue(value: number, unitCode: string) {
+  return {
+    "@type": "QuantitativeValue",
+    value,
+    unitCode,
+  };
+}
+
 export function buildProductOfferSchema(options: {
   name?: string;
   url: string;
@@ -437,6 +445,7 @@ export function buildProductOfferSchema(options: {
   availability: string;
   productionDays?: number;
   priceValidUntil?: string;
+  referenceQuantity?: { value: number; unitCode: string };
 }) {
   const productionDays = options.productionDays ?? DEFAULT_PRODUCTION_DAYS;
   const priceValidUntil = options.priceValidUntil ?? `${new Date().getUTCFullYear()}-12-31`;
@@ -447,6 +456,19 @@ export function buildProductOfferSchema(options: {
     url: options.url,
     priceCurrency: "CLP",
     price: options.price,
+    ...(options.referenceQuantity
+      ? {
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: options.price,
+            priceCurrency: "CLP",
+            referenceQuantity: buildQuantitativeValue(
+              options.referenceQuantity.value,
+              options.referenceQuantity.unitCode,
+            ),
+          },
+        }
+      : {}),
     priceValidUntil,
     availability: options.availability,
     itemCondition: "https://schema.org/NewCondition",
