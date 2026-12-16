@@ -5,7 +5,8 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: "/",
+      // /feed/google.xml es el feed de Merchant Center: Googlebot tiene que poder pedirlo.
+      allow: ["/", "/feed/google.xml"],
       disallow: ["/api/"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,

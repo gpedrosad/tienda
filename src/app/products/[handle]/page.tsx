@@ -28,6 +28,7 @@ import {
 import { faqAnswerText } from "@/lib/inline-link-text";
 import { InlineLinkedText, plainTextFromInlineLinks } from "@/lib/inline-links";
 import { isDiningTableId, showsCoffeeTableGuide } from "@/lib/mesa-groups";
+import { merchantImagePaths } from "@/lib/merchant-feed";
 import { galleryImagesForProduct } from "@/lib/product-gallery";
 import { getProductSeo } from "@/lib/product-seo";
 import { REPISA_J60_ID, REPISA_J60_PRESETS } from "@/lib/repisa-j60";
@@ -267,7 +268,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const categoryHandle = slugifyCategory(product.category);
   const categoryPath = `/collections/${categoryHandle}`;
 
-  const allProductImages = galleryImages
+  const allProductImages = merchantImagePaths(product)
     .filter((img) => img)
     .map((img) => (img.startsWith("http") ? img : `${origin}${img}`));
 
