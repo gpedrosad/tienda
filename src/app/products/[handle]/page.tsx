@@ -16,6 +16,7 @@ import { hasProductImage, productImageAlt, slugifyCategory } from "@/lib/catalog
 import {
   buildBreadcrumbSchema,
   buildProductOfferSchema,
+  buildQuantitativeValue,
   buildSchemaGraph,
   clampMetaDescription,
   documentTitle,
@@ -28,7 +29,11 @@ import {
 import { faqAnswerText } from "@/lib/inline-link-text";
 import { InlineLinkedText, plainTextFromInlineLinks } from "@/lib/inline-links";
 import { isDiningTableId, showsCoffeeTableGuide } from "@/lib/mesa-groups";
-import { merchantImagePaths } from "@/lib/merchant-feed";
+import {
+  extractProductDimensionsCm,
+  isPerLinearMeter,
+  merchantImagePaths,
+} from "@/lib/merchant-feed";
 import { galleryImagesForProduct } from "@/lib/product-gallery";
 import { getProductSeo } from "@/lib/product-seo";
 import { REPISA_J60_ID, REPISA_J60_PRESETS } from "@/lib/repisa-j60";
@@ -262,6 +267,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
             price: product.price,
             availability,
             productionDays,
+            ...(isPerLinearMeter(product)
+              ? { referenceQuantity: { value: 1, unitCode: "MTR" } }
+              : {}),
           })
         : undefined;
 
@@ -271,6 +279,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const allProductImages = merchantImagePaths(product)
     .filter((img) => img)
     .map((img) => (img.startsWith("http") ? img : `${origin}${img}`));
+  const dimensionsCm = extractProductDimensionsCm(product);
 
   const productSchema = {
     "@type": "Product",
@@ -282,6 +291,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
     sku: productId,
     category: product.category,
     ...(product.material ? { material: product.material } : {}),
+    ...(dimensionsCm.width !== undefined
+      ? { width: buildQuantitativeValue(dimensionsCm.width, "CMT") }
+      : {}),
+    ...(dimensionsCm.depth !== undefined
+      ? { depth: buildQuantitativeValue(dimensionsCm.depth, "CMT") }
+      : {}),
+    ...(dimensionsCm.height !== undefined
+      ? { height: buildQuantitativeValue(dimensionsCm.height, "CMT") }
+      : {}),
     brand: {
       "@type": "Brand",
       name: SITE_NAME,

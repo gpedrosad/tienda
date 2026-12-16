@@ -456,21 +456,42 @@ function singleColor(product: Product) {
   return undefined;
 }
 
-function dimensionAttributes(product: Product, expansion: Expansion) {
+export function extractProductDimensionsCm(product: Pick<Product, "dimensions">) {
   const dims = product.dimensions;
+  const toNumber = (value?: string) => {
+    if (!value) return undefined;
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : undefined;
+  };
+
+  const width = cmValue(dims?.width ?? dims?.diameter);
+  const depth = cmValue(dims?.depth ?? (dims?.diameter && !dims?.width ? dims.diameter : undefined));
+  const height = cmValue(dims?.height);
+
+  return {
+    width: toNumber(width),
+    depth: toNumber(depth),
+    height: toNumber(height),
+  };
+}
+
+function dimensionAttributes(product: Product, expansion: Expansion) {
+  const { width, depth, height } = extractProductDimensionsCm(product);
+  const widthStr = width !== undefined ? String(width) : undefined;
+  const depthStr = depth !== undefined ? String(depth) : undefined;
+  const heightStr = height !== undefined ? String(height) : undefined;
+
   if (expansion.lengthCm) {
     return {
       productLength: `${expansion.lengthCm} cm`,
-      productWidth: withUnit(cmValue(dims?.depth)),
-      productHeight: withUnit(cmValue(dims?.height)),
+      productWidth: withUnit(depthStr),
+      productHeight: withUnit(heightStr),
     };
   }
-  const length = cmValue(dims?.width ?? dims?.diameter);
-  const width = cmValue(dims?.depth ?? (dims?.diameter && !dims?.width ? dims.diameter : undefined));
   return {
-    productLength: withUnit(length),
-    productWidth: withUnit(width),
-    productHeight: withUnit(cmValue(dims?.height)),
+    productLength: withUnit(widthStr),
+    productWidth: withUnit(depthStr),
+    productHeight: withUnit(heightStr),
   };
 }
 
@@ -506,7 +527,7 @@ function expansionsFor(product: Product): Expansion[] {
   ];
 }
 
-function isPerLinearMeter(product: Product) {
+export function isPerLinearMeter(product: Pick<Product, "priceNote">) {
   return Boolean(product.priceNote && /metro\s+lineal/i.test(product.priceNote));
 }
 
