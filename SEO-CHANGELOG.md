@@ -1,5 +1,22 @@
 # SEO Changelog — Idea Madera
 
+## 2026-12-18 — Contenido nuevo: refuerzo de /collections/veladores (singular «velador de madera» y «velador alto»)
+
+### `/collections/veladores`
+- Contexto (28 d hasta 2026-12-16): 2478 impresiones, 16 clics, posición media 6,2, con tendencia de crecimiento x1,9. La query principal «veladores de madera» ya está en p3,0 (1247 impr), pero el singular está rezagado.
+- Se actualizó `updatedAt` a `2026-12-18`. No se modificaron h1, metadataTitle, description, intro, guía, relatedLinks, WhatsApp ni el texto existente.
+- **Nueva textSection «Velador de madera: modelos y opciones a medida»**: presenta el singular describiendo los dos modelos con foto. El Velador Cubo es de madera maciza, forma cúbica y barniz natural. El Velador Lenga Austral con cajón es de lenga maciza, con cajón y repisa abierta abajo. No se repiten los enlaces a las fichas, que ya están en la página. También menciona el taller en Chillán desde 1993 y la cotización a medida por WhatsApp, y cierra con un enlace a la [guía de medidas de velador](/guias/medidas-velador), sin cifras, para no competir con esa guía.
+  - Queries objetivo: «velador madera» (265 impr p11,2 en 28 d; 428 impr p13,6 en 90 d), «velador de madera» (72 impr p4,1), «velador lenga» (12 impr p5,0) y «modelos de veladores de madera» (6 impr p6,7).
+- **Nueva textSection «¿Buscas un velador alto?»**: plantea como referencia práctica que la altura del velador se compara con la del colchón. Indica que un velador más alto que los del catálogo se cotiza a medida por WhatsApp, con el alto deseado (por ejemplo 70 cm) y la comuna. No afirma que exista un modelo de 70 cm.
+  - Queries objetivo: «velador alto» (21 impr p24,0), «velador alto 70 cm» (21 impr p7,8), «velador 70 cm alto» (16 impr p6,9), «veladores 70 cm alto» (6 impr p2,2), «veladores altos para dormitorio» (6 impr p6,3) y «altura velador» (34 impr p9,3 en 90 d).
+- **2 FAQs nuevas al final** (el schema FAQPage se genera automáticamente):
+  - «¿Pueden fabricar un velador alto, por ejemplo de 70 cm?»: se cotiza a medida, indicando alto, ancho, fondo y comuna.
+  - «¿Qué madera usan en sus veladores?»: solo los datos de las fichas (Cubo: madera maciza con barniz natural; Lenga Austral: lenga maciza).
+- No se agregó contenido de medidas: «medidas velador», «cuanto mide un velador» y «medidas de un velador» siguen asignadas a /guias/medidas-velador.
+- No se agregaron enlaces desde otras páginas.
+
+Medir: 2027-01-01 (14 d) y 2027-01-15 (28 d). Revisar posición de «velador madera», «velador de madera», «velador alto», «velador alto 70 cm» y «velador 70 cm alto», y confirmar que /collections/veladores no gane impresiones en queries de medidas a costa de /guias/medidas-velador.
+
 ## 2026-12-16 — Contenido nuevo: resumen de medidas y cómo medir en la guía de sillas de comedor (boost)
 
 ### `/guias/elegir-sillas-madera-comedor`

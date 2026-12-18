@@ -225,7 +225,7 @@ export const collectionSeoByHandle: Record<string, CollectionSeo> = {
       "Bancas de madera maciza para comedor, recibidor y living. Diseños clásicos y contemporáneos fabricados en Chile. Cotiza medidas y terminación por WhatsApp.",
   },
   veladores: {
-    updatedAt: "2026-11-26",
+    updatedAt: "2026-12-18",
     h1: "Veladores de madera para dormitorio",
     metadataTitle: "Veladores de madera: modelos y medidas",
     description:
@@ -250,6 +250,20 @@ export const collectionSeoByHandle: Record<string, CollectionSeo> = {
         title: "Medidas de un velador",
         paragraphs: [
           "El [Velador Cubo](/products/velador-cubo) mide 45 cm de ancho, 45 cm de fondo y 50 cm de alto. El [Velador Lenga Austral con cajón](/products/velador-lenga-austral) publica 55 × 38 × 46 cm como medidas de referencia del plano, a validar en el taller. No son una altura estándar única: si necesitas otro alto, otro ancho u otro fondo, se cotiza. Para elegir el alto según tu colchón y el espacio junto a la cama, revisa la [guía de medidas de velador](/guias/medidas-velador).",
+        ],
+      },
+      {
+        title: "Velador de madera: modelos y opciones a medida",
+        paragraphs: [
+          "Si buscas un velador de madera para el dormitorio, en este catálogo hay dos modelos con foto. El Velador Cubo es un velador de madera maciza con forma cúbica y barniz natural, de líneas simples para un dormitorio moderno. El Velador Lenga Austral con cajón es un velador en lenga maciza, la madera nativa del sur de Chile. Suma un cajón para guardar lo de uso diario y una repisa abierta abajo.",
+          "Trabajamos la madera en nuestro taller de Chillán desde 1993. Si ninguno de los dos calza con tu dormitorio, puedes cotizar un velador a medida por WhatsApp. Cuéntanos qué necesitas, por ejemplo una terminación específica, y tu comuna. Para definir el alto, el ancho y el fondo antes de escribir, revisa la [guía de medidas de velador](/guias/medidas-velador).",
+        ],
+      },
+      {
+        title: "¿Buscas un velador alto?",
+        paragraphs: [
+          "Como referencia práctica, la altura del velador se compara con la altura del colchón. Así alcanzas la lámpara, el celular o el vaso de agua sin estirarte. Si tu cama es alta o tu colchón es grueso, es posible que necesites un velador más alto que los modelos con foto de este catálogo.",
+          "En ese caso, el velador alto se cotiza a medida. Escríbenos por WhatsApp con el alto que buscas, por ejemplo 70 cm, y tu comuna. Con esos datos revisamos el diseño y te confirmamos cómo fabricarlo.",
         ],
       },
     ],
@@ -278,6 +292,16 @@ export const collectionSeoByHandle: Record<string, CollectionSeo> = {
         question: "¿Hacen envío de veladores a todo Chile?",
         answer:
           "Sí. Al cotizar te confirmamos costo y plazo de despacho según tu comuna o región.",
+      },
+      {
+        question: "¿Pueden fabricar un velador alto, por ejemplo de 70 cm?",
+        answer:
+          "Sí, se cotiza a medida. Los modelos con foto del catálogo son más bajos, así que un velador alto se fabrica según tu pedido. Escríbenos por WhatsApp con el alto, el ancho y el fondo que necesitas, más tu comuna.",
+      },
+      {
+        question: "¿Qué madera usan en sus veladores?",
+        answer:
+          "Depende del modelo. El Velador Cubo es de madera maciza con barniz natural. El Velador Lenga Austral con cajón es de lenga maciza, madera nativa del sur de Chile. Si tienes una preferencia de madera para un velador a medida, coméntala al cotizar por WhatsApp.",
       },
     ],
     relatedLinks: [
