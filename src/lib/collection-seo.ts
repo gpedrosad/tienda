@@ -337,11 +337,59 @@ export const collectionSeoByHandle: Record<string, CollectionSeo> = {
       "Los sitiales de madera de este catálogo son el Sitial Hank Nogal y el Sitial Hank Negro, para living, comedor y espacios de estar. El Hank Nogal es de madera nogal, para living, hall o espacios de descanso, y el Hank Negro es un sillón individual de madera maciza con barniz negro, para living, sala de lectura, oficina o dormitorio principal. Para cotizar, revisa [muebles a medida](/muebles-a-medida) o la [mueblería en Chillán](/muebles-chillan).",
   },
   percheros: {
-    updatedAt: "2026-11-23",
+    updatedAt: "2026-12-20",
     h1: "Percheros de madera",
     metadataTitle: "Perchero de Madera Artesanal para Recibidor",
     description:
       "Percheros de madera artesanales: modelos Verona y Sofía desde $149.990. Taller en Chillán desde 1993. Cotiza por WhatsApp; envío a todo Chile.",
+    intro:
+      "El perchero de madera con foto de este catálogo es el Perchero de madera modelo Verona. Está hecho en madera maciza con barniz natural, mide 90 × 45 × 180 cm y cuesta $149.990. Se fabrica en 15 días hábiles en nuestro taller de Chillán, que trabaja desde 1993 (33 años). Hacemos envíos a todo Chile y se cotiza por WhatsApp.",
+    textSections: [
+      {
+        title: "Perchero de madera para recibidor, entrada u oficina",
+        paragraphs: [
+          "Un perchero de madera deja a mano abrigos, bolsos y accesorios justo donde se usan: en el recibidor, en la entrada de la casa o en la oficina. El Verona tiene una estructura estable y líneas simples. Ordena la entrada sin recargarla y combina con otros muebles de madera.",
+          "Antes de elegir el lugar, compara el espacio con sus medidas: 90 cm de ancho, 45 cm de fondo y 180 cm de alto. Como referencia práctica, revisa que el muro tenga esos 90 cm libres. Calcula también el fondo con los abrigos ya colgados, para que no estorbe el paso ni la apertura de la puerta. Verifica además que no haya una repisa, un interruptor o una ventana por debajo de los 180 cm de alto.",
+        ],
+      },
+      {
+        title: "Perchero de madera modelo Verona: materiales, medidas y fabricación en Chillán",
+        paragraphs: [
+          "El [Perchero de madera modelo Verona](/products/perchero-madera-verona) se fabrica en madera maciza con barniz natural y terminación artesanal. Mide 90 cm de ancho, 45 cm de fondo y 180 cm de alto. Su precio es $149.990.",
+          "Lo fabricamos en nuestro taller de Chillán, que trabaja desde 1993, con un plazo de 15 días hábiles. Si quieres entender en qué se diferencia la madera maciza de otros materiales, revisa la guía de [madera para muebles](/guias/madera-para-muebles).",
+        ],
+      },
+      {
+        title: "Cómo cotizar tu perchero de madera por WhatsApp",
+        paragraphs: [
+          "Para cotizar el Verona, escríbenos por WhatsApp e indica tu comuna. Con ese dato confirmamos la disponibilidad y las condiciones de despacho. Hacemos envíos a todo Chile.",
+          "Si además necesitas otra pieza de madera para la entrada o el recibidor, revisa [muebles a medida](/muebles-a-medida). Para preparar los datos de cualquier proyecto, puedes ver [cómo cotizar muebles a medida](/guias/cotizar-muebles-a-medida).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "¿Qué medidas y material tiene el Perchero Verona?",
+        answer:
+          "Mide 90 cm de ancho, 45 cm de fondo y 180 cm de alto. Es de madera maciza con barniz natural y terminación artesanal. Su precio es $149.990.",
+      },
+      {
+        question: "¿Cuánto demora la fabricación y hacen envíos a regiones?",
+        answer:
+          "La fabricación toma 15 días hábiles en nuestro taller de Chillán. Hacemos envíos a todo Chile. El despacho a tu comuna se confirma al cotizar por WhatsApp.",
+      },
+      {
+        question: "¿Cómo se cuida un perchero de madera maciza?",
+        answer:
+          "Como referencia práctica, límpialo con un paño seco o apenas húmedo y evita dejar ropa mojada colgada por mucho tiempo. Encontrarás más recomendaciones en la guía de [cuidado de muebles de madera](/guias/cuidado-muebles-madera).",
+      },
+    ],
+    whatsappTitle: "Percheros de madera",
+    whatsappLines: [
+      "Vengo desde la colección de percheros.",
+      "Quiero cotizar el Perchero de madera modelo Verona (90 × 45 × 180 cm). El precio de lista es $149.990.",
+      "Mi comuna para el despacho es:",
+    ],
   },
   pisos: {
     updatedAt: "2026-10-05",

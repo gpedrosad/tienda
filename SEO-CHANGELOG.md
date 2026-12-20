@@ -1,5 +1,40 @@
 # SEO Changelog — Idea Madera
 
+## 2026-12-20 — Contenido nuevo: expansión de /collections/percheros
+
+### `/collections/percheros`
+- La colección no tenía contenido editorial. Se agregaron:
+  - `intro`, centrada en el Perchero de madera modelo Verona.
+  - 3 `textSections` con H2: uso en recibidor, entrada u oficina; materiales, medidas y fabricación en Chillán; cómo cotizar por WhatsApp.
+  - 3 `faqs`: medidas y material, plazo y envío, cuidado de la madera maciza.
+  - `whatsappTitle` y `whatsappLines`.
+- `updatedAt` pasa a 2026-12-20. No se tocaron `h1`, `metadataTitle` ni `description`.
+- Datos usados, todos del catálogo:
+  - Madera maciza y barniz natural.
+  - 90 × 45 × 180 cm.
+  - $149.990.
+  - 15 días hábiles de fabricación.
+  - Taller en Chillán desde 1993.
+  - Envío a todo Chile.
+- El Perchero Sofía no tiene foto en el catálogo, así que no se describió.
+- Enlaces internos:
+  - /products/perchero-madera-verona
+  - /guias/madera-para-muebles
+  - /muebles-a-medida
+  - /guias/cotizar-muebles-a-medida
+  - /guias/cuidado-muebles-madera
+- Datos de GSC:
+  - 28 d: 1.829 impresiones, 6 clics, posición 5,0.
+  - 90 d: 2.555 impresiones, 7 clics, posición 5,3.
+  - Crecimiento: x5,58.
+- Queries objetivo (28 d):
+  - "percheros de madera": 509 impresiones, posición 2,8.
+  - "perchero de madera": 478 impresiones, posición 2,2.
+  - "perchero madera": 236 impresiones, posición 3,6.
+- Objetivo: reforzar la relevancia temática para subir el CTR y consolidar el top 3 en las variantes singular y plural.
+
+Medir: 2027-01-03 (14 d) y 2027-01-17 (28 d)
+
 ## 2026-12-18 — Contenido nuevo: refuerzo de /collections/veladores (singular «velador de madera» y «velador alto»)
 
 ### `/collections/veladores`
