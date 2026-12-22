@@ -676,7 +676,7 @@ export const puertasCorrederasLandingConfig: ServiceLandingConfig = {
 
 export const puertasMaderaNativaLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/puertas-madera-nativa",
-  updatedAt: "2026-10-30",
+  updatedAt: "2026-12-22",
   breadcrumbItems: [
     { name: "Inicio", path: "/" },
     { name: "Puertas a medida", path: "/puertas-a-medida" },
@@ -786,6 +786,34 @@ export const puertasMaderaNativaLandingConfig: ServiceLandingConfig = {
         "Comuna y foto del vano",
       ],
     },
+    {
+      title: "Puertas de madera nativa para exterior y acceso principal",
+      paragraphs: [
+        "Una puerta de madera exterior trabaja en condiciones muy distintas a una interior. Recibe lluvia, sol directo y cambios de humedad y temperatura entre el día y la noche, y todo eso hace que la madera se mueva más. Por eso, antes de proponer especie o terminación para una puerta de madera nativa de acceso principal, necesitamos saber cómo va a quedar expuesta.",
+        "Un acceso protegido por un alero o un corredor no se comporta igual que una fachada donde la lluvia golpea directo o el sol pega toda la tarde. Si nos cuentas si hay alero y cuánto sobresale, hacia dónde mira la fachada y si la puerta queda a ras de muro o más adentro, podemos decirte con honestidad qué es razonable para ese vano. No damos por hecho que una hoja resista la intemperie directa sin conocer antes dónde se va a instalar.",
+        "Si tu proyecto es sobre todo de acceso, revisa también nuestras [puertas exteriores](/puertas-exteriores), donde explicamos ese uso con más detalle.",
+      ],
+      bullets: [
+        "Medidas del vano: alto, ancho y espesor del muro, y si hay un marco existente que se mantiene.",
+        "Si la puerta tiene alero o corredor, o si queda expuesta directamente a la lluvia y al sol.",
+        "Orientación aproximada de la fachada, porque la exposición al sol de la tarde cambia mucho el desgaste.",
+        "Fotos del acceso actual por dentro y por fuera, para entender el contexto antes de proponer.",
+      ],
+    },
+    {
+      title: "Madera natural y terminaciones: qué esperar y cómo cuidarla",
+      paragraphs: [
+        "Elegir una puerta de madera natural implica aceptar que no hay dos piezas iguales. La veta, el tono y las marcas propias de la madera varían de una pieza a otra, y el color va cambiando con los años según la luz y el uso. Ese cambio es parte del material, no un defecto, pero conviene tenerlo claro antes de decidir, sobre todo si buscas un tono parejo y estable en el tiempo.",
+        "La terminación protege la superficie, pero no la deja libre de mantención. Una puerta interior suele pedir cuidados menos frecuentes que una puerta exterior, que pierde protección más rápido con el sol y la humedad. Revisarla y renovar la terminación cuando lo necesite alarga mucho su vida útil. En nuestra guía de [cuidado de muebles de madera](/guias/cuidado-muebles-madera) encontrarás criterios generales que también sirven para las puertas.",
+      ],
+    },
+    {
+      title: "Fabricación a medida en Chillán desde 1993 y líneas de puertas",
+      paragraphs: [
+        "Fabricamos puertas de madera en Chillán, en un taller familiar fundado en 1993, con 33 años de oficio. El proceso parte por tu vano y el uso que tendrá la puerta. Con esa información te proponemos por WhatsApp la especie y la terminación adecuadas, y confirmamos el diseño y el plazo antes de fabricar. Cada puerta se hace a medida y la despachamos a todo Chile. El marco, los herrajes y la instalación no se asumen incluidos: si tu proyecto los necesita, plantéalo al cotizar y te diremos con claridad qué incluye la propuesta y qué no.",
+        "Si todavía estás definiendo el tipo de puerta, puedes revisar nuestras [puertas a medida](/puertas-a-medida) para medidas fuera de estándar, las [puertas interiores](/puertas-interiores) para dormitorios, baños y pasillos, y las [puertas de madera con vidrio](/puertas-de-madera-con-vidrio) si necesitas que entre luz al espacio. La lógica es la misma en todas: primero el uso y el vano, después la madera.",
+      ],
+    },
   ],
   faqItems: [
     {
@@ -817,6 +845,21 @@ export const puertasMaderaNativaLandingConfig: ServiceLandingConfig = {
       question: "¿Dónde veo medidas antes de elegir madera?",
       answer:
         "En la guía de medidas y madera para puertas. La tabla es una referencia habitual en Chile, no el catálogo del taller. La hoja se fabrica a tu vano.",
+    },
+    {
+      question: "¿Sirve una puerta de madera nativa para exterior o entrada principal?",
+      answer:
+        "Puede servir, pero depende de cómo quede expuesta. No es lo mismo un acceso protegido por un alero que una puerta con lluvia y sol directo. Antes de proponer especie y terminación te pedimos las medidas del vano, fotos y el detalle de la exposición, y con eso te decimos qué es razonable. No prometemos resistencia a la intemperie sin conocer el lugar. Más detalle en [puertas exteriores](/puertas-exteriores).",
+    },
+    {
+      question: "¿Qué diferencia hay entre una puerta de madera natural y una con otra terminación?",
+      answer:
+        "En una puerta de madera natural se ven la veta y el tono propios de la madera, y el color evoluciona con el tiempo y la luz. Una terminación con color o con más protección cambia el aspecto y puede emparejar el tono, pero ninguna de las dos opciones elimina la mantención. La elección depende del uso, interior o exterior, y del resultado que buscas. Lo definimos contigo al cotizar.",
+    },
+    {
+      question: "¿Cuánto cuesta una puerta de madera nativa a medida y cómo se cotiza?",
+      answer:
+        "No publicamos precios fijos, porque el valor depende de las medidas, el uso, la especie, la terminación y el diseño, por ejemplo si lleva vidrio. Para cotizar, escríbenos por WhatsApp con las medidas del vano, fotos, si es interior o exterior y la comuna de despacho. Con eso te enviamos una propuesta con el valor y el plazo confirmados, y aclaramos si incluye o no el marco, los herrajes y la instalación.",
     },
   ],
   relatedLinks: relatedExcept("/puertas-madera-nativa"),
