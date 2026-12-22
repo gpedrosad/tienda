@@ -1,5 +1,9 @@
 # SEO Changelog — Idea Madera
 
+## 2026-12-22 — SEO contenido nuevo (refuerzo /puertas-madera-nativa)
+- **Página nueva**: ninguna (sin huecos reales sin canibalización; molduras/cornisas descartadas por regla del taller).
+- **Refuerzo**: `/puertas-madera-nativa` (28d: 227 impr, 5 clics, pos 9,4, x2,18). Se agregaron 3 secciones (puertas exteriores/acceso principal, madera natural y cuidado, fabricación a medida en Chillán desde 1993 con enlaces a `/puertas-a-medida`, `/puertas-interiores`, `/puertas-de-madera-con-vidrio`, `/puertas-exteriores` y `/guias/cuidado-muebles-madera`) y 3 FAQs nuevas. Sin cambios en title/meta/H1 ni listado de especies ni precios. `updatedAt` actualizado a `2026-12-22`.
+
 ## 2026-12-20 — Contenido nuevo: expansión de /collections/percheros
 
 ### `/collections/percheros`
