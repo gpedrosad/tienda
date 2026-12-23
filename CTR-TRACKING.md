@@ -2,6 +2,29 @@
 
 Registro de cambios hechos para ganar el clic. Las métricas «antes» salen del encargo (Search Console), no de un pull nuevo de este entorno.
 
+## 2026-12-23 — Cambios de snippet (medir 2027-01-06)
+
+Modelo: claude-opus-5-5 · Fecha del cambio: 2026-12-23 · Medición a 14 d: 2027-01-06
+
+### /puertas-interiores — REVERSIÓN
+- Consulta objetivo: «puerta interior» (28 d: 188 impr / 1 clic / 0,53 % / pos 14,6)
+- Antes del cambio del 05/12 (seguimiento previo): 6 clics / 670 impr / 0,90 % / pos 11,5
+- Con el snippet del 05/12 (05/12–22/12): 3 clics / 926 impr / 0,32 % / pos 13,9
+- Cambio: se restaura el title «Puertas Interiores de Madera a Medida para Dormitorio» y la meta previa al 05/12. H1 sin cambio.
+- Criterio: comparar 14 d post-reversión contra 05/12–22/12. Mirar CTR y también la posición de «puerta interior», porque la caída vino por ranking.
+
+### /puertas-exteriores — CTR
+- Consultas objetivo: «puerta madera exterior» 0/76 p8,7; «puerta de madera exterior» 0/71 p9,5; «puertas de madera exterior» 0/69 p9,6; «puerta doble» 0/51 p6,2
+- Antes (28 d, 25/11–22/12): 1445 impr / 16 clics / 1,11 % / pos 6,5
+- Cambio: title «Puertas de Entrada de Madera a Medida | Chillán» → «Puertas de Madera Exterior y de Entrada a Medida | Chillán»; meta con «madera exterior», «entrada principal» y «una o dos hojas»; H1 → «Puertas de madera exterior y de entrada a medida en Chillán».
+- Criterio: CTR 14 d > 1,11 % sin pérdida de posición en las consultas de «exterior».
+
+### /guias/medidas-peldanos-escalera — CTR
+- Consultas objetivo: «huella y contrahuella» 0/147 p4,1; «contrahuella escalera» 0/129 p7,6; «huella y contrahuella escaleras» 0/93 p5,7; «contrahuella» 0/87 p7,7
+- Antes (28 d, 25/11–22/12): 4925 impr / 21 clics / 0,43 % / pos 5,5
+- Cambio: title «Huella y contrahuella de escalera: medidas | Idea Madera» → «Huella y contrahuella: cómo medir tu escalera | Idea Madera»; meta sin cifras (cómo medir, cálculo de peldaños, errores frecuentes, tabla). H1 sin cambio.
+- Criterio: CTR 14 d > 0,43 % con posición estable (~5,5). Si no mejora, registrar como zero-click estructural y no volver a tocar el snippet sin hipótesis nueva.
+
 ## 2026-12-11 — Lote 53: reintento CTR de la guía de medidas de mesa de comedor (medición 14 d)
 
 Search Console (último día 2026-12-10; 09–10/12 pueden no ser finales). 90d (2026-09-12..2026-12-10): 1142 clics / 84.160 impr / CTR 1.36 % / pos 8.2. 7d (2026-12-04..2026-12-10): 134 clics / 11.928 impr / CTR 1.12 % / pos 7.8 vs prev7 (2026-11-27..2026-12-03): 119 clics / 12.690 impr / CTR 0.94 % / pos 8.0. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas entre el 04/12 y el 10/12 (incluida la auditoría técnica del 10/12 y el contenido del 10/12). Hoy se midió a 14 d el lote del 27/11 (antes 13–26/11 vs después 27/11–10/12). Medir 2026-12-25 (14 d).

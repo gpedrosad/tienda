@@ -70,15 +70,15 @@ const tallerFamiliar = {
 
 export const puertasInterioresLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/puertas-interiores",
-  updatedAt: "2026-12-05",
+  updatedAt: "2026-12-23",
   breadcrumbItems: [
     { name: "Inicio", path: "/" },
     { name: "Puertas a medida", path: "/puertas-a-medida" },
     { name: "Puertas interiores", path: "/puertas-interiores" },
   ],
-  pageTitle: "Puertas Interiores de Madera a Medida: Dormitorio y Baño",
+  pageTitle: "Puertas Interiores de Madera a Medida para Dormitorio",
   pageDescription:
-    "Puerta interior de madera a medida para dormitorio, habitación o baño, hecha en Chillán. Cotiza por WhatsApp con alto, ancho y foto. Envío a todo Chile.",
+    "Puertas interiores de madera a medida para dormitorio, baño o cocina, en Chillán. Cotiza la hoja por WhatsApp con alto, ancho y foto. Envío a todo Chile.",
   keywords: [
     "puertas interiores de madera",
     "puertas interiores a medida",
@@ -244,15 +244,15 @@ export const puertasInterioresLandingConfig: ServiceLandingConfig = {
 
 export const puertasExterioresLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/puertas-exteriores",
-  updatedAt: "2026-12-04",
+  updatedAt: "2026-12-23",
   breadcrumbItems: [
     { name: "Inicio", path: "/" },
     { name: "Puertas a medida", path: "/puertas-a-medida" },
     { name: "Puertas de entrada", path: "/puertas-exteriores" },
   ],
-  pageTitle: "Puertas de Entrada de Madera a Medida | Chillán",
+  pageTitle: "Puertas de Madera Exterior y de Entrada a Medida | Chillán",
   pageDescription:
-    "Puertas de entrada y exteriores de madera a medida en Chillán. El uso cambia madera y acabado. Cotiza la hoja por WhatsApp con el vano.",
+    "Puertas de madera exterior a medida para la entrada principal, de una o dos hojas. Hechas en Chillán; cotiza por WhatsApp con medidas y foto del vano.",
   keywords: [
     "puertas de entrada de madera",
     "puertas exteriores de madera",
@@ -264,7 +264,7 @@ export const puertasExterioresLandingConfig: ServiceLandingConfig = {
     "puerta de madera exterior",
   ],
   eyebrow: "Puertas de entrada",
-  h1: "Puertas de entrada de madera a medida en Chillán",
+  h1: "Puertas de madera exterior y de entrada a medida en Chillán",
   heroParagraph:
     "La entrada principal es un uso exterior. Fabricamos esa hoja a medida en Chillán: cambia madera y acabado respecto de una puerta de dormitorio o baño. No prometemos resistencia a la intemperie sin ver el vano. Las fotos de fachada, muro de piedra y montante son referencias, no un catálogo. Marco, herrajes e instalación no se asumen incluidos.",
   badges: ["Uso exterior", "Hoja a medida", "Taller en Chillán"],
