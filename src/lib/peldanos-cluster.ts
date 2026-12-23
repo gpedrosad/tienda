@@ -453,7 +453,7 @@ export const peldanosConcretoLandingConfig: ServiceLandingConfig = {
 
 export const escalerasMaderaLandingConfig: ServiceLandingConfig = {
   canonicalPath: "/escaleras-de-madera",
-  updatedAt: "2026-11-30",
+  updatedAt: "2026-12-23",
   breadcrumbLabel: "Escaleras de madera",
   breadcrumbParent: peldanosParent,
   pageTitle: "Escalera de Madera: Huellas a Medida | Idea Madera",
@@ -574,6 +574,34 @@ export const escalerasMaderaLandingConfig: ServiceLandingConfig = {
         "Huella: la tabla horizontal que fabricamos",
       ],
     },
+    {
+      title: "Escaleras de madera para casas: qué parte fabricamos",
+      paragraphs: [
+        "En una casa, lo que se ve y se pisa de una escalera de madera son los escalones. Esa es la pieza que hacemos: la huella de madera maciza, cortada a medida en nuestro taller familiar de Chillán, que trabaja desde 1993. Sirve para una escalera nueva que la obra está levantando o para renovar los escalones de una escalera que ya existe.",
+        "Si la escalera es nueva, la estructura la resuelve quien construye; nosotros cortamos las huellas con las medidas que esa obra nos confirma. Si la escalera ya es de concreto y quieres cubrirla con madera, el caso está en [peldaños para escalera de concreto](/peldanos-escalera-concreto). Si los escalones van separados del muro sobre una estructura metálica, revisa [peldaños flotantes](/peldanos-flotantes): fabricamos la tabla, no el metal.",
+        "Si ya tienes las medidas listas, la cotización directa está en [peldaños a medida](/peldanos-a-medida). Si la obra está en Chillán o en Ñuble, mira [peldaños de madera en Chillán](/peldanos-madera-chillan).",
+      ],
+      bullets: [
+        "Escalera nueva: la obra hace la estructura y nosotros las huellas",
+        "Escalera de concreto: huellas de madera para cubrir los escalones",
+        "Peldaños flotantes: la tabla de madera, sin el metal ni el anclaje",
+      ],
+    },
+    {
+      title: "Medidas de una escalera de madera: qué datos mandar",
+      paragraphs: [
+        "No hay una medida única de escalera de madera: depende de la altura entre pisos, del espacio disponible y de lo que defina quien diseña la escalera. No publicamos medidas de fábrica. Cortamos cada huella con el largo, el fondo y el espesor que nos confirmas.",
+        "Si la escalera todavía no existe, la altura total se mide de piso terminado a piso terminado y de ahí sale cuántos escalones lleva. [La guía de medidas de peldaños](/guias/medidas-peldanos-escalera) explica la huella, la contrahuella y ese cálculo como referencia general, con una tabla. La medida final la confirma quien diseña o instala la escalera.",
+        "Si la escalera ya está hecha, mide varios escalones y no solo uno: en escaleras existentes es común que no midan todos igual. Para la especie y la terminación, revisa [cómo elegir la madera de un peldaño](/guias/elegir-madera-peldanos).",
+      ],
+      bullets: [
+        "Largo de cada huella (ancho de la escalera), en centímetros",
+        "Fondo de la pisada",
+        "Espesor de la tabla",
+        "Cantidad de escalones de cada tramo",
+        "Una foto de costado y otra desde arriba",
+      ],
+    },
   ],
   stepsTitle: "Cómo encargar las huellas de tu escalera",
   steps: [
@@ -656,6 +684,21 @@ export const escalerasMaderaLandingConfig: ServiceLandingConfig = {
       question: "¿Envían las huellas a todo Chile?",
       answer:
         "Sí. Fabricamos en Chillán y coordinamos el despacho según la comuna al momento de cotizar.",
+    },
+    {
+      question: "¿Hacen escalones de madera para la escalera de una casa?",
+      answer:
+        "Sí. Fabricamos los escalones de madera, es decir, las huellas, cortados a medida en Chillán para escaleras de casas nuevas o existentes. La estructura, la contrahuella, el pasamanos y el montaje no se asumen incluidos. Cotiza por WhatsApp con las medidas y una foto.",
+    },
+    {
+      question: "¿Cuáles son las medidas de una escalera de madera?",
+      answer:
+        "No hay una medida única: depende de la altura entre pisos y del espacio disponible. La guía de medidas de peldaños explica la huella, la contrahuella y cómo calcular cuántos escalones lleva, como referencia general. Nosotros cortamos cada huella con el largo, el fondo y el espesor que nos confirmas.",
+    },
+    {
+      question: "¿Pueden cubrir con madera una escalera de concreto?",
+      answer:
+        "Fabricamos las huellas de madera a medida para cubrir los escalones; ese caso está en peldaños para escalera de concreto. Mide cada escalón, porque en concreto es común que varíen, y considera que el espesor de la tabla suma altura en el primer y el último escalón. La instalación la resuelve la obra.",
     },
   ],
   relatedLinks: linksExcept("/escaleras-de-madera"),

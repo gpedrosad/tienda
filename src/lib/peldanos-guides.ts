@@ -30,10 +30,10 @@ const clusterAndWorkshop = [
 
 export const medidasPeldanosGuideConfig: GuideConfig = {
   canonicalPath: "/guias/medidas-peldanos-escalera",
-  updatedAt: "2026-12-14",
-  pageTitle: "Huella y contrahuella de escalera: medidas | Idea Madera",
+  updatedAt: "2026-12-23",
+  pageTitle: "Huella y contrahuella: cómo medir tu escalera | Idea Madera",
   pageDescription:
-    "¿Cuánto mide una contrahuella? Como referencia, 15 a 18 cm, con huella cerca de 25 a 30 cm (2 contrahuellas + huella: cerca de 63 cm). Cómo medirlas.",
+    "Qué son la huella y la contrahuella, cómo medirlas en tu escalera, cómo calcular los peldaños y los errores frecuentes al medir. Incluye tabla.",
   keywords: [
     "medidas de peldaños",
     "huella y contrahuella",

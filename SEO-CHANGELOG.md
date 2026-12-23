@@ -1,5 +1,26 @@
 # SEO Changelog — Idea Madera
 
+## 2026-12-23 — Corrida SEO combinada (CTR + boost escaleras)
+
+**Bloque A (CTR)**
+- `/puertas-interiores`: **reversión** del snippet del 05/12 al anterior (title «Puertas Interiores de Madera a Medida para Dormitorio» + meta original). Motivo: 6/670 (0,90 %, p11,5) → 3/926 (0,32 %, p13,9). H1 sin cambio. `updatedAt` 2026-12-23.
+- `/puertas-exteriores`: title, meta y H1 incluyen «madera exterior» sin perder «entrada»; la meta cubre «una o dos hojas» (consulta «puerta doble»). 28 d: 1445 impr / 16 clics / 1,11 % / p6,5. `updatedAt` 2026-12-23.
+- `/guias/medidas-peldanos-escalera`: title y meta sin cifras (regla zero-click); la meta promete cómo medir, cálculo de peldaños, errores frecuentes y tabla. H1 sin cambio. 28 d: 4925 impr / 21 clics / 0,43 % / p5,5. `updatedAt` 2026-12-23.
+
+**Bloque B**
+- Página nueva: no se crea; todos los gaps tienen URL dueña o caen en zonas vetadas (mesas de comedor).
+- BOOST `/escaleras-de-madera`: +2 extraSections («Escaleras de madera para casas: qué parte fabricamos», «Medidas de una escalera de madera: qué datos mandar») y +3 FAQs (escalones para casas, medidas de una escalera, cubrir una escalera de concreto). Enlaces internos a /peldanos-a-medida, /peldanos-flotantes, /peldanos-escalera-concreto, /peldanos-madera-chillan, /guias/medidas-peldanos-escalera y /guias/elegir-madera-peldanos. Title, meta y H1 sin cambio. `updatedAt` 2026-12-23.
+- ADJUST: sin cambios. La página ya recibe enlaces desde /guias, la guía de medidas y los relatedLinks del clúster.
+
+**Decisiones sin cambio**
+- `/collections/sitiales`: no se revierte (últimos 7 d p4,5, no se cumple la condición pos >5).
+- `/guias/medidas-y-madera-puertas`: sin cambio de snippet (reversión del 09/12 no ganó; probable zero-click, sin hipótesis nueva).
+- `/puertas-de-madera-con-vidrio`: la reversión del 07/12 ganó; no se toca.
+- Siguen congeladas: /guias/medidas-mesa-comedor y /collections/veladores (25/12), /collections/percheros y /products/perchero-madera-verona (27/12), /puertas-madera-nativa (29/12), /guias/elegir-sillas-madera-comedor (vence hoy, no usada).
+
+Modelo: claude-opus-5-5.
+- Ejecución y revisión: Grok Bot (Fase 2A).
+
 ## 2026-12-22 — SEO contenido nuevo (refuerzo /puertas-madera-nativa)
 - **Página nueva**: ninguna (sin huecos reales sin canibalización; molduras/cornisas descartadas por regla del taller).
 - **Refuerzo**: `/puertas-madera-nativa` (28d: 227 impr, 5 clics, pos 9,4, x2,18). Se agregaron 3 secciones (puertas exteriores/acceso principal, madera natural y cuidado, fabricación a medida en Chillán desde 1993 con enlaces a `/puertas-a-medida`, `/puertas-interiores`, `/puertas-de-madera-con-vidrio`, `/puertas-exteriores` y `/guias/cuidado-muebles-madera`) y 3 FAQs nuevas. Sin cambios en title/meta/H1 ni listado de especies ni precios. `updatedAt` actualizado a `2026-12-22`.
