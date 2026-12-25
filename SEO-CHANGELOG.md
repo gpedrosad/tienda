@@ -1,5 +1,42 @@
 # SEO Changelog — Idea Madera
 
+
+## 2026-12-25 — CTR velador y kit pérgola + BOOST puertas correderas
+
+### Block A — CTR
+
+**`/guias/medidas-velador`** (`src/lib/velador-guide.ts`)
+- `pageTitle`: «Altura de Velador de Cama y Medidas: Cuánto Mide» → «Medidas de Velador: Qué Altura Elegir según tu Cama» (51 car.).
+- `pageDescription`: se quitan las cifras sueltas (Lenga Austral 55 × 38 × 46 cm) → «¿Cuánto mide un velador de cama? Mide tu colchón y el espacio al costado, y elige altura, ancho y fondo con esta guía paso a paso. Cotiza a medida.» (147 car.).
+- `h1`: sin cambios.
+- Motivo: CTR 0,29% en posición 7,2, con consultas de altura en posición 3,6 a 6,6 y 0 clics. El snippet nuevo promete el método (comparar con el colchón y el espacio) en vez de una respuesta cerrada, para evitar zero-click.
+
+**`/kit-pergola`** (`src/app/kit-pergola/page.tsx`)
+- `pageTitle`: «Kit para Pérgola de Madera: Herrajes y Bases 3×3» → «Kit para Pérgola de Madera 3×3: Bases, Soportes y Uniones» (57 car.).
+- `pageDescription`: → «Uniones metálicas, soportes y bases para pérgola de madera 3×3 (75×75 mm), para atornillar o cementar. 1 módulo, sin maderas. Cotiza por WhatsApp.» (146 car.).
+- `h1`: sin cambios.
+- Motivo: captar soportes, bases y uniones metálicas para pérgola (0 clics en posición 6 a 10). Se mantiene la aclaración honesta: 1 módulo, sin maderas, techo ni instalación.
+
+### Block B — BOOST
+
+**`/puertas-correderas`** (`puertasCorrederasLandingConfig` en `src/lib/door-landings.ts`)
+- `extraSections` +2:
+  - «Puerta corredera interior: revisa el muro y el costado antes de cotizar»
+  - «Hoja corredera de madera maciza o con vidrio: qué cambia y qué se cotiza aparte»
+- `faqItems` +3:
+  - ¿Cuánto espacio necesito al lado del vano para una puerta corredera?
+  - ¿Puedo cambiar una puerta de bisagras por una corredera de madera?
+  - ¿Hacen puertas corredizas de madera para interiores fuera de Chillán?
+- Sin cambios en `pageTitle`, `pageDescription` ni `h1`.
+- Motivo: impresiones +16% en 14 días (681 → 790) con consultas de interior y madera en posición 8 a 12.
+
+### Verificación
+- Sin precios, estadísticas, reseñas, stock, plazos, marcas de rieles ni modelos nuevos.
+- Sin menciones a molduras ni cornisas.
+- CTA principal: WhatsApp.
+- Títulos ≤ 60 car. y metas ≤ 155 car.
+- Actualizar `updatedAt` a `2026-12-25` en las tres páginas al desplegar.
+
 ## 2026-12-23 — Corrida SEO combinada (CTR + boost escaleras)
 
 **Bloque A (CTR)**

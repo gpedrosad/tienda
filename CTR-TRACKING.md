@@ -2,6 +2,50 @@
 
 Registro de cambios hechos para ganar el clic. Las métricas «antes» salen del encargo (Search Console), no de un pull nuevo de este entorno.
 
+
+## 2026-12-25 — Seguimiento CTR velador / kit pérgola + BOOST puertas correderas
+
+**Baseline GSC 28 días:** 2026-11-26 a 2026-12-23. **Despliegue:** 2026-12-25.
+
+**Revisiones:**
+- Parcial a 14 días: 2027-01-08.
+- Completa a 28 días: 2027-01-22. Comparar 2026-12-26 a 2027-01-22 contra el baseline.
+
+| Página | Cambio | Clics | Impr. | CTR | Pos. |
+|---|---|---|---|---|---|
+| /guias/medidas-velador | Title + meta (Block A) | 6 | 2.062 | 0,29% | 7,2 |
+| /kit-pergola | Title + meta (Block A) | 46 | 2.564 | 1,79% | 7,5 |
+| /puertas-correderas | +2 secciones, +3 FAQs (Block B) | 21 | 1.471 | 1,43% | 11,0 |
+
+### Consultas a vigilar
+
+**/guias/medidas-velador**
+- medidas velador: 0/209, posición 22,6
+- medidas de un velador de cama: 1/79, posición 4,8
+- altura velador: 0/50, posición 5,8
+- cuanto mide un velador: 0/39, posición 3,8
+- cuanto mide un velador de cama: 0/30, posición 3,6
+
+**/kit-pergola**
+- kit pergola: 6/151, posición 6,1
+- bases para pergolas: 0/29, posición 8,7
+- uniones metalicas para madera: 0/26, posición 10,3
+- kit soporte pergola: 0/24, posición 6,6
+- soporte para pergola: 0/23, posición 9,8
+- uniones para pergolas: 0/18, posición 6,0
+
+**/puertas-correderas**
+- puerta corredera interior: 0/155, posición 11,9
+- puerta corrediza de madera: 0/30, posición 8,6
+- puertas corredizas de madera para interiores: 0/15, posición 8,4
+- puerta corredera: 1/185, posición 14,0
+
+### Criterios de evaluación
+- **Velador:** CTR de la página sobre 0,29% con posición estable (±1). Primeros clics en las consultas de altura y de «cuánto mide», que hoy están en posición 3 a 7 con 0 clics.
+- **Kit pérgola:** CTR sobre 1,79% sin bajar en «kit pergola». Primeros clics en las consultas de soportes, bases y uniones. Comparar en GA4 las conversiones de WhatsApp contra el baseline (2 conversiones / 55 sesiones).
+- **Puertas correderas:** posición promedio bajo 11,0 y más impresiones en las consultas de interior y madera. Revisar si aparecen nuevas consultas de cola larga ligadas a las FAQs (espacio al costado, cambiar de bisagras a corredera, envío fuera de Chillán).
+- Si el CTR de una página de Block A baja más de 20% con posición estable a los 28 días, evaluar si conviene revertir el snippet.
+
 ## 2026-12-23 — Cambios de snippet (medir 2027-01-06)
 
 Modelo: claude-opus-5-5 · Fecha del cambio: 2026-12-23 · Medición a 14 d: 2027-01-06
