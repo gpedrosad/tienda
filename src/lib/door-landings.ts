@@ -156,8 +156,6 @@ export const puertasInterioresLandingConfig: ServiceLandingConfig = {
       title: "Varias hojas del mismo interior",
       description: "Indica la cantidad y si los vanos son iguales o distintos. Cada uno se revisa con su medida.",
     },
-  ],
-  extraSections: [
     {
       title: "Interior no es lo mismo que la entrada",
       paragraphs: [
