@@ -16,9 +16,9 @@ import {
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const canonicalPath = "/kit-pergola";
-const pageTitle = "Kit para Pérgola de Madera: Herrajes y Bases 3×3";
+const pageTitle = "Kit para Pérgola de Madera 3×3: Bases, Soportes y Uniones";
 const pageDescription =
-  "Kit de herrajes para pérgola: uniones metálicas y bases para pérgolas 3×3 (75×75 mm). Sin maderas. Atornillar o cementar. Cotiza por WhatsApp.";
+  "Uniones metálicas, soportes y bases para pérgola de madera 3×3 (75×75 mm), para atornillar o cementar. 1 módulo, sin maderas. Cotiza por WhatsApp.";
 
 const keywords = [
   "kit pérgola",

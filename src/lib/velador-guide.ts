@@ -2,10 +2,10 @@ import type { GuideConfig } from "@/lib/guides";
 
 export const medidasVeladorGuideConfig: GuideConfig = {
   canonicalPath: "/guias/medidas-velador",
-  updatedAt: "2026-12-03",
-  pageTitle: "Altura de Velador de Cama y Medidas: Cuánto Mide",
+  updatedAt: "2026-12-25",
+  pageTitle: "Medidas de Velador: Qué Altura Elegir según tu Cama",
   pageDescription:
-    "¿Cuánto mide un velador de cama? La altura se compara con tu colchón; el ancho y el fondo, con el espacio. Ej.: Lenga Austral, 55 × 38 × 46 cm (referencia).",
+    "¿Cuánto mide un velador de cama? Mide tu colchón y el espacio al costado, y elige altura, ancho y fondo con esta guía paso a paso. Cotiza a medida.",
   keywords: [
     "medidas velador",
     "medidas de velador",
