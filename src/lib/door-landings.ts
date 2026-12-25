@@ -156,6 +156,8 @@ export const puertasInterioresLandingConfig: ServiceLandingConfig = {
       title: "Varias hojas del mismo interior",
       description: "Indica la cantidad y si los vanos son iguales o distintos. Cada uno se revisa con su medida.",
     },
+  ],
+  extraSections: [
     {
       title: "Interior no es lo mismo que la entrada",
       paragraphs: [
@@ -594,38 +596,36 @@ export const puertasCorrederasLandingConfig: ServiceLandingConfig = {
         "Riel y herrajes se piden aparte: si los necesitas, dilo en el mensaje",
       ],
     },
-  ],
-  extraSections: [
     {
-      "title": "Puerta corredera interior: revisa el muro y el costado antes de cotizar",
-      "paragraphs": [
+      title: "Puerta corredera interior: revisa el muro y el costado antes de cotizar",
+      paragraphs: [
         "En una puerta corredera interior la hoja no gira: se desliza hacia un lado. Por eso, además del vano, importa lo que hay a su costado y sobre él. Revisarlo antes de escribir evita cotizar una hoja que después no tiene dónde abrir.",
         "Lo primero es el espacio lateral. Si la hoja corre por fuera del muro, a la vista, necesita al lado del vano una franja libre al menos tan ancha como la propia hoja para abrir completa. Si en esa franja hay un enchufe, un interruptor, un cuadro o un mueble, la hoja va a quedar encima o no va a abrir entera.",
-        "Lo segundo es la parte de arriba del vano, donde suele ir el riel. Fíjate si el muro sobre la puerta es firme o si es tabique, y si pasan cables o cañerías cerca. Si quieres que la hoja quede escondida dentro del muro, eso implica obra y no lo damos por hecho: se conversa caso a caso, con fotos."
+        "Lo segundo es la parte de arriba del vano, donde suele ir el riel. Fíjate si el muro sobre la puerta es firme o si es tabique, y si pasan cables o cañerías cerca. Si quieres que la hoja quede escondida dentro del muro, eso implica obra y no lo damos por hecho: se conversa caso a caso, con fotos.",
       ],
-      "bullets": [
+      bullets: [
         "Foto de frente del vano, con la pared de ambos costados",
         "Ancho libre a cada lado del vano, en cm, hasta la pared, el mueble o la esquina más cercana",
         "Enchufes o interruptores en el costado donde correría la hoja",
         "Si el muro sobre el vano y al costado es de albañilería o tabique",
-        "Hacia qué lado prefieres que corra la hoja"
-      ]
+        "Hacia qué lado prefieres que corra la hoja",
+      ],
     },
     {
-      "title": "Hoja corredera de madera maciza o con vidrio: qué cambia y qué se cotiza aparte",
-      "paragraphs": [
+      title: "Hoja corredera de madera maciza o con vidrio: qué cambia y qué se cotiza aparte",
+      paragraphs: [
         "La referencia publicada es una corredera de madera y vidrio para interior. El vidrio deja pasar luz entre piezas, por eso se suele pensar para living, comedor, cocina o pasillos. Si prefieres una hoja de madera sin vidrio, por ejemplo para un dormitorio o un baño, envía tu referencia y revisamos si esa hoja es factible.",
         "En los dos casos la hoja se fabrica a medida en madera nativa seca en cámara. La especie se confirma al cotizar, y también el tipo de vidrio si la hoja lo lleva. Una hoja sin vidrio da más privacidad visual, pero no la presentamos como aislante acústica ni térmica.",
-        "Lo que cotizamos de base es la hoja. Lo que hace que corra y quede fija en el vano se confirma aparte, y solo si lo pides. El tamaño y el peso de la hoja influyen en el riel que conviene, así que es mejor pedirlo en el mismo mensaje para revisarlo todo junto."
+        "Lo que cotizamos de base es la hoja. Lo que hace que corra y quede fija en el vano se confirma aparte, y solo si lo pides. El tamaño y el peso de la hoja influyen en el riel que conviene, así que es mejor pedirlo en el mismo mensaje para revisarlo todo junto.",
       ],
-      "bullets": [
+      bullets: [
         "Riel y carros: se confirman aparte, si los pides",
         "Guía de piso y tirador: se confirman aparte",
         "Marco: no se asume incluido",
         "Instalación: no se asume incluida; dinos tu comuna",
-        "Vidrio: si la hoja lo lleva, el tipo se confirma al cotizar"
-      ]
-    }
+        "Vidrio: si la hoja lo lleva, el tipo se confirma al cotizar",
+      ],
+    },
   ],
   faqItems: [
     {
