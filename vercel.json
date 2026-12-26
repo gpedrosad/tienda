@@ -2,7 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": {
-      "master": false
+      "master": false,
+      "seo/*": false,
+      "cursor/*": false
     }
   },
   "ignoreCommand": "BASE=\"${VERCEL_GIT_PREVIOUS_SHA:-}\"; git cat-file -e \"$BASE^{commit}\" 2>/dev/null || exit 1; git diff --quiet \"$BASE\" HEAD -- . ':!docs' ':!self-learn' ':!.agents' ':!*.md' || exit 1"
