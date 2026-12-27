@@ -38,7 +38,8 @@ const WhatsappButton: React.FC<WhatsappButtonProps> = ({
   const [isPastHero, setIsPastHero] = useState(alwaysVisible);
   const [isOverFooter, setIsOverFooter] = useState(false);
   const isVisible = (alwaysVisible || isPastHero) && !isOverFooter;
-  const numericPrice = typeof price === "number" ? formatCLP(price) : undefined;
+  const numericPrice =
+    typeof price === "number" && Number.isFinite(price) && price > 0 ? formatCLP(price) : undefined;
   const displayPrice = blocked ? "Elige el largo" : (priceLabel && !quote?.active ? priceLabel : numericPrice);
 
   useEffect(() => {

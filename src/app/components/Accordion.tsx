@@ -6,8 +6,12 @@ import { DEFAULT_PRODUCTION_DAYS, MERCHANT_RETURN_DAYS, RETURN_POLICY_PATH, WARR
 
 export default function Accordion({
   productionDays = DEFAULT_PRODUCTION_DAYS,
+  productionNote,
+  quoteOnly = false,
 }: {
   productionDays?: number;
+  productionNote?: string;
+  quoteOnly?: boolean;
 }) {
   // Definición de los ítems del acordeón con la información ordenada
   const accordionItems = [
@@ -17,11 +21,15 @@ export default function Accordion({
     },
     {
       title: "Envíos",
-      content: "Retiro en nuestro taller en Chillán o envío a todo Chile. El despacho se coordina según tu comuna o región al cotizar."
+      content: quoteOnly
+        ? "Retiro en nuestro taller en Chillán o despacho a todo Chile. El envío se cotiza según tu comuna y corre por cuenta del comprador."
+        : "Retiro en nuestro taller en Chillán o envío a todo Chile. El despacho se coordina según tu comuna o región al cotizar."
     },
     {
       title: "Cambios y devoluciones",
-      content: `Puedes cambiar o devolver el producto en un plazo de ${MERCHANT_RETURN_DAYS} días, siempre que se encuentre en su estado original y sin uso. Se aplican condiciones y restricciones según el tipo de producto.`,
+      content: quoteOnly
+        ? `Para productos fabricados a medida se aplican condiciones y restricciones según el tipo de encargo. Puedes revisar nuestra política de cambios y devoluciones o consultarnos por WhatsApp antes de confirmar.`
+        : `Puedes cambiar o devolver el producto en un plazo de ${MERCHANT_RETURN_DAYS} días, siempre que se encuentre en su estado original y sin uso. Se aplican condiciones y restricciones según el tipo de producto.`,
       link: {
         href: RETURN_POLICY_PATH,
         label: "Ver política de cambios y devoluciones",
@@ -29,11 +37,11 @@ export default function Accordion({
     },
     {
       title: "Garantía",
-      content: `${WARRANTY_MONTHS} meses contra defectos de fabricación desde la entrega del mueble.`
+      content: `${WARRANTY_MONTHS} meses contra defectos de fabricación desde la entrega.`
     },
     {
       title: "Tiempo de fabricación",
-      content: `${productionDays} días hábiles en total.`
+      content: productionNote ?? `${productionDays} días hábiles en total.`
     },
     {
       title: "Contacto",

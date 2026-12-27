@@ -2,7 +2,7 @@ import React from "react";
 import ProductImage from "@/app/components/ui/ProductImage";
 import Link from "next/link";
 import type { Product } from "@/data/products";
-import { productImageAlt } from "@/lib/catalog-helpers";
+import { hasListPrice, productImageAlt } from "@/lib/catalog-helpers";
 import WhatsAppCTA from "@/app/components/ui/WhatsAppCTA";
 import { buttonClasses } from "@/app/components/ui/Button";
 import { buildProductWhatsAppMessage, buildWhatsAppUrl, getDefaultOrigin, formatCLP } from "@/lib/whatsapp";
@@ -23,7 +23,19 @@ export const RELATED_GRID_SIZES = "(max-width: 1023px) 50vw, 25vw";
 
 export type ProductCardItem = Pick<
   Product,
-  "id" | "handle" | "name" | "category" | "price" | "priceNote" | "imageUrl" | "material" | "dimensions" | "finish"
+  | "id"
+  | "handle"
+  | "name"
+  | "category"
+  | "price"
+  | "priceNote"
+  | "quoteOnly"
+  | "whatsappFields"
+  | "imageUrl"
+  | "imageAlts"
+  | "material"
+  | "dimensions"
+  | "finish"
 >;
 
 interface ProductCardProps {
@@ -96,18 +108,29 @@ export default function ProductCard({
             {product.name}
           </h3>
 
-            {/* Precio elegante */}
+            {/* Precio o estado a cotizar */}
             <div className="pt-0.5">
-              <p className="font-display text-xl md:text-2xl font-semibold text-ink tracking-tight">
-              {product.priceNote === "desde" ? (
-                <span className="mr-1 align-middle text-sm font-normal text-ink-muted">desde</span>
-              ) : null}
-              {formatCLP(product.price)}
-            </p>
-            {product.priceNote && product.priceNote !== "desde" ? (
-              <p className="text-xs text-ink-muted">{product.priceNote}</p>
-            ) : null}
-          </div>
+              {hasListPrice(product) ? (
+                <>
+                  <p className="font-display text-xl md:text-2xl font-semibold text-ink tracking-tight">
+                    {product.priceNote === "desde" ? (
+                      <span className="mr-1 align-middle text-sm font-normal text-ink-muted">desde</span>
+                    ) : null}
+                    {formatCLP(product.price)}
+                  </p>
+                  {product.priceNote && product.priceNote !== "desde" ? (
+                    <p className="text-xs text-ink-muted">{product.priceNote}</p>
+                  ) : null}
+                </>
+              ) : (
+                <>
+                  <p className="font-display text-lg md:text-xl font-semibold text-ink tracking-tight">
+                    A cotizar
+                  </p>
+                  <p className="text-xs text-ink-muted">Fabricación a medida</p>
+                </>
+              )}
+            </div>
         </div>
       </Link>
 
@@ -135,7 +158,7 @@ export default function ProductCard({
             className="relative z-10 w-full"
             productTitle={product.name}
             productId={product.handle || product.id}
-            productPrice={product.price}
+            productPrice={hasListPrice(product) ? product.price : undefined}
           />
         )}
       </div>

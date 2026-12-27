@@ -5,13 +5,24 @@ import { DEFAULT_PRODUCTION_DAYS, WARRANTY_MONTHS } from "@/lib/seo";
 
 interface SocialProofProps {
   productionDays?: number;
+  productionNote?: string;
+  quoteOnly?: boolean;
 }
 
 /** Quién fabrica el mueble: lo único que la ficha no dice en otro bloque. */
-export default function SocialProof({ productionDays = DEFAULT_PRODUCTION_DAYS }: SocialProofProps) {
+export default function SocialProof({
+  productionDays = DEFAULT_PRODUCTION_DAYS,
+  productionNote,
+  quoteOnly = false,
+}: SocialProofProps) {
   const facts = [
     { icon: AiOutlineCalendar, label: `Taller familiar ${SINCE_FOUNDING}` },
-    { icon: AiOutlineTool, label: `Fabricación a pedido · ${productionDays} días hábiles` },
+    {
+      icon: AiOutlineTool,
+      label: productionNote
+        ? `Fabricación a medida · ${productionNote}`
+        : `Fabricación a pedido · ${productionDays} días hábiles`,
+    },
     { icon: AiOutlineSafety, label: `Garantía de ${WARRANTY_MONTHS} meses` },
   ];
 
@@ -35,8 +46,9 @@ export default function SocialProof({ productionDays = DEFAULT_PRODUCTION_DAYS }
             Lo fabricamos en nuestro taller de Chillán
           </h2>
           <p className="mt-4 max-w-xl text-sm md:text-base leading-relaxed text-ink-muted">
-            Cada mueble se hace a pedido en nuestro taller familiar, con la madera y la terminación que acordamos contigo
-            por WhatsApp.
+            {quoteOnly
+              ? "Cada pieza se fabrica a medida en nuestro taller familiar, con la madera y la terminación que acordamos contigo por WhatsApp."
+              : "Cada mueble se hace a pedido en nuestro taller familiar, con la madera y la terminación que acordamos contigo por WhatsApp."}
           </p>
 
           <ul className="mt-6 grid gap-3 sm:grid-cols-3 sm:gap-4">

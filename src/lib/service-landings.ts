@@ -325,7 +325,7 @@ export const peldanosLandingConfig: ServiceLandingConfig = {
   ],
   sectionTitle: "Peldaños de madera a medida para cada espacio",
   sectionParagraph:
-    "Fabricamos peldaños para escaleras nuevas o remodelaciones. Los peldaños de madera se cortan según el diseño, el uso y la durabilidad del proyecto. También atendemos búsquedas como peldaños a medidas, escalones de madera a medida y peldaños para escalera de madera. Antes de escribir, puedes revisar la [guía de medidas de peldaños](/guias/medidas-peldanos-escalera) (huella y contrahuella). Si buscas una escalera de madera y necesitas saber qué pieza fabricamos, usa [escaleras de madera](/escaleras-de-madera).",
+    "Fabricamos peldaños para escaleras nuevas o remodelaciones. Los peldaños de madera se cortan según el diseño, el uso y la durabilidad del proyecto. También atendemos búsquedas como peldaños a medidas, escalones de madera a medida y peldaños para escalera de madera. Si quieres revisar especificaciones de la pieza y referencias visuales antes de cotizar, entra a la [ficha de peldaños de madera a medida](/products/peldanos-de-madera-a-medida). Antes de escribir, puedes revisar la [guía de medidas de peldaños](/guias/medidas-peldanos-escalera) (huella y contrahuella). Si buscas una escalera de madera y necesitas saber qué pieza fabricamos, usa [escaleras de madera](/escaleras-de-madera).",
   featureCards: [
     {
       title: "Peldaños rectos",
@@ -507,6 +507,11 @@ export const peldanosLandingConfig: ServiceLandingConfig = {
     },
   ],
   relatedLinks: [
+    {
+      href: "/products/peldanos-de-madera-a-medida",
+      title: "Ficha: peldaños de madera a medida",
+      description: "Resumen de producto para huellas de madera maciza, contrahuella opcional y cotización directa.",
+    },
     {
       href: "/peldanos-madera-chillan",
       title: "Peldaños a medida en Chillán",
@@ -1025,6 +1030,7 @@ export const puertasLandingConfig: ServiceLandingConfig = {
       paragraphs: [
         "Esta página es la cotización general: hoja a medida, desde el taller en Chillán, para hogar o negocio. Si ya sabes el uso, entra a la página de ese tipo y escribe desde ahí.",
         "Las [puertas interiores](/puertas-interiores) son de dormitorio, baño, cocina u oficina. Las [puertas de entrada](/puertas-exteriores) son la entrada principal: ahí el uso es exterior y cambian madera y acabado. Las [puertas correderas](/puertas-correderas) parten de la referencia de interior en madera y vidrio. Las [puertas de madera con vidrio](/puertas-de-madera-con-vidrio) son la hoja con paños, distinta de la corredera. Las [puertas para locales](/puertas-para-locales) cubren oficina, bodega o acceso de un negocio. Las [puertas de madera nativa](/puertas-madera-nativa) explican el material publicado: madera nativa seca en cámara.",
+        "También puedes revisar directamente la [ficha de puerta interior de madera](/products/puerta-interior-de-madera) (dormitorio y baño) o la [ficha de puerta de madera con vidrio](/products/puerta-de-madera-con-vidrio) con sus especificaciones de cotización.",
         "Antes de escribir, puedes mirar la [guía de medidas y madera](/guias/medidas-y-madera-puertas). Si además necesitas mesas, cubiertas u otras piezas, el encargo sigue en [muebles a medida](/muebles-a-medida). Una vivienda compacta se cotiza en la [tiny house de madera](/tiny-house-dlt).",
       ],
     },
@@ -1043,6 +1049,16 @@ export const puertasLandingConfig: ServiceLandingConfig = {
     },
   ],
   relatedLinks: [
+    {
+      href: "/products/puerta-interior-de-madera",
+      title: "Ficha: puerta interior de madera",
+      description: "Hoja de madera nativa a medida para dormitorio, pieza o baño, lista para cotizar.",
+    },
+    {
+      href: "/products/puerta-de-madera-con-vidrio",
+      title: "Ficha: puerta de madera con vidrio",
+      description: "Hoja abatible con paños para vidrio según tu referencia, para interior o entrada.",
+    },
     {
       href: "/puertas-interiores",
       title: "Puertas interiores",

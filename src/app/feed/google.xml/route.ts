@@ -1,11 +1,13 @@
-import { buildMerchantFeed } from "@/lib/merchant-feed";
+import { products } from "@/data/products";
+import { buildMerchantFeed, isExcludedFromFeed } from "@/lib/merchant-feed";
 
 // Catálogo estático: se regenera en cada deploy y el CDN lo revalida cada 6 horas.
 export const revalidate = 21600;
 export const dynamic = "force-static";
 
 export function GET() {
-  return new Response(buildMerchantFeed(), {
+  const eligibleProducts = products.filter((product) => !isExcludedFromFeed(product));
+  return new Response(buildMerchantFeed(eligibleProducts), {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
       "Cache-Control": "public, max-age=0, s-maxage=21600, stale-while-revalidate=86400",

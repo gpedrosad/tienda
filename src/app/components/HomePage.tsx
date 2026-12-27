@@ -6,7 +6,7 @@ import HomeCatalogSection from "@/app/components/HomeCatalogSection";
 import type { ProductCardItem } from "@/app/components/ProductCard";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
 import { products } from "@/data/products";
-import { getCategoryOptions, getVisibleProducts, sortProductsForCatalog } from "@/lib/catalog";
+import { getHomeCategoryOptions, getVisibleProducts, sortProductsForCatalog } from "@/lib/catalog";
 import { ALL_PRODUCTS_HANDLE } from "@/lib/collection-seo";
 import { SINCE_FOUNDING } from "@/lib/founding";
 import { buildGeneralWhatsAppMessage } from "@/lib/whatsapp";
@@ -40,7 +40,7 @@ const homeWhatsAppMessage = buildGeneralWhatsAppMessage("inicio de Idea Madera",
 
 export default function HomePage() {
   const visibleProducts = getVisibleProducts(products);
-  const categoryOptions = getCategoryOptions(visibleProducts);
+  const categoryOptions = getHomeCategoryOptions(visibleProducts);
   const catalogProducts: ProductCardItem[] = sortProductsForCatalog(visibleProducts).map(
     (product) => ({
       id: product.id,
@@ -49,7 +49,10 @@ export default function HomePage() {
       category: product.category,
       price: product.price,
       priceNote: product.priceNote,
+      quoteOnly: product.quoteOnly,
+      whatsappFields: product.whatsappFields,
       imageUrl: product.imageUrl,
+      imageAlts: product.imageAlts,
       material: product.material,
       dimensions: product.dimensions,
       finish: product.finish,

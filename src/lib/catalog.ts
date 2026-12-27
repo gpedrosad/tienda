@@ -1,5 +1,10 @@
 import { products, type Product } from "@/data/products";
-export { foldText, productImageAlt, type ProductImageAltInput } from "@/lib/catalog-helpers";
+export {
+  foldText,
+  hasListPrice,
+  productImageAlt,
+  type ProductImageAltInput,
+} from "@/lib/catalog-helpers";
 
 export const CATEGORY_PRIORITY = [
   "Mesas",
@@ -15,6 +20,16 @@ export const CATEGORY_PRIORITY = [
   "Pisos",
   "Futon",
 ];
+
+/** Categorías cuya página principal es una landing de servicio y no una colección `/collections/{handle}`. */
+export const SERVICE_CATEGORY_PATHS: Record<string, string> = {
+  Peldaños: "/peldanos-a-medida",
+  Puertas: "/puertas-a-medida",
+};
+
+export function getServiceCategoryPath(category: string): string | undefined {
+  return SERVICE_CATEGORY_PATHS[category];
+}
 
 export const FEATURED_PRODUCT_IDS = [
   "mesa-nordica",
@@ -59,6 +74,7 @@ export function getCategoryByHandle(handle: string) {
 
 export function getCategoryOptions(items: Product[] = getVisibleProducts()) {
   const counts = items.reduce<Record<string, number>>((acc, product) => {
+    if (!CATEGORY_PRIORITY.includes(product.category)) return acc;
     acc[product.category] = (acc[product.category] ?? 0) + 1;
     return acc;
   }, {});
@@ -72,6 +88,26 @@ export function getCategoryOptions(items: Product[] = getVisibleProducts()) {
       category,
       count: counts[category],
       handle: slugifyCategory(category),
+    }));
+}
+
+/** Opciones de filtro para la home: incluye colecciones y categorías ligadas a landings de servicio. */
+export function getHomeCategoryOptions(items: Product[] = getVisibleProducts()) {
+  const counts = items.reduce<Record<string, number>>((acc, product) => {
+    acc[product.category] = (acc[product.category] ?? 0) + 1;
+    return acc;
+  }, {});
+
+  return Object.keys(counts)
+    .sort((first, second) => {
+      const rankDelta = getCategoryRank(first) - getCategoryRank(second);
+      return rankDelta || first.localeCompare(second, "es");
+    })
+    .map((category) => ({
+      category,
+      count: counts[category],
+      handle: slugifyCategory(category),
+      href: getServiceCategoryPath(category) ?? `/collections/${slugifyCategory(category)}`,
     }));
 }
 

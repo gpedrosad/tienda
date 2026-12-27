@@ -12,7 +12,13 @@ import WhatsAppInlineCTA from "@/app/components/WhatsAppInlineCTA";
 import { ProductPriceBlock, RepisaJ60Provider } from "@/app/components/RepisaJ60Quote";
 import JsonLd from "@/app/components/JsonLd";
 import { products, type Product } from "@/data/products";
-import { hasProductImage, productImageAlt, slugifyCategory } from "@/lib/catalog";
+import {
+  getServiceCategoryPath,
+  hasListPrice,
+  hasProductImage,
+  productImageAlt,
+  slugifyCategory,
+} from "@/lib/catalog";
 import {
   buildBreadcrumbSchema,
   buildProductOfferSchema,
@@ -62,6 +68,21 @@ const quoteSteps = [
   {
     title: "Recibes una cotización clara",
     description: "Coordinamos pago, fabricación y envío según tu comuna o región.",
+  },
+];
+
+const customQuoteSteps = [
+  {
+    title: "Envíanos medidas y referencia",
+    description: "El mensaje ya incluye el producto y su link para ordenar tu consulta por WhatsApp.",
+  },
+  {
+    title: "Confirmamos madera y alcance",
+    description: "Te orientamos sobre especie, terminación, plazo estimado y qué incluye la fabricación.",
+  },
+  {
+    title: "Recibes tu cotización clara",
+    description: "Acordamos fabricación en Chillán y retiro en taller o despacho cotizado según tu comuna.",
   },
 ];
 
@@ -140,6 +161,10 @@ function getHeroSpecLine(product: Product) {
 }
 
 function getSpecRows(product: Product) {
+  if (product.specRows && product.specRows.length > 0) {
+    return product.specRows;
+  }
+
   const rows: Array<{ label: string; value?: string }> = [
     { label: "Ancho", value: product.dimensions?.width },
     { label: "Fondo", value: product.dimensions?.depth },
@@ -177,13 +202,14 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     };
   }
 
-  const primaryImage = galleryImagesForProduct(product)[0] ?? product.imageUrl;
+  const gallery = galleryImagesForProduct(product);
+  const primaryImage = gallery[0] ?? product.imageUrl;
   const shortPitch = getShortPitch(product);
   const seo = getProductSeo(product, shortPitch);
   const description = clampMetaDescription(seo.description);
   const canonicalPath = getProductPath(product);
   const fullTitle = documentTitle(seo.metadataTitle);
-  const imageAlt = productImageAlt(product);
+  const imageAlt = productImageAlt(product, { index: 0, total: gallery.length, src: primaryImage });
 
   return {
     title: { absolute: fullTitle },
@@ -234,9 +260,16 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const galleryImages = getGalleryImages(product);
   const primaryImage = galleryImages[0] ?? product.imageUrl;
   const productDescription = getProductDescription(product);
-  const imageAlt = productImageAlt(product);
+  const imageAlt = productImageAlt(product, {
+    index: 0,
+    total: galleryImages.length,
+    src: primaryImage,
+  });
   const whatsappMessage = buildProductWhatsAppMessage(product, origin);
-  const priceLabel = formatCLP(product.price);
+  const listPrice = hasListPrice(product) ? product.price : undefined;
+  const hasPrice = listPrice !== undefined;
+  const priceLabel = listPrice !== undefined ? formatCLP(listPrice) : undefined;
+  const productPriceProp = listPrice;
   const specRows = getSpecRows(product);
   const productFeatures = product.features?.slice(0, 4) ?? [];
   const productionDays = product.productionDays ?? DEFAULT_PRODUCTION_DAYS;
@@ -261,10 +294,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
             }),
           ),
         }
-      : Number.isFinite(product.price) && product.price > 0
+      : listPrice !== undefined
         ? buildProductOfferSchema({
             url: canonicalUrl,
-            price: product.price,
+            price: listPrice,
             availability,
             productionDays,
             ...(isPerLinearMeter(product)
@@ -274,13 +307,25 @@ export default async function ProductPage({ params }: ProductPageProps) {
         : undefined;
 
   const categoryHandle = slugifyCategory(product.category);
+  const serviceCategoryPath = getServiceCategoryPath(product.category);
   const breadcrumbCategory = isDiningTableId(product.id)
     ? { name: "Mesas de comedor", path: "/mesas-de-comedor" }
     : COFFEE_TABLE_IDS.has(product.id)
       ? { name: "Mesas de centro", path: "/mesas-de-centro" }
-      : { name: product.category, path: `/collections/${categoryHandle}` };
+      : serviceCategoryPath
+        ? { name: product.category, path: serviceCategoryPath }
+        : { name: product.category, path: `/collections/${categoryHandle}` };
 
-  const allProductImages = merchantImagePaths(product)
+  const breadcrumbItems = [
+    { name: "Inicio", path: "/" },
+    ...(product.breadcrumbTrail && product.breadcrumbTrail.length > 0
+      ? product.breadcrumbTrail
+      : [breadcrumbCategory]),
+    { name: productH1, path: productPath },
+  ];
+
+  const schemaImageSources = hasPrice ? merchantImagePaths(product) : galleryImages;
+  const allProductImages = schemaImageSources
     .filter((img) => img)
     .map((img) => (img.startsWith("http") ? img : `${origin}${img}`));
   const dimensionsCm = extractProductDimensionsCm(product);
@@ -313,19 +358,26 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   const structuredData = buildSchemaGraph(
     productSchema,
-    buildBreadcrumbSchema([
-      { name: "Inicio", path: "/" },
-      breadcrumbCategory,
-      { name: productH1, path: productPath },
-    ]),
+    buildBreadcrumbSchema(breadcrumbItems),
   );
 
-  const trustItems = [
-    "Retiro en taller (Chillán) o envío a todo Chile",
-    `Fabricación ${productionDays} días hábiles en total`,
-    `Cambios ${MERCHANT_RETURN_DAYS} días`,
-    "Pago tarjeta/transferencia",
-  ];
+  const trustItems = hasPrice
+    ? [
+        "Retiro en taller (Chillán) o envío a todo Chile",
+        `Fabricación ${productionDays} días hábiles en total`,
+        `Cambios ${MERCHANT_RETURN_DAYS} días`,
+        "Pago tarjeta/transferencia",
+      ]
+    : [
+        "Retiro en taller (Chillán) o envío a todo Chile",
+        product.productionNote ?? "Plazo confirmado al cotizar",
+        "Despacho por comuna a cargo del comprador",
+        "Pago tarjeta o transferencia",
+      ];
+
+  const activeQuoteSteps = hasPrice ? quoteSteps : customQuoteSteps;
+  const activeFaqItems =
+    product.faqs && product.faqs.length > 0 ? product.faqs : productFaqItems;
 
   return (
     <RepisaJ60Provider product={product} origin={origin}>
@@ -337,26 +389,34 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <div className="mx-auto max-w-7xl px-4 pt-20 md:pt-32 pb-10 md:pb-16">
             <nav aria-label="Breadcrumb" className="text-xs tracking-wide text-ink-muted">
               <ol className="flex flex-wrap items-center gap-1.5">
-                <li>
-                  <Link href="/" className="hover:text-ink">
-                    Inicio
-                  </Link>
-                </li>
-                <li>/</li>
-                <li>
-                  <Link href={breadcrumbCategory.path} className="hover:text-ink">
-                    {breadcrumbCategory.name}
-                  </Link>
-                </li>
-                <li>/</li>
-                <li className="text-ink">{productH1}</li>
+                {breadcrumbItems.map((item, index) => {
+                  const isLast = index === breadcrumbItems.length - 1;
+                  return (
+                    <li key={item.path} className="inline-flex items-center gap-1.5">
+                      {index > 0 ? <span aria-hidden="true">/</span> : null}
+                      {isLast ? (
+                        <span className="text-ink">{item.name}</span>
+                      ) : (
+                        <Link href={item.path} className="hover:text-ink">
+                          {item.name}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
               </ol>
             </nav>
 
             <div className="mt-2 grid gap-2 md:mt-8 md:gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)] lg:items-start">
               <div className="order-1">
                 {galleryImages.length > 0 ? (
-                  <ProductGallery images={galleryImages} productName={product.name} imageAlt={imageAlt} />
+                  <ProductGallery
+                    images={galleryImages}
+                    productName={product.name}
+                    imageAlt={imageAlt}
+                    imageAlts={product.imageAlts}
+                    captionNotice={product.galleryNotice}
+                  />
                 ) : (
                   <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-line bg-white">
                     <p className="text-ink-muted">Este producto todavía no tiene fotos cargadas.</p>
@@ -381,7 +441,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                         <WhatsAppInlineCTA
                           productTitle={product.name}
                           productId={productId}
-                          productPrice={product.price}
+                          productPrice={productPriceProp}
                           placement="product_hero"
                           fullWidth
                           prefilledMessage={whatsappMessage}
@@ -528,7 +588,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </h2>
             </div>
             <div className="grid gap-4 md:grid-cols-3">
-              {quoteSteps.map((step, index) => (
+              {activeQuoteSteps.map((step, index) => (
                 <article key={step.title} className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-wood font-display text-base text-white">
                     {index + 1}
@@ -543,16 +603,46 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
         <RelatedProducts currentProductId={product.id} category={product.category} />
 
+        {product.relatedLinks && product.relatedLinks.length > 0 ? (
+          <section className="border-t border-line bg-canvas">
+            <div className="mx-auto max-w-6xl px-4 py-10 md:py-14">
+              <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight text-ink">
+                Servicios y guías relacionadas
+              </h2>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {product.relatedLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="rounded-xl border border-line bg-white p-4 transition-colors hover:border-wood/40"
+                  >
+                    <p className="text-sm font-medium text-ink">{link.title}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-ink-muted">{link.description}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
+
         <section className="mx-auto w-full max-w-4xl px-4 py-10 md:py-14">
           <div className="mb-6 text-center">
             <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink">
               Envíos, pagos y fabricación
             </h2>
           </div>
-          <Accordion productionDays={productionDays} />
+          <Accordion
+            productionDays={productionDays}
+            productionNote={product.productionNote}
+            quoteOnly={!hasPrice}
+          />
         </section>
 
-        <SocialProof productionDays={productionDays} />
+        <SocialProof
+          productionDays={productionDays}
+          productionNote={product.productionNote}
+          quoteOnly={!hasPrice}
+        />
 
         <section className="mx-auto w-full max-w-4xl px-4 py-10 md:py-14">
           <div className="mb-8">
@@ -561,14 +651,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </h2>
           </div>
           <div className="divide-y divide-line border-y border-line">
-            {productFaqItems.map((item) => (
+            {activeFaqItems.map((item) => (
               <details key={item.question} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base md:text-lg font-medium tracking-tight text-ink">
                   {item.question}
                   <span className="text-wood transition-transform group-open:rotate-180">⌄</span>
                 </summary>
                 <p className="mt-3 max-w-3xl text-sm md:text-base leading-relaxed text-ink-muted">
-                  {faqAnswerText(item.answer)}
+                  {product.faqs ? (
+                    <InlineLinkedText text={item.answer} />
+                  ) : (
+                    faqAnswerText(item.answer)
+                  )}
                 </p>
               </details>
             ))}
@@ -590,7 +684,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 <WhatsAppInlineCTA
                   productTitle={product.name}
                   productId={productId}
-                  productPrice={product.price}
+                  productPrice={productPriceProp}
                   placement="banner"
                   label="Cotizar ahora"
                   prefilledMessage={whatsappMessage}
@@ -604,8 +698,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <WhatsAppButton
         productTitle={product.name}
         productId={productId}
-        productPrice={product.price}
-        priceLabel={priceLabel}
+        productPrice={productPriceProp}
+        priceLabel={priceLabel ?? "A cotizar · Fabricación a medida"}
         imageUrl={primaryImage}
         prefilledMessage={whatsappMessage}
         watchSelector="#product-hero-cta, #product-closing-cta"
