@@ -1,5 +1,5 @@
 import type { Product } from "@/data/products";
-import { foldText } from "@/lib/catalog";
+import { foldText, hasListPrice } from "@/lib/catalog";
 import { clampMetaDescription, DESCRIPTION_LIMIT } from "@/lib/seo";
 import { formatCLP } from "@/lib/whatsapp";
 
@@ -173,7 +173,6 @@ export function buildProductMetadataDescription(product: Product, shortPitch: st
   }
 
   const base = shortPitch.trim();
-  const priceHint = `Desde ${formatCLP(product.price)}.`;
   const cta = " Cotiza por WhatsApp con envío a todo Chile.";
 
   const hasCta =
@@ -181,11 +180,14 @@ export function buildProductMetadataDescription(product: Product, shortPitch: st
 
   let description = hasCta ? base : `${base}${cta}`;
 
-  if (
-    !description.toLowerCase().includes("desde $") &&
-    [...description].length + [...priceHint].length + 1 <= DESCRIPTION_LIMIT
-  ) {
-    description = `${base} ${priceHint}${hasCta ? "" : cta}`.trim();
+  if (hasListPrice(product)) {
+    const priceHint = `Desde ${formatCLP(product.price)}.`;
+    if (
+      !description.toLowerCase().includes("desde $") &&
+      [...description].length + [...priceHint].length + 1 <= DESCRIPTION_LIMIT
+    ) {
+      description = `${base} ${priceHint}${hasCta ? "" : cta}`.trim();
+    }
   }
 
   return clampMetaDescription(description);

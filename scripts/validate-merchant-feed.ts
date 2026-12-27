@@ -4,6 +4,7 @@ import { products } from "../src/data/products";
 import { hasProductImage } from "../src/lib/catalog";
 import { getImageDimensions } from "../src/lib/image-fit";
 import {
+  EXCLUDED_FROM_FEED_IDS,
   QUOTE_ONLY_OFFERINGS,
   buildMerchantFeed,
   isMerchantPriority,
@@ -172,6 +173,11 @@ for (const group of ["banca-capri", "sitial-hank", "mesa-comedor-tripode", "mesa
 
 if (entries.some((entry) => entry.customLabel1)) {
   errors.push("custom_label_1 debería estar vacío: no hay puertas ni peldaños con precio");
+}
+for (const excludedId of EXCLUDED_FROM_FEED_IDS) {
+  if (entries.some((entry) => entry.catalogId === excludedId || entry.id === excludedId)) {
+    errors.push(`${excludedId} está excluido explícitamente pero apareció en el feed`);
+  }
 }
 if (xml.includes("<g:shipping>") || xml.includes("<g:sale_price>")) {
   errors.push("el feed incluye envío o sale_price sin datos reales");

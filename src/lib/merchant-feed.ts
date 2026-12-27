@@ -1,5 +1,5 @@
 import { products, type Product } from "@/data/products";
-import { foldText, hasProductImage } from "@/lib/catalog";
+import { foldText, hasListPrice, hasProductImage } from "@/lib/catalog";
 import { getImageDimensions } from "@/lib/image-fit";
 import { plainTextFromInlineLinks } from "@/lib/inline-link-text";
 import { COFFEE_TABLE_IDS, DINING_TABLE_IDS } from "@/lib/mesa-groups";
@@ -495,11 +495,28 @@ function dimensionAttributes(product: Product, expansion: Expansion) {
   };
 }
 
-function hasListPrice(product: Product) {
-  return Number.isFinite(product.price) && product.price > 0;
+/**
+ * Fichas excluidas explícitamente de cualquier feed de productos (Merchant Center u otros):
+ * son productos solo a cotizar con imágenes referenciales, sin precio de lista.
+ */
+export const EXCLUDED_FROM_FEED_IDS = new Set([
+  "peldanos-de-madera-a-medida",
+  "puerta-interior-de-madera",
+  "puerta-de-madera-con-vidrio",
+  "meson-de-madera-para-quincho",
+]);
+
+export function isExcludedFromFeed(product: Pick<Product, "id" | "handle" | "quoteOnly" | "excludeFromFeed">) {
+  return Boolean(
+    product.excludeFromFeed ||
+      product.quoteOnly ||
+      EXCLUDED_FROM_FEED_IDS.has(product.id) ||
+      (product.handle && EXCLUDED_FROM_FEED_IDS.has(product.handle)),
+  );
 }
 
 function skipReason(product: Product) {
+  if (isExcludedFromFeed(product)) return "solo a cotizar / excluido del feed";
   if (!hasProductImage(product)) return "sin foto";
   if (!hasListPrice(product)) return "sin precio de lista";
   if (product.priceNote === "desde" && product.id !== REPISA_J60_ID) {
@@ -518,6 +535,7 @@ function expansionsFor(product: Product): Expansion[] {
       groupId: product.id,
     }));
   }
+  if (!hasListPrice(product)) return [];
   return [
     {
       id: product.id,

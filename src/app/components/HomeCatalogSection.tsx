@@ -14,6 +14,7 @@ export type HomeCategoryOption = {
   category: string;
   count: number;
   handle: string;
+  href?: string;
 };
 
 interface HomeCatalogSectionProps {
@@ -71,7 +72,7 @@ export default function HomeCatalogSection({
   const previewProducts = filteredProducts.slice(0, CATALOG_PREVIEW_LIMIT);
   const activeCategory = categoryOptions.find((option) => option.category === selectedCategory);
   const catalogHref = activeCategory
-    ? `/collections/${activeCategory.handle}`
+    ? (activeCategory.href ?? `/collections/${activeCategory.handle}`)
     : `/collections/${allProductsHandle}`;
 
   const handleCategoryChange = (category: string) => {

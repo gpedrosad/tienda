@@ -1,7 +1,7 @@
 import Link from "next/link";
 import ProductCard, { RELATED_GRID_SIZES } from "@/app/components/ProductCard";
 import { products, type Product } from "@/data/products";
-import { getVisibleProducts, slugifyCategory } from "@/lib/catalog";
+import { getServiceCategoryPath, getVisibleProducts, slugifyCategory } from "@/lib/catalog";
 import { COFFEE_TABLE_IDS, DINING_TABLE_IDS } from "@/lib/mesa-groups";
 
 /** Sillas que no son de comedor: no se combinan con mesas de comedor. */
@@ -43,10 +43,27 @@ function selectRelated(current: Product | undefined, category: string) {
     };
   }
 
+  if (current?.relatedProductIds && current.relatedProductIds.length > 0) {
+    const byId = new Map(visible.map((product) => [product.id, product]));
+    const picked = current.relatedProductIds
+      .map((id) => byId.get(id))
+      .filter((product): product is Product => Boolean(product));
+    if (picked.length > 0) {
+      const servicePath = getServiceCategoryPath(category);
+      return {
+        title: "Otras piezas a medida del taller",
+        subtitle: "Productos a medida fabricados en nuestro taller de Chillán con envío a regiones.",
+        href: servicePath ?? "/muebles-a-medida",
+        products: picked,
+      };
+    }
+  }
+
+  const servicePath = getServiceCategoryPath(category);
   return {
     title: "También te puede interesar",
     subtitle: "Alternativas de la misma categoría por si buscas otra medida, terminación o estilo.",
-    href: `/collections/${slugifyCategory(category)}`,
+    href: servicePath ?? `/collections/${slugifyCategory(category)}`,
     products: visible.filter((product) => product.category === category),
   };
 }

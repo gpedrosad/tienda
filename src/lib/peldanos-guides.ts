@@ -2,6 +2,11 @@ import type { GuideConfig } from "@/lib/guides";
 
 const clusterAndWorkshop = [
   {
+    href: "/products/peldanos-de-madera-a-medida",
+    title: "Ver ficha del peldaño macizo",
+    description: "Huellas de madera maciza a medida con contrahuella opcional para cotizar por WhatsApp.",
+  },
+  {
     href: "/peldanos-a-medida",
     title: "Peldaños a medida",
     description: "Cotiza las huellas de madera con largo, fondo, espesor y cantidad.",
@@ -140,7 +145,7 @@ export const medidasPeldanosGuideConfig: GuideConfig = {
     {
       title: "De la medida a la cotización",
       content: [
-        "Con largo, fondo, espesor, cantidad y comuna se puede cotizar en [peldaños a medida](/peldanos-a-medida). Si la obra está en Chillán o en Ñuble, la página de [peldaños en Chillán](/peldanos-madera-chillan) es el mismo encargo con el taller a la vista. Para la especie y la terminación, sigue la guía de [cómo elegir madera para peldaños](/guias/elegir-madera-peldanos).",
+        "Con largo, fondo, espesor, cantidad y comuna se puede cotizar en [peldaños a medida](/peldanos-a-medida) o revisar las especificaciones de la pieza en la [ficha del peldaño macizo](/products/peldanos-de-madera-a-medida). Si la obra está en Chillán o en Ñuble, la página de [peldaños en Chillán](/peldanos-madera-chillan) es el mismo encargo con el taller a la vista. Para la especie y la terminación, sigue la guía de [cómo elegir madera para peldaños](/guias/elegir-madera-peldanos).",
         "Otros encargos del taller —cubiertas, puertas— parten en [muebles a medida](/muebles-a-medida). Esta guía no los cubre.",
       ],
     },
@@ -321,7 +326,7 @@ export const elegirMaderaPeldanosGuideConfig: GuideConfig = {
     {
       title: "Qué enviar para que la recomendación sea útil",
       content: [
-        "Cuéntanos si la escalera es el paso de todos los días o un tramo secundario, si la quieres clara u oscura, y en qué comuna se instala. Con el largo, el fondo, el espesor y la cantidad cotizamos en [peldaños a medida](/peldanos-a-medida). Si estás en Chillán, puedes partir por [peldaños en Chillán](/peldanos-madera-chillan).",
+        "Cuéntanos si la escalera es el paso de todos los días o un tramo secundario, si la quieres clara u oscura, y en qué comuna se instala. Con el largo, el fondo, el espesor y la cantidad cotizamos en [peldaños a medida](/peldanos-a-medida) y puedes revisar el detalle de la pieza en la [ficha del peldaño macizo](/products/peldanos-de-madera-a-medida). Si estás en Chillán, puedes partir por [peldaños en Chillán](/peldanos-madera-chillan).",
         "Si además necesitas una cubierta, una puerta o un mueble del mismo proyecto, el punto de partida es [muebles a medida](/muebles-a-medida). La madera de ese encargo se confirma por separado.",
       ],
       bullets: [

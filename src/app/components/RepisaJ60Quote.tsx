@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import type { Product } from "@/data/products";
+import { hasListPrice } from "@/lib/catalog-helpers";
 import {
   REPISA_J60_ID,
   REPISA_J60_MAX_CM,
@@ -51,7 +52,7 @@ export function RepisaJ60Provider({
 
     const parsed = mode === "custom" ? Number(customInput) : Number(mode);
     const valid = isRepisaJ60Length(parsed);
-    const price = valid ? repisaJ60Price(parsed) : product.price;
+    const price = valid ? repisaJ60Price(parsed) : (product.price ?? REPISA_J60_PRESETS[0].price);
     const message = valid
       ? buildRepisaJ60WhatsAppMessage(product, origin, parsed, price, mode === "custom")
       : buildProductWhatsAppMessage(product, origin);
@@ -79,9 +80,31 @@ function optionClass(selected: boolean) {
   }`;
 }
 
-export function ProductPriceBlock({ product, priceLabel }: { product: Product; priceLabel: string }) {
+export function ProductPriceBlock({
+  product,
+  priceLabel,
+}: {
+  product: Product;
+  priceLabel?: string;
+}) {
   const quote = useProductQuote();
   if (quote?.active) return <RepisaJ60Calculator quote={quote} />;
+
+  if (!hasListPrice(product) || !priceLabel) {
+    return (
+      <>
+        <p className="mt-2 font-display text-2xl font-semibold tracking-tight text-ink md:mt-6 md:text-3xl">
+          A cotizar
+        </p>
+        <p className="mt-1 text-xs text-ink-muted">
+          Fabricación a medida en Chillán · Despacho cotizado por comuna a cargo del comprador
+        </p>
+        {product.priceDetail ? (
+          <p className="mt-2 text-sm leading-relaxed text-ink/80">{product.priceDetail}</p>
+        ) : null}
+      </>
+    );
+  }
 
   return (
     <>

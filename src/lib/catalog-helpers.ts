@@ -1,12 +1,28 @@
 import type { Product } from "@/data/products";
 
-export type ProductImageAltInput = Pick<Product, "name" | "material" | "dimensions">;
+export type ProductImageAltInput = Pick<Product, "name" | "material" | "dimensions" | "imageUrl" | "imageAlts">;
 
-/** Alt de una foto de producto usando solo nombre, material y medidas reales. */
+/** Devuelve true solo si el producto tiene precio de lista publicable (no es solo a cotizar). */
+export function hasListPrice<T extends Pick<Product, "price" | "quoteOnly">>(
+  product: T,
+): product is T & { price: number } {
+  return (
+    !product.quoteOnly &&
+    typeof product.price === "number" &&
+    Number.isFinite(product.price) &&
+    product.price > 0
+  );
+}
+
+/** Alt de una foto de producto usando texto específico si existe, o nombre, material y medidas reales. */
 export function productImageAlt(
   product: ProductImageAltInput,
-  photo?: { index: number; total: number },
+  photo?: { index: number; total: number; src?: string },
 ) {
+  const src = photo?.src ?? product.imageUrl;
+  const customAlt = src ? product.imageAlts?.[src] : undefined;
+  if (customAlt) return customAlt;
+
   const parts = [product.name];
   if (product.material) parts.push(product.material);
   if (product.dimensions?.diameter) {

@@ -170,6 +170,34 @@ export const productImagesById: Record<string, string[]> = {
     "/images/repisa-j60-plano-superior.webp",
     "/images/repisa-j60-plano-isometrica.webp",
   ],
+  "peldanos-de-madera-a-medida": [
+    "/images/peldanos-lenga-escalera-concreto-hero.webp",
+    "/images/peldanos-lenga-flotantes-ambiente.webp",
+    "/images/peldanos-detalle-veta-canto.webp",
+    "/images/peldanos-pino-escalera-concreto.webp",
+    "/images/peldanos-lenga-cuadrada.webp",
+  ],
+  "puerta-interior-de-madera": [
+    "/images/puerta-interior-lenga-dormitorio-hero.webp",
+    "/images/puerta-interior-bano-ambiente.webp",
+    "/images/puerta-interior-detalle-marco-bisagras.webp",
+    "/images/puerta-interior-pino-pasillo.webp",
+    "/images/puerta-interior-cuadrada.webp",
+  ],
+  "puerta-de-madera-con-vidrio": [
+    "/images/puerta-vidrio-lenga-comedor-hero.webp",
+    "/images/puerta-vidrio-esmerilado-bano.webp",
+    "/images/puerta-vidrio-detalle-junquillos.webp",
+    "/images/puerta-vidrio-pino-estudio.webp",
+    "/images/puerta-vidrio-cuadrada.webp",
+  ],
+  "meson-de-madera-para-quincho": [
+    "/images/meson-quincho-lenga-hero.webp",
+    "/images/meson-barra-quincho-taburetes.webp",
+    "/images/meson-cubierta-cocina.webp",
+    "/images/meson-detalle-canto-veta.webp",
+    "/images/meson-cubierta-cuadrada.webp",
+  ],
 };
 
 export function galleryImagesForProduct(product: Product): string[] {

@@ -9,6 +9,10 @@ interface ProductGalleryProps {
   images: string[];
   productName: string;
   imageAlt?: string;
+  imageAlts?: Record<string, string>;
+  captionNotice?: string;
+  /** Ajusta el marco a la proporción de la foto activa para mostrar la pieza completa sin franjas. */
+  adaptToImage?: boolean;
 }
 
 /** Evita estirar en el visor fotos de baja resolución más allá de su tamaño real. */
@@ -17,15 +21,28 @@ function lightboxMaxSize(src: string) {
   return size ? { maxWidth: `min(64rem, ${size[0]}px)`, maxHeight: `${size[1]}px` } : undefined;
 }
 
-export default function ProductGallery({ images, productName, imageAlt }: ProductGalleryProps) {
+export default function ProductGallery({
+  images,
+  productName,
+  imageAlt,
+  imageAlts,
+  captionNotice,
+  adaptToImage = false,
+}: ProductGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [zoomScale, setZoomScale] = useState(1);
   const mainTrackRef = useRef<HTMLDivElement>(null);
   const baseAlt = imageAlt || productName;
   const desktopRatio = galleryFrameRatio(images);
-  const altFor = (index: number) =>
-    images.length > 1 ? `${baseAlt}, foto ${index + 1} de ${images.length}` : baseAlt;
+  const activeSize = adaptToImage && images[activeIndex] ? getImageDimensions(images[activeIndex]) : undefined;
+  const activeRatio = activeSize ? activeSize[0] / activeSize[1] : undefined;
+  const altFor = (index: number) => {
+    const src = images[index];
+    const specific = src ? imageAlts?.[src] : undefined;
+    if (specific) return specific;
+    return images.length > 1 ? `${baseAlt}, foto ${index + 1} de ${images.length}` : baseAlt;
+  };
 
   const goToSlide = useCallback((index: number) => {
     const track = mainTrackRef.current;
@@ -112,15 +129,16 @@ export default function ProductGallery({ images, productName, imageAlt }: Produc
               type="button"
               onClick={() => openLightbox(index)}
               className={`relative min-w-full aspect-square snap-center cursor-zoom-in overflow-hidden ${
-                desktopRatio === 1 ? "" : "sm:aspect-[4/3]"
+                activeRatio || desktopRatio === 1 ? "" : "sm:aspect-[4/3]"
               }`}
+              style={activeRatio ? { aspectRatio: String(activeRatio) } : undefined}
               aria-label={`Ampliar foto ${index + 1} de ${productName}`}
             >
               <ProductImage
                 src={imageSrc}
                 alt={altFor(index)}
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                frameRatio={{ base: 1, sm: desktopRatio }}
+                sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 52vw, 660px"
+                frameRatio={activeRatio ?? { base: 1, sm: desktopRatio }}
                 priority={index === 0}
               />
             </button>
@@ -176,6 +194,12 @@ export default function ProductGallery({ images, productName, imageAlt }: Produc
           })}
         </div>
       </div>
+
+      {captionNotice ? (
+        <p className="text-xs leading-relaxed text-ink-muted">
+          {captionNotice}
+        </p>
+      ) : null}
 
       {isLightboxOpen && (
         <div

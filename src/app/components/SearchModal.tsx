@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { Product } from "@/data/products";
-import { foldText, getVisibleProducts, productImageAlt } from "@/lib/catalog";
+import { foldText, getVisibleProducts, hasListPrice, productImageAlt } from "@/lib/catalog";
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -248,7 +248,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         <p className="text-xs text-ink-muted">{product.category}</p>
                       </div>
                       <div className="flex-shrink-0 text-sm text-ink">
-                        {priceFormatter.format(product.price)}
+                        {hasListPrice(product) ? priceFormatter.format(product.price) : "A cotizar"}
                       </div>
                     </Link>
                   </li>

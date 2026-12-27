@@ -43,6 +43,11 @@ const gallery: LandingImage[] = [
 
 const clusterLinks: LandingRelatedLink[] = [
   {
+    href: "/products/peldanos-de-madera-a-medida",
+    title: "Ver ficha del peldaño macizo",
+    description: "Ficha de producto de huellas de madera maciza con contrahuella opcional.",
+  },
+  {
     href: "/peldanos-a-medida",
     title: "Peldaños a medida",
     description: "Cotización general de huellas de madera, con despacho a todo Chile.",
@@ -163,7 +168,7 @@ export const peldanosChillanLandingConfig: ServiceLandingConfig = {
     {
       title: "Cómo pedir peldaños desde Ñuble",
       paragraphs: [
-        "La conversación parte por WhatsApp, igual que el resto de los encargos del taller. No hace falta pasar por una tienda de vitrina: con las medidas y una foto de la escalera podemos armar la propuesta.",
+        "La conversación parte por WhatsApp, igual que el resto de los encargos del taller. No hace falta pasar por una tienda de vitrina: con las medidas y una foto de la escalera podemos armar la propuesta. También puedes revisar el detalle de la pieza en la [ficha del peldaño macizo](/products/peldanos-de-madera-a-medida).",
         "Escribe la comuna. Si es Chillán o estás en Ñuble, lo usamos para el despacho. Si el proyecto está en otra región, el origen sigue siendo este taller y el envío se coordina al cotizar.",
       ],
       bullets: [
@@ -359,7 +364,7 @@ export const peldanosConcretoLandingConfig: ServiceLandingConfig = {
     {
       title: "Antes de cotizar: madera, terminación y espesor",
       paragraphs: [
-        "No necesitas llegar con todo resuelto. La especie de madera y la terminación las conversamos al cotizar, según el uso que tendrá la escalera y lo que nos cuentes del lugar. Si quieres llegar con una preferencia, revisa [cómo elegir madera para peldaños](/guias/elegir-madera-peldanos).",
+        "No necesitas llegar con todo resuelto. La especie de madera y la terminación las conversamos al cotizar, según el uso que tendrá la escalera y lo que nos cuentes del lugar. Si quieres llegar con una preferencia, revisa [cómo elegir madera para peldaños](/guias/elegir-madera-peldanos) o la [ficha del peldaño macizo](/products/peldanos-de-madera-a-medida).",
         "El espesor defínelo con quien va a instalar, porque esa persona conoce el soporte y cómo quedan los encuentros con el piso. Antes de medir, usa como referencia práctica las [medidas de huella y contrahuella](/guias/medidas-peldanos-escalera). La contrahuella solo se fabrica si la pides. El montaje no está incluido, salvo que lo confirmemos en la respuesta. Fabricamos en nuestro taller de Chillán desde 1993 y despachamos a todo Chile.",
       ],
     },
@@ -579,7 +584,7 @@ export const escalerasMaderaLandingConfig: ServiceLandingConfig = {
       paragraphs: [
         "En una casa, lo que se ve y se pisa de una escalera de madera son los escalones. Esa es la pieza que hacemos: la huella de madera maciza, cortada a medida en nuestro taller familiar de Chillán, que trabaja desde 1993. Sirve para una escalera nueva que la obra está levantando o para renovar los escalones de una escalera que ya existe.",
         "Si la escalera es nueva, la estructura la resuelve quien construye; nosotros cortamos las huellas con las medidas que esa obra nos confirma. Si la escalera ya es de concreto y quieres cubrirla con madera, el caso está en [peldaños para escalera de concreto](/peldanos-escalera-concreto). Si los escalones van separados del muro sobre una estructura metálica, revisa [peldaños flotantes](/peldanos-flotantes): fabricamos la tabla, no el metal.",
-        "Si ya tienes las medidas listas, la cotización directa está en [peldaños a medida](/peldanos-a-medida). Si la obra está en Chillán o en Ñuble, mira [peldaños de madera en Chillán](/peldanos-madera-chillan).",
+        "Si ya tienes las medidas listas, la cotización directa está en [peldaños a medida](/peldanos-a-medida) y el detalle de producto en la [ficha del peldaño macizo](/products/peldanos-de-madera-a-medida). Si la obra está en Chillán o en Ñuble, mira [peldaños de madera en Chillán](/peldanos-madera-chillan).",
       ],
       bullets: [
         "Escalera nueva: la obra hace la estructura y nosotros las huellas",

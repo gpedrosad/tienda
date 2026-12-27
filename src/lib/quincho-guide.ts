@@ -50,7 +50,7 @@ export const maderaMesonQuinchoGuideConfig: GuideConfig = {
       title: "Qué enviar para cotizar",
       content: [
         "No publicamos un largo estándar de mesón. Manda el largo y el ancho del tuyo. Si ya tienes el espesor, súmalo; si no, lo vemos en la respuesta.",
-        "Con eso, la comuna y una foto del espacio o del mesón actual, cotizas en [cubiertas a medida](/cubiertas-a-medida). La guía de [cómo cotizar un mueble a medida](/guias/cotizar-muebles-a-medida) ordena el mensaje si el proyecto trae más de una pieza.",
+        "Con eso, la comuna y una foto del espacio o del mesón actual, puedes ir directo a la [ficha del tablero macizo](/products/meson-de-madera-para-quincho) o revisar el servicio completo en [cubiertas a medida](/cubiertas-a-medida). La guía de [cómo cotizar un mueble a medida](/guias/cotizar-muebles-a-medida) ordena el mensaje si el proyecto trae más de una pieza.",
       ],
       bullets: [
         "Largo y ancho del mesón",
@@ -88,6 +88,11 @@ export const maderaMesonQuinchoGuideConfig: GuideConfig = {
     },
   ],
   relatedLinks: [
+    {
+      href: "/products/meson-de-madera-para-quincho",
+      title: "Ver ficha del tablero macizo",
+      description: "Especificación del tablero a medida en lenga austral o pino premium para cotizar por WhatsApp.",
+    },
     {
       href: "/cubiertas-a-medida",
       title: "Cubiertas a medida",

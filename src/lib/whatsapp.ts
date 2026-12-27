@@ -1,5 +1,6 @@
 import type { Product } from "@/data/products";
 import { isAnalyticsHost } from "@/lib/analytics-host";
+import { hasListPrice } from "@/lib/catalog-helpers";
 import { ensureGoogleTagManager, pushDataLayerEvent } from "@/lib/gtm";
 
 export const WHATSAPP_PHONE = "56995497838";
@@ -25,11 +26,31 @@ export function getDefaultOrigin() {
 }
 
 export function buildProductWhatsAppMessage(
-  product: Pick<Product, "id" | "handle" | "name" | "price" | "priceNote" | "finish">,
+  product: Pick<
+    Product,
+    "id" | "handle" | "name" | "price" | "priceNote" | "finish" | "quoteOnly" | "whatsappFields"
+  >,
   origin = getDefaultOrigin(),
 ) {
   const cleanOrigin = origin.replace(/\/$/, "");
   const productPath = getProductPath(product);
+
+  if (!hasListPrice(product)) {
+    const extraLines =
+      product.whatsappFields && product.whatsappFields.length > 0
+        ? product.whatsappFields
+        : [
+            "Me gustaría cotizar fabricación a medida y consultar despacho según mi comuna.",
+          ];
+
+    return [
+      "Hola Idea Madera",
+      `Me interesa cotizar: ${product.name}`,
+      `Link: ${cleanOrigin}${productPath}`,
+      "",
+      ...extraLines,
+    ].join("\n");
+  }
 
   const amount = formatCLP(product.price);
   const priceLine =
@@ -79,12 +100,16 @@ export async function trackWhatsAppClick({
     gtag?: (...args: unknown[]) => void;
   };
 
+  const validPrice =
+    typeof productPrice === "number" && Number.isFinite(productPrice) && productPrice > 0
+      ? productPrice
+      : undefined;
+
   const eventParams = {
     page_path: `${window.location.pathname}${window.location.search}`,
     product_id: productId,
     product_name: productTitle,
-    reference_value: productPrice,
-    currency: "CLP",
+    ...(validPrice !== undefined ? { reference_value: validPrice, currency: "CLP" } : {}),
     placement,
   };
 
@@ -122,8 +147,7 @@ export async function trackWhatsAppClick({
         content_name: productTitle,
         content_ids: productId ? [productId] : undefined,
         content_type: "product",
-        value: productPrice,
-        currency: "CLP",
+        ...(validPrice !== undefined ? { value: validPrice, currency: "CLP" } : {}),
       }),
     });
   } catch {
