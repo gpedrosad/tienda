@@ -5,6 +5,7 @@ import { AiOutlineCheckCircle, AiOutlineEnvironment, AiOutlinePhone } from "reac
 import { buttonClasses } from "@/app/components/ui/Button";
 import Accordion from "@/app/components/Accordion";
 import ProductGallery from "@/app/components/ProductGallery";
+import QuoteProductPage from "@/app/components/QuoteProductPage";
 import RelatedProducts from "@/app/components/RelatedProducts";
 import SocialProof from "@/app/components/SocialProof";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
@@ -423,6 +424,31 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const activeQuoteSteps = hasPrice ? quoteSteps : customQuoteSteps;
   const activeFaqItems =
     product.faqs && product.faqs.length > 0 ? product.faqs : productFaqItems;
+
+  if (product.quoteOnly) {
+    return (
+      <>
+        <JsonLd data={structuredData} />
+        <QuoteProductPage
+          product={product}
+          productH1={productH1}
+          productDescription={productDescription}
+          heroSpecLine={heroSpecLine ?? undefined}
+          shortPitch={getShortPitch(product)}
+          productFeatures={productFeatures}
+          specRows={specRows}
+          galleryImages={galleryImages}
+          imageAlt={imageAlt}
+          primaryImage={primaryImage}
+          breadcrumbItems={breadcrumbItems}
+          whatsappMessage={whatsappMessage}
+          productId={productId}
+          productionDays={productionDays}
+          activeFaqItems={activeFaqItems}
+        />
+      </>
+    );
+  }
 
   return (
     <RepisaJ60Provider product={product} origin={origin}>
