@@ -461,6 +461,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     imageAlt={imageAlt}
                     imageAlts={product.imageAlts}
                     captionNotice={product.galleryNotice}
+                    adaptToImage={product.quoteOnly}
                   />
                 ) : (
                   <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-line bg-white">

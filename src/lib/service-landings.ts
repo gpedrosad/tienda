@@ -325,7 +325,7 @@ export const peldanosLandingConfig: ServiceLandingConfig = {
   ],
   sectionTitle: "Peldaños de madera a medida para cada espacio",
   sectionParagraph:
-    "Fabricamos peldaños para escaleras nuevas o remodelaciones. Los peldaños de madera se cortan según el diseño, el uso y la durabilidad del proyecto. También atendemos búsquedas como peldaños a medidas, escalones de madera a medida y peldaños para escalera de madera. Si quieres revisar especificaciones de la pieza y referencias visuales antes de cotizar, entra a la [ficha de peldaños de madera a medida](/products/peldanos-de-madera-a-medida). Antes de escribir, puedes revisar la [guía de medidas de peldaños](/guias/medidas-peldanos-escalera) (huella y contrahuella). Si buscas una escalera de madera y necesitas saber qué pieza fabricamos, usa [escaleras de madera](/escaleras-de-madera).",
+    "Fabricamos peldaños para escaleras nuevas o remodelaciones. Los peldaños de madera se cortan según el diseño, el uso y la durabilidad del proyecto. También atendemos búsquedas como peldaños a medidas, escalones de madera a medida y peldaños para escalera de madera. Si quieres revisar especificaciones de la pieza y referencias visuales antes de cotizar, entra a la [ficha del peldaño macizo](/products/peldanos-de-madera-a-medida). Antes de escribir, puedes revisar la [guía de medidas de peldaños](/guias/medidas-peldanos-escalera) (huella y contrahuella). Si buscas una escalera de madera y necesitas saber qué pieza fabricamos, usa [escaleras de madera](/escaleras-de-madera).",
   featureCards: [
     {
       title: "Peldaños rectos",
@@ -509,7 +509,7 @@ export const peldanosLandingConfig: ServiceLandingConfig = {
   relatedLinks: [
     {
       href: "/products/peldanos-de-madera-a-medida",
-      title: "Ficha: peldaños de madera a medida",
+      title: "Ver ficha del peldaño macizo",
       description: "Resumen de producto para huellas de madera maciza, contrahuella opcional y cotización directa.",
     },
     {
@@ -692,7 +692,7 @@ export const cubiertasLandingConfig: ServiceLandingConfig = {
       title: "Mesones de madera para quinchos",
       paragraphs: [
         "Si buscas un [mesón de madera para quincho](/guias/madera-para-meson-quincho), lo fabricamos como cubierta a medida: tablero de madera según el largo y el ancho de tu espacio. Un mesón de quincho bien hecho resiste el uso diario y le da carácter al espacio. No es un quincho armado ni incluye estructura, parrilla o instalación.",
-        "Para cotizar bien tu mesón para quincho, indica si queda bajo techo o al aire libre, el largo y el ancho (y el espesor si ya lo tienes), la comuna y una foto del vano o del mesón actual. El tipo de madera y el acabado se confirman en la respuesta según el uso; no afirmamos resistencia al calor o a la lluvia sin ver el contexto. Si quieres ver la especificación resumida del tablero y cotizar directo, entra a la [ficha de mesón de madera para quincho](/products/meson-de-madera-para-quincho).",
+        "Para cotizar bien tu mesón para quincho, indica si queda bajo techo o al aire libre, el largo y el ancho (y el espesor si ya lo tienes), la comuna y una foto del vano o del mesón actual. El tipo de madera y el acabado se confirman en la respuesta según el uso; no afirmamos resistencia al calor o a la lluvia sin ver el contexto. Si quieres ver la especificación resumida del tablero y cotizar directo, entra a la [ficha del tablero macizo](/products/meson-de-madera-para-quincho).",
       ],
       bullets: [
         "Largo y ancho del mesón (cm)",
@@ -712,7 +712,7 @@ export const cubiertasLandingConfig: ServiceLandingConfig = {
   relatedLinks: [
     {
       href: "/products/meson-de-madera-para-quincho",
-      title: "Ficha: mesón de madera para quincho",
+      title: "Ver ficha del tablero macizo",
       description: "Tablero de lenga austral o pino premium a medida, solo a cotizar por WhatsApp.",
     },
     {
@@ -1035,7 +1035,7 @@ export const puertasLandingConfig: ServiceLandingConfig = {
       paragraphs: [
         "Esta página es la cotización general: hoja a medida, desde el taller en Chillán, para hogar o negocio. Si ya sabes el uso, entra a la página de ese tipo y escribe desde ahí.",
         "Las [puertas interiores](/puertas-interiores) son de dormitorio, baño, cocina u oficina. Las [puertas de entrada](/puertas-exteriores) son la entrada principal: ahí el uso es exterior y cambian madera y acabado. Las [puertas correderas](/puertas-correderas) parten de la referencia de interior en madera y vidrio. Las [puertas de madera con vidrio](/puertas-de-madera-con-vidrio) son la hoja con paños, distinta de la corredera. Las [puertas para locales](/puertas-para-locales) cubren oficina, bodega o acceso de un negocio. Las [puertas de madera nativa](/puertas-madera-nativa) explican el material publicado: madera nativa seca en cámara.",
-        "También puedes revisar directamente la [ficha de puerta interior de madera](/products/puerta-interior-de-madera) (dormitorio y baño) o la [ficha de puerta de madera con vidrio](/products/puerta-de-madera-con-vidrio) con sus especificaciones de cotización.",
+        "También puedes revisar directamente la [ficha del modelo de tablas horizontales](/products/puerta-interior-de-madera) (dormitorio y baño) o la [ficha del modelo con franjas de vidrio](/products/puerta-de-madera-con-vidrio) con sus especificaciones de cotización.",
         "Antes de escribir, puedes mirar la [guía de medidas y madera](/guias/medidas-y-madera-puertas). Si además necesitas mesas, cubiertas u otras piezas, el encargo sigue en [muebles a medida](/muebles-a-medida). Una vivienda compacta se cotiza en la [tiny house de madera](/tiny-house-dlt).",
       ],
     },
@@ -1056,12 +1056,12 @@ export const puertasLandingConfig: ServiceLandingConfig = {
   relatedLinks: [
     {
       href: "/products/puerta-interior-de-madera",
-      title: "Ficha: puerta interior de madera",
+      title: "Ver ficha del modelo de tablas horizontales",
       description: "Hoja de madera nativa a medida para dormitorio, pieza o baño, lista para cotizar.",
     },
     {
       href: "/products/puerta-de-madera-con-vidrio",
-      title: "Ficha: puerta de madera con vidrio",
+      title: "Ver ficha del modelo con franjas de vidrio",
       description: "Hoja a medida con paños para vidrio según tu referencia, para interior o entrada.",
     },
     {
@@ -1438,7 +1438,7 @@ export const mueblesCocinaChillanLandingConfig: ServiceLandingConfig = {
       title: "Qué datos necesitas para cotizar muebles de cocina en Chillán",
       paragraphs: [
         "Para cotizar muebles de cocina a medida desde Chillán, envía por WhatsApp las medidas de las piezas que necesitas: largo, ancho y espesor del mesón o cubierta. Si es una isla, indica también la altura. Una foto de la cocina ayuda a entender el contexto (ubicación de toma de agua, encimera, ventanas) y proponer la mejor solución.",
-        "Indica también el tipo de pieza: mesón de trabajo, cubierta de isla, barra desayunador, o complementos como repisas. Si buscas una cubierta maciza en lenga austral o pino premium para barra o quincho, puedes revisar también la ficha de [mesón de madera para quincho](/products/meson-de-madera-para-quincho). Si tienes preferencia de madera o terminación (barniz natural, teñido, aceite), menciónalo. Si no sabes, te orientamos según el uso y presupuesto. Fabricamos en Chillán y coordinamos envíos a tu comuna.",
+        "Indica también el tipo de pieza: mesón de trabajo, cubierta de isla, barra desayunador, o complementos como repisas. Si buscas una cubierta maciza en lenga austral o pino premium para barra o quincho, puedes revisar también la [ficha del tablero macizo](/products/meson-de-madera-para-quincho). Si tienes preferencia de madera o terminación (barniz natural, teñido, aceite), menciónalo. Si no sabes, te orientamos según el uso y presupuesto. Fabricamos en Chillán y coordinamos envíos a tu comuna.",
       ],
     },
   ],

@@ -101,7 +101,7 @@ export const puertasVidrioLandingConfig: ServiceLandingConfig = {
       paragraphs: [
         "Mide el vano como en cualquier puerta: ancho arriba, al medio y abajo (quédate con la menor) y alto a ambos lados. Suma el espesor de la hoja o el que necesitas, la comuna y si el uso es interior o de entrada.",
         "La foto tiene que mostrar la repartición: cuántos paños, si llegan al piso o quedan en la mitad superior, y si la hoja es simple o doble. Con eso vemos si el taller puede hacerla. El paso de medidas también está en la [guía de medidas y madera](/guias/medidas-y-madera-puertas).",
-        "La entrada con vidrio sigue siendo una [puerta de entrada](/puertas-exteriores). Un dormitorio o una oficina sin el mismo uso exterior van en [puertas interiores](/puertas-interiores). Si quieres ver la especificación resumida de la pieza y cotizar directo, entra a la [ficha de puerta de madera con vidrio](/products/puerta-de-madera-con-vidrio). La fábrica general está en [puertas a medida](/puertas-a-medida).",
+        "La entrada con vidrio sigue siendo una [puerta de entrada](/puertas-exteriores). Un dormitorio o una oficina sin el mismo uso exterior van en [puertas interiores](/puertas-interiores). Si quieres ver la especificación resumida de la pieza y cotizar directo, entra a la [ficha del modelo con franjas de vidrio](/products/puerta-de-madera-con-vidrio). La fábrica general está en [puertas a medida](/puertas-a-medida).",
       ],
       bullets: [
         "Alto, ancho y espesor del vano o de la hoja",
@@ -449,7 +449,7 @@ export const peldanosFlotantesLandingConfig: ServiceLandingConfig = {
       title: "Según tu escalera",
       paragraphs: ["Si tu escalera no es flotante o quieres otro punto de partida, estas páginas cubren cada caso."],
       bullets: [
-        "[Ficha de peldaños de madera a medida](/products/peldanos-de-madera-a-medida): detalle de producto de las huellas de madera maciza con contrahuella opcional.",
+        "[Ficha del peldaño macizo](/products/peldanos-de-madera-a-medida): detalle de producto de las huellas de madera maciza con contrahuella opcional.",
         "[Peldaños a medida](/peldanos-a-medida): la cotización general de cualquier huella de madera.",
         "[Peldaños para escalera de concreto](/peldanos-escalera-concreto): madera para cubrir una escalera de hormigón que ya existe.",
         "[Escaleras de madera](/escaleras-de-madera): qué parte de una escalera de madera fabricamos.",

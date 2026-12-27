@@ -10,12 +10,12 @@ const doorCtaBullets = [
 const doorClusterLinks: LandingRelatedLink[] = [
   {
     href: "/products/puerta-interior-de-madera",
-    title: "Ficha: puerta interior de madera",
+    title: "Ver ficha del modelo de tablas horizontales",
     description: "Hoja a medida para dormitorio, pieza o baño en madera nativa seca en cámara.",
   },
   {
     href: "/products/puerta-de-madera-con-vidrio",
-    title: "Ficha: puerta de madera con vidrio",
+    title: "Ver ficha del modelo con franjas de vidrio",
     description: "Hoja a medida con paños para vidrio según tu referencia, para interior o entrada.",
   },
   {
@@ -179,7 +179,7 @@ export const puertasInterioresLandingConfig: ServiceLandingConfig = {
     {
       title: "Qué enviar por WhatsApp",
       paragraphs: [
-        "Para una puerta interior necesitamos el vano, no un modelo de catálogo. Si reemplazas una hoja, sirve también el alto, el ancho y el espesor de la hoja actual. Manda las dos cosas si puedes, más una foto. Puedes revisar la [ficha de puerta interior de madera](/products/puerta-interior-de-madera) para dormitorio y baño, o la [ficha de puerta de madera con vidrio](/products/puerta-de-madera-con-vidrio) si necesitas paños vidriados.",
+        "Para una puerta interior necesitamos el vano, no un modelo de catálogo. Si reemplazas una hoja, sirve también el alto, el ancho y el espesor de la hoja actual. Manda las dos cosas si puedes, más una foto. Puedes revisar la [ficha del modelo de tablas horizontales](/products/puerta-interior-de-madera) para dormitorio y baño, o la [ficha del modelo con franjas de vidrio](/products/puerta-de-madera-con-vidrio) si necesitas paños vidriados.",
         "La fábrica general, con el mismo taller y el mismo criterio de cotización, está en [puertas a medida](/puertas-a-medida). Otros muebles del proyecto van en [muebles a medida](/muebles-a-medida).",
       ],
       bullets: [
