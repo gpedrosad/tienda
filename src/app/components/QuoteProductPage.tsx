@@ -1,37 +1,22 @@
 /**
- * QuoteProductPage: ficha premium para productos solo a cotizar (`quoteOnly: true`).
+ * QuoteProductPage: ficha para productos fabricados a medida solo a cotizar (`quoteOnly: true`).
  *
- * - Server Component, sin "use client". La única interactividad (galería, CTA y sticky de WhatsApp)
+ * - Server Component sin "use client"; la interactividad mínima (galería y CTAs de WhatsApp)
  *   vive en los componentes cliente existentes.
- * - No toca <title>, meta description, canonical ni JSON-LD. Todo eso sigue en
+ * - Conserva intactos <title>, meta description, canonical y JSON-LD en
  *   `src/app/products/[handle]/page.tsx`.
- * - El <h1> renderiza exactamente `{productH1}`.
- * - Acordeones con <details>/<summary> nativos: cero JS, accesibles y sin CLS.
- *
- * Supuestos de firma (verificar antes de mergear):
- * Las props de los componentes reutilizados se pasan mediante adaptadores tipados con
- * `ComponentProps<typeof X>`, que están concentrados en la sección "Adaptadores". Si la firma real
- * de algún componente difiere, solo hay que ajustar esa sección.
+ * - Renderiza `{productH1}` literal en <h1> y las FAQs sin alterar para coincidir con FAQPage.
+ * - Usa <details>/<summary> nativos: cero JS extra, accesibles y sin CLS.
  */
-import type { ComponentProps, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  AiOutlineArrowRight,
-  AiOutlineCar,
-  AiOutlineCheckCircle,
-  AiOutlineCreditCard,
-  AiOutlineDown,
-  AiOutlineEnvironment,
-  AiOutlineFileText,
-  AiOutlineSafetyCertificate,
-  AiOutlineTool,
-} from "react-icons/ai";
+import { AiOutlineDown } from "react-icons/ai";
 import ProductGallery from "@/app/components/ProductGallery";
-import RelatedProducts from "@/app/components/RelatedProducts";
+import ProductImage from "@/app/components/ui/ProductImage";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
 import WhatsAppInlineCTA from "@/app/components/WhatsAppInlineCTA";
-import type { Product } from "@/data/products";
+import { products, type Product } from "@/data/products";
+import { getServiceCategoryPath, getVisibleProducts, productImageAlt } from "@/lib/catalog";
 import { InlineLinkedText } from "@/lib/inline-links";
 
 /* -------------------------------------------------------------------------- */
@@ -63,34 +48,8 @@ interface WorkshopPhoto {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Contenido estático (copy en español chileno, tuteo)                        */
+/* Datos reales del taller y guía breve de cotización por producto            */
 /* -------------------------------------------------------------------------- */
-
-const EYEBROW = "Desde 1993 · Taller en Chillán";
-
-const quoteSteps = [
-  {
-    title: "Envíanos medidas y referencia",
-    description:
-      "El mensaje ya incluye el producto y su link. Suma tus medidas y, si puedes, una foto del espacio.",
-  },
-  {
-    title: "Confirmamos madera y alcance",
-    description:
-      "Te orientamos sobre especie, terminación, plazo estimado y qué incluye la fabricación.",
-  },
-  {
-    title: "Recibes tu cotización clara",
-    description:
-      "Acordamos fabricación, pago con tarjeta o transferencia y retiro en taller o despacho cotizado.",
-  },
-];
-
-const fallbackWhatsappFields = [
-  "Medidas aproximadas (ancho, alto y fondo)",
-  "Foto del espacio o de una referencia",
-  "Comuna de entrega o si prefieres retiro en taller",
-];
 
 const WORKSHOP_PHOTO: WorkshopPhoto = {
   src: "/images/taller-idea-madera.webp",
@@ -152,6 +111,39 @@ const workshopPhotosByHandle: Record<string, WorkshopPhoto[]> = {
   ],
 };
 
+const quoteChecklistByHandle: Record<string, string[]> = {
+  "peldanos-de-madera-a-medida": [
+    "Cantidad de huellas y medidas (largo, fondo y espesor)",
+    "Si necesitas contrahuellas y su altura",
+    "Tipo de escalera (concreto, hierro o interior)",
+    "Comuna de despacho o retiro en Chillán, y una foto o plano",
+  ],
+  "puerta-interior-de-madera": [
+    "Alto, ancho y espesor del vano o de la hoja",
+    "Ambiente donde va (dormitorio, baño, cocina u oficina)",
+    "Hoja simple o doble, y si necesitas marco aparte",
+    "Comuna de despacho o retiro en Chillán, y foto de referencia",
+  ],
+  "puerta-de-madera-con-vidrio": [
+    "Alto, ancho y espesor del vano, y hoja simple o doble",
+    "Apertura (abatible o corredera) y uso (interior o entrada)",
+    "Si consultas incluir vidrio o marco aparte",
+    "Comuna de despacho o retiro en Chillán, y foto de repartición",
+  ],
+  "meson-de-madera-para-quincho": [
+    "Largo, ancho y espesor que necesitas",
+    "Uso y exposición (bajo techo, medio techo, al aire, barra o cocina)",
+    "Preferencia entre lenga austral o pino premium",
+    "Comuna de despacho o retiro en Chillán, y foto del espacio o base",
+  ],
+};
+
+const fallbackChecklist = [
+  "Medidas aproximadas (largo, ancho y espesor o alto)",
+  "Foto del espacio o de una referencia",
+  "Comuna de despacho o retiro en taller en Chillán",
+];
+
 /* -------------------------------------------------------------------------- */
 /* Utilidades                                                                 */
 /* -------------------------------------------------------------------------- */
@@ -167,194 +159,51 @@ function splitParagraphs(text: string): string[] {
     .filter((paragraph) => paragraph.length > 0);
 }
 
-function pad2(value: number): string {
-  return value < 10 ? "0" + String(value) : String(value);
-}
-
 function buildProductionText(product: Product, productionDays: number): string {
   if (product.productionNote) {
     return product.productionNote;
   }
   if (productionDays > 0) {
-    return "Plazo estimado de " + String(productionDays) + " días hábiles, se confirma al cotizar";
+    return `Plazo estimado de ${productionDays} días hábiles, confirmado al cotizar`;
   }
-  return "Plazo según proyecto, se confirma al cotizar";
+  return "Plazo según proyecto, confirmado al cotizar";
+}
+
+function resolveRelatedProducts(product: Product): Product[] {
+  if (!product.relatedProductIds || product.relatedProductIds.length === 0) {
+    return [];
+  }
+  const visible = getVisibleProducts(products).filter((item) => item.id !== product.id);
+  const byId = new Map(visible.map((item) => [item.id, item]));
+  return product.relatedProductIds
+    .map((id) => byId.get(id))
+    .filter((item): item is Product => Boolean(item));
 }
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wood";
 
-const secondaryButtonClass = cx(
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-ink/20 bg-white px-6",
-  "text-sm font-medium text-ink shadow-sm transition-colors hover:border-ink/40 hover:bg-canvas",
-  focusRing,
-);
-
-const secondaryDarkButtonClass = cx(
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 px-6",
-  "text-sm font-medium text-white transition-colors hover:border-white/60 hover:bg-white/[0.06]",
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wood-light",
-);
-
-const sectionEyebrowClass = "text-xs font-semibold uppercase tracking-[0.16em] text-wood";
-const h2Class = "text-2xl font-semibold tracking-tight text-ink md:text-4xl";
-
-/* -------------------------------------------------------------------------- */
-/* Adaptadores (punto único de ajuste si cambia la firma de un componente)    */
-/* -------------------------------------------------------------------------- */
-
-function InlineText({ text }: { text: string }) {
-  const props = { text } as unknown as ComponentProps<typeof InlineLinkedText>;
-  return <InlineLinkedText {...props} />;
-}
-
-function Gallery({
-  images,
-  alt,
-  product,
-}: {
-  images: string[];
-  alt: string;
-  product: Product;
-}) {
-  return (
-    <ProductGallery
-      images={images}
-      productName={product.name}
-      imageAlt={alt}
-      imageAlts={product.imageAlts}
-      adaptToImage
-    />
-  );
-}
-
-function InlineCta({
-  message,
-  productId,
-  productName,
-  placement = "product_hero",
-  label,
-}: {
-  message: string;
-  productId: string;
-  productName?: string;
-  placement?: "inline" | "banner" | "product_hero";
-  label: string;
-  className?: string;
-}) {
-  return (
-    <WhatsAppInlineCTA
-      productTitle={productName ?? productId}
-      productId={productId}
-      placement={placement}
-      label={label}
-      fullWidth
-      prefilledMessage={message}
-    />
-  );
-}
-
-function StickyWhatsApp({
-  message,
-  productId,
-  productName,
-  imageUrl,
-}: {
-  message: string;
-  productId: string;
-  productName: string;
-  imageUrl?: string;
-}) {
-  return (
-    <WhatsAppButton
-      productTitle={productName}
-      productId={productId}
-      priceLabel="A cotizar · Fabricación a medida"
-      imageUrl={imageUrl}
-      prefilledMessage={message}
-      watchSelector="#product-hero-cta, #product-closing-cta"
-    />
-  );
-}
-
-function Related({ product, productId }: { product: Product; productId: string }) {
-  const props = {
-    currentProduct: product,
-    product,
-    currentProductId: productId,
-    productId,
-    category: product.category,
-    relatedProductIds: product.relatedProductIds,
-  } as unknown as ComponentProps<typeof RelatedProducts>;
-  return <RelatedProducts {...props} />;
-}
-
-/* -------------------------------------------------------------------------- */
-/* Piezas de UI internas                                                      */
-/* -------------------------------------------------------------------------- */
-
-function DetailsCard({
-  summary,
-  icon,
-  children,
-  defaultOpen = false,
-}: {
-  summary: string;
-  icon?: ReactNode;
-  children: ReactNode;
-  defaultOpen?: boolean;
-}) {
-  return (
-    <details
-      className="group rounded-2xl border border-line bg-white shadow-sm transition-colors open:border-wood/30"
-      open={defaultOpen}
-    >
-      <summary
-        className={cx(
-          "flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-2xl px-5 py-4 text-left",
-          "text-base font-medium text-ink [&::-webkit-details-marker]:hidden",
-          focusRing,
-        )}
-      >
-        {icon ? (
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-canvas text-wood">
-            {icon}
-          </span>
-        ) : null}
-        <span className="flex-1">{summary}</span>
-        <AiOutlineDown
-          aria-hidden="true"
-          className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200 group-open:rotate-180"
-        />
-      </summary>
-      <div className="px-5 pb-5 text-[15px] leading-relaxed text-ink-muted">{children}</div>
-    </details>
-  );
-}
-
 /* -------------------------------------------------------------------------- */
 /* Componente principal                                                       */
 /* -------------------------------------------------------------------------- */
 
-export default function QuoteProductPage(props: QuoteProductPageProps) {
-  const {
-    product,
-    productH1,
-    productDescription,
-    heroSpecLine,
-    shortPitch,
-    productFeatures,
-    specRows,
-    galleryImages,
-    imageAlt,
-    primaryImage,
-    breadcrumbItems,
-    whatsappMessage,
-    productId,
-    productionDays,
-    activeFaqItems,
-  } = props;
-
+export default function QuoteProductPage({
+  product,
+  productH1,
+  productDescription,
+  heroSpecLine,
+  shortPitch,
+  productFeatures,
+  specRows,
+  galleryImages,
+  imageAlt,
+  primaryImage,
+  breadcrumbItems,
+  whatsappMessage,
+  productId,
+  productionDays,
+  activeFaqItems,
+}: QuoteProductPageProps) {
   const heroImages =
     primaryImage && !galleryImages.includes(primaryImage)
       ? [primaryImage, ...galleryImages]
@@ -363,504 +212,510 @@ export default function QuoteProductPage(props: QuoteProductPageProps) {
   const descriptionParagraphs = splitParagraphs(productDescription);
   const detailSections = product.detailSections ?? [];
   const relatedLinks = product.relatedLinks ?? [];
-  const whatsappFields =
-    product.whatsappFields && product.whatsappFields.length > 0
-      ? product.whatsappFields
-      : fallbackWhatsappFields;
+  const relatedProducts = resolveRelatedProducts(product);
+  const categoryServiceHref = getServiceCategoryPath(product.category) ?? "/muebles-a-medida";
   const productionText = buildProductionText(product, productionDays);
 
   const handleKey = product.handle ?? productId;
   const workshopPhotos = workshopPhotosByHandle[handleKey] ?? [WORKSHOP_PHOTO];
-  const hasOddPhotoCount = workshopPhotos.length % 2 === 1;
-  const photoGridClass = cx(
-    "grid grid-cols-2 gap-3 sm:gap-4",
-    workshopPhotos.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3",
-  );
+  const hasThreePhotos = workshopPhotos.length === 3;
+  const quoteChecklist =
+    quoteChecklistByHandle[handleKey] ??
+    (product.whatsappFields && product.whatsappFields.length > 1
+      ? product.whatsappFields
+      : fallbackChecklist);
 
-  const heroHighlights = [
-    { icon: <AiOutlineTool aria-hidden="true" className="h-5 w-5" />, text: "Fabricación a medida" },
-    {
-      icon: <AiOutlineCar aria-hidden="true" className="h-5 w-5" />,
-      text: "Retiro en taller o despacho cotizado por comuna",
-    },
-    {
-      icon: <AiOutlineCreditCard aria-hidden="true" className="h-5 w-5" />,
-      text: "Pago con tarjeta o transferencia",
-    },
-    { icon: <AiOutlineFileText aria-hidden="true" className="h-5 w-5" />, text: productionText },
-  ];
-
-  const galleryNotice = product.galleryNotice ? (
-    <p className="text-xs leading-relaxed text-ink-muted">{product.galleryNotice}</p>
-  ) : null;
+  const hasRelatedBlock = relatedProducts.length > 0 || relatedLinks.length > 0;
 
   return (
     <>
       <main className="bg-white text-ink">
-      {/* ------------------------------------------------------------------ */}
-      {/* HERO                                                               */}
-      {/* ------------------------------------------------------------------ */}
-      <section className="bg-canvas" aria-labelledby="product-title">
-        <div className="mx-auto max-w-7xl px-4 pb-10 pt-20 sm:px-6 md:pt-28 lg:px-8 lg:pb-16">
-          {/* Breadcrumb compacto: 1 línea con truncate */}
-          {breadcrumbItems.length > 0 ? (
-            <nav aria-label="Migas de pan" className="mb-3 sm:mb-5">
-              <ol className="flex min-w-0 flex-nowrap items-center gap-1.5 overflow-hidden whitespace-nowrap text-xs text-ink-muted">
-                {breadcrumbItems.map((item, index) => {
-                  const isLast = index === breadcrumbItems.length - 1;
-                  return (
-                    <li
-                      key={item.path + "-" + String(index)}
-                      className={cx("flex min-w-0 items-center gap-1.5", isLast ? "flex-1" : "shrink")}
-                    >
-                      {index > 0 ? (
-                        <span aria-hidden="true" className="shrink-0 text-ink-muted/60">
-                          /
-                        </span>
-                      ) : null}
-                      {isLast ? (
-                        <span aria-current="page" className="truncate font-medium text-ink">
-                          {item.name}
-                        </span>
-                      ) : (
-                        <Link
-                          href={item.path}
-                          className={cx(
-                            "inline-flex min-h-11 items-center truncate hover:text-wood sm:min-h-0",
-                            focusRing,
-                          )}
-                        >
-                          <span className="truncate">{item.name}</span>
-                        </Link>
-                      )}
-                    </li>
-                  );
-                })}
-              </ol>
-            </nav>
-          ) : null}
+        {/* ---------------------------------------------------------------- */}
+        {/* 1. HERO                                                          */}
+        {/* ---------------------------------------------------------------- */}
+        <section className="border-b border-line bg-canvas" aria-labelledby="product-title">
+          <div className="mx-auto max-w-7xl px-4 pb-8 pt-[72px] sm:px-6 sm:pb-12 sm:pt-24 lg:px-8 lg:pb-16 lg:pt-28">
+            {breadcrumbItems.length > 0 ? (
+              <nav aria-label="Migas de pan" className="mb-1 sm:mb-4">
+                <ol className="flex min-w-0 flex-nowrap items-center gap-1.5 overflow-hidden whitespace-nowrap text-xs text-ink-muted">
+                  {breadcrumbItems.map((item, index) => {
+                    const isLast = index === breadcrumbItems.length - 1;
+                    return (
+                      <li
+                        key={`${item.path}-${index}`}
+                        className={cx("flex min-w-0 items-center gap-1.5", isLast ? "flex-1" : "shrink")}
+                      >
+                        {index > 0 ? (
+                          <span aria-hidden="true" className="shrink-0 text-ink-muted/60">
+                            /
+                          </span>
+                        ) : null}
+                        {isLast ? (
+                          <span aria-current="page" className="truncate font-medium text-ink">
+                            {item.name}
+                          </span>
+                        ) : (
+                          <Link
+                            href={item.path}
+                            className={cx(
+                              "inline-flex min-h-11 items-center truncate hover:text-wood sm:min-h-0",
+                              focusRing,
+                            )}
+                          >
+                            <span className="truncate">{item.name}</span>
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </nav>
+            ) : null}
 
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(380px,0.92fr)] lg:items-start lg:gap-12">
-            {/* Galería (imagen hero con priority dentro de ProductGallery) */}
-            <div className="min-w-0">
-              <Gallery images={heroImages} alt={imageAlt} product={product} />
-              {galleryNotice ? <div className="mt-3 hidden lg:block">{galleryNotice}</div> : null}
-            </div>
+            <div className="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)] lg:items-start lg:gap-x-12 lg:gap-y-3">
+              {/* Galería principal (imagen hero con priority y proporción fija dentro de ProductGallery) */}
+              <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+                <ProductGallery
+                  images={heroImages}
+                  productName={product.name}
+                  imageAlt={imageAlt}
+                  imageAlts={product.imageAlts}
+                  adaptToImage
+                />
+              </div>
 
-            {/* Tarjeta de cotización */}
-            <div className="min-w-0 lg:sticky lg:top-24">
-              <div className="lg:rounded-3xl lg:border lg:border-line lg:bg-white lg:p-8 lg:shadow-sm">
-                <p className={sectionEyebrowClass}>{EYEBROW}</p>
-
+              {/* Bloque de decisión: H1, resumen y una sola acción principal */}
+              <div className="min-w-0 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1">
                 <h1
                   id="product-title"
-                  className="mt-2 text-balance text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-3xl md:text-4xl"
+                  className="font-display text-balance text-[1.625rem] font-semibold leading-[1.15] tracking-tight text-ink sm:text-3xl lg:text-[2.25rem]"
                 >
                   {productH1}
                 </h1>
 
                 {heroSpecLine ? (
-                  <p className="mt-2 line-clamp-2 text-sm leading-snug text-ink-muted sm:text-base">
+                  <p className="mt-2 text-sm leading-snug text-ink-muted sm:text-[15px]">
                     {heroSpecLine}
                   </p>
                 ) : null}
 
-                <div className="mt-4 flex flex-col gap-2.5 sm:mt-5">
-                  <div id="product-hero-cta" className="grid">
-                    <InlineCta
-                    productName={product.name}
-                      message={whatsappMessage}
-                      productId={productId}
-                      label="Cotizar por WhatsApp"
-                      className="w-full justify-center"
-                    />
-                  </div>
-                  <a href="#ficha-tecnica" className={cx(secondaryButtonClass, "hidden sm:inline-flex")}>
-                    Ver ficha técnica
-                    <AiOutlineArrowRight aria-hidden="true" className="h-4 w-4" />
-                  </a>
+                <div id="product-hero-cta" className="mt-4 sm:mt-5">
+                  <WhatsAppInlineCTA
+                    productTitle={product.name}
+                    productId={productId}
+                    placement="product_hero"
+                    label="Cotizar por WhatsApp"
+                    fullWidth
+                    prefilledMessage={whatsappMessage}
+                  />
                 </div>
 
                 {shortPitch ? (
-                  <p className="mt-5 text-[15px] leading-relaxed text-ink">{shortPitch}</p>
+                  <p className="mt-4 text-[15px] leading-relaxed text-ink/85 sm:mt-5">
+                    {shortPitch}
+                  </p>
                 ) : null}
 
-                <ul className="mt-5 grid gap-3 border-t border-line pt-5 text-sm text-ink" role="list">
-                  {heroHighlights.map((highlight, index) => (
-                    <li key={"highlight-" + String(index)} className="flex items-start gap-3">
-                      <span className="mt-0.5 shrink-0 text-wood">{highlight.icon}</span>
-                      <span className="leading-snug">{highlight.text}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {galleryNotice ? <div className="mt-5 lg:hidden">{galleryNotice}</div> : null}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------------ */}
-      {/* DESCRIPCIÓN + FICHA TÉCNICA                                        */}
-      {/* ------------------------------------------------------------------ */}
-      <section id="descripcion" className="scroll-mt-24 bg-white" aria-labelledby="descripcion-title">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14 lg:px-8">
-          <div className="min-w-0">
-            <p className={sectionEyebrowClass}>Sobre esta pieza</p>
-            <h2 id="descripcion-title" className={cx(h2Class, "mt-2")}>
-              Descripción
-            </h2>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-ink-muted">
-              {descriptionParagraphs.map((paragraph, index) => (
-                <p key={"desc-" + String(index)}>
-                  <InlineText text={paragraph} />
-                </p>
-              ))}
-            </div>
-
-            {productFeatures.length > 0 ? (
-              <ul className="mt-8 grid gap-3 sm:grid-cols-2" role="list">
-                {productFeatures.map((feature, index) => (
-                  <li
-                    key={"feature-" + String(index)}
-                    className="flex items-start gap-3 rounded-2xl border border-line bg-canvas px-4 py-3 text-sm leading-snug text-ink"
-                  >
-                    <AiOutlineCheckCircle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-wood" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
-
-          {specRows.length > 0 ? (
-            <div id="ficha-tecnica" className="min-w-0 scroll-mt-24">
-              <div className="rounded-3xl border border-line bg-white p-6 shadow-sm md:p-8">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-canvas text-wood">
-                    <AiOutlineFileText aria-hidden="true" className="h-5 w-5" />
-                  </span>
-                  <h2 className="text-xl font-semibold tracking-tight text-ink md:text-2xl">Ficha técnica</h2>
-                </div>
-                <table className="mt-5 w-full text-sm">
-                  <caption className="sr-only">Ficha técnica de {product.name}</caption>
-                  <tbody>
-                    {specRows.map((row, index) => (
-                      <tr key={row.label + "-" + String(index)} className="border-b border-line last:border-0">
-                        <th
-                          scope="row"
-                          className="w-2/5 py-3 pr-4 text-left align-top font-medium text-ink-muted"
-                        >
-                          {row.label}
-                        </th>
-                        <td className="py-3 align-top leading-relaxed text-ink">{row.value}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          ) : (
-            <div id="ficha-tecnica" className="sr-only" aria-hidden="true" />
-          )}
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------------ */}
-      {/* SECCIONES TÉCNICAS                                                 */}
-      {/* ------------------------------------------------------------------ */}
-      {detailSections.length > 0 ? (
-        <section className="bg-canvas" aria-labelledby="detalles-title">
-          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
-            <div className="max-w-3xl">
-              <p className={sectionEyebrowClass}>Antes de cotizar</p>
-              <h2 id="detalles-title" className={cx(h2Class, "mt-2")}>
-                {product.detailSectionsTitle ?? "Detalles para cotizar bien"}
-              </h2>
-            </div>
-            <div className="mt-10 grid gap-4 md:grid-cols-2 md:gap-5">
-              {detailSections.map((section, index) => (
-                <article
-                  key={section.heading + "-" + String(index)}
-                  className="rounded-3xl border border-line bg-white p-6 shadow-sm md:p-7"
+                <ul
+                  className="mt-4 space-y-1.5 border-t border-line pt-4 text-sm leading-snug text-ink-muted sm:mt-5"
+                  role="list"
                 >
-                  <span className="text-xs font-semibold tracking-[0.16em] text-wood">{pad2(index + 1)}</span>
-                  <h3 className="mt-2 text-lg font-medium text-ink md:text-xl">{section.heading}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">
-                    <InlineText text={section.body} />
-                  </p>
-                </article>
-              ))}
+                  <li>Taller en Chillán desde 1993, fabricación a medida</li>
+                  <li>{productionText}</li>
+                  <li>Retiro en taller o despacho a regiones cotizado por comuna</li>
+                </ul>
+              </div>
+
+              {/* Aviso referencial: una sola vez en el DOM, bajo la galería en desktop y tras el resumen en mobile */}
+              {product.galleryNotice ? (
+                <p className="text-xs leading-relaxed text-ink-muted lg:col-start-1 lg:row-start-2">
+                  {product.galleryNotice}
+                </p>
+              ) : null}
             </div>
           </div>
         </section>
-      ) : null}
 
-      {/* ------------------------------------------------------------------ */}
-      {/* PROCESO 3 PASOS + CHECKLIST WHATSAPP (banda oscura)                */}
-      {/* ------------------------------------------------------------------ */}
-      <section id="como-cotizar" className="scroll-mt-24 bg-white px-4 py-14 sm:px-6 md:py-20 lg:px-8" aria-labelledby="como-cotizar-title">
-        <div className="mx-auto max-w-6xl rounded-3xl bg-ink p-6 text-white sm:p-8 md:p-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-wood-light">Cómo cotizar</p>
-          <h2 id="como-cotizar-title" className="mt-2 text-2xl font-semibold tracking-tight md:text-4xl">
-            Tu cotización en 3 pasos
-          </h2>
+        {/* ---------------------------------------------------------------- */}
+        {/* 2. DESCRIPCIÓN, FICHA TÉCNICA Y DETALLES                         */}
+        {/* ---------------------------------------------------------------- */}
+        <section id="descripcion" className="scroll-mt-24 bg-white" aria-labelledby="descripcion-title">
+          <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-14">
+              <div className="min-w-0">
+                <h2
+                  id="descripcion-title"
+                  className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl"
+                >
+                  Descripción y alcance
+                </h2>
 
-          <ol className="mt-8 grid gap-4 md:grid-cols-3" role="list">
-            {quoteSteps.map((step, index) => (
-              <li
-                key={step.title}
-                className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 md:p-6"
-              >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-wood text-sm font-semibold text-white">
-                  {index + 1}
-                </span>
-                <h3 className="mt-4 text-lg font-medium">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/75">{step.description}</p>
-              </li>
-            ))}
-          </ol>
+                <div className="mt-4 max-w-[65ch] space-y-3.5 text-[15px] leading-relaxed text-ink/85 sm:text-base">
+                  {descriptionParagraphs.map((paragraph, index) => (
+                    <p key={`desc-${index}`}>
+                      <InlineLinkedText text={paragraph} />
+                    </p>
+                  ))}
+                </div>
 
-          <div className="mt-8 grid gap-8 rounded-2xl border border-white/10 bg-white/[0.04] p-5 md:p-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center">
-            <div>
-              <h3 className="text-lg font-medium md:text-xl">Qué enviar por WhatsApp para cotizar más rápido</h3>
-              <ol className="mt-5 grid gap-3 sm:grid-cols-2" role="list">
-                {whatsappFields.map((field, index) => (
-                  <li key={"field-" + String(index)} className="flex items-start gap-3 text-sm leading-snug">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-wood-light/50 text-xs font-semibold text-wood-light">
-                      {index + 1}
-                    </span>
-                    <span className="pt-0.5 text-white/90">{field}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="flex flex-col gap-3">
-              <p className="text-sm leading-relaxed text-white/75">
-                El mensaje se abre prellenado con el producto. Solo completa estos datos y envíalo.
-              </p>
-              <div className="grid">
-                <InlineCta
-                    productName={product.name}
-                  message={whatsappMessage}
-                  productId={productId}
-                  label="Enviar datos por WhatsApp"
-                  className="w-full justify-center"
-                />
+                {productFeatures.length > 0 ? (
+                  <ul
+                    className="mt-6 divide-y divide-line border-y border-line text-sm leading-relaxed text-ink"
+                    role="list"
+                  >
+                    {productFeatures.map((feature, index) => (
+                      <li key={`feature-${index}`} className="py-3">
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* ------------------------------------------------------------------ */}
-      {/* TALLER REAL EN CHILLÁN                                             */}
-      {/* ------------------------------------------------------------------ */}
-      <section id="taller" className="scroll-mt-24 bg-canvas" aria-labelledby="taller-title">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
-            <div>
-              <p className={sectionEyebrowClass}>Trabajos reales del taller</p>
-              <h2 id="taller-title" className={cx(h2Class, "mt-2")}>
+              {specRows.length > 0 ? (
+                <div id="ficha-tecnica" className="min-w-0 scroll-mt-24">
+                  <h3 className="font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+                    Ficha técnica
+                  </h3>
+                  <dl className="mt-4 divide-y divide-line border-y border-line text-sm">
+                    {specRows.map((row, index) => (
+                      <div
+                        key={`${row.label}-${index}`}
+                        className="grid gap-1 py-3 sm:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] sm:gap-4"
+                      >
+                        <dt className="font-medium text-ink-muted">{row.label}</dt>
+                        <dd className="leading-relaxed text-ink">{row.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ) : null}
+            </div>
+
+            {detailSections.length > 0 ? (
+              <div className="mt-10 border-t border-line pt-8 sm:mt-14 sm:pt-10">
+                <h3 className="font-display max-w-3xl text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+                  {product.detailSectionsTitle ?? "Detalles antes de cotizar"}
+                </h3>
+                <div className="mt-4 divide-y divide-line border-y border-line">
+                  {detailSections.map((section, index) => (
+                    <details key={`${section.heading}-${index}`} className="group">
+                      <summary
+                        className={cx(
+                          "flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-left",
+                          "text-[15px] font-medium text-ink transition-colors hover:text-wood sm:text-base [&::-webkit-details-marker]:hidden",
+                          focusRing,
+                        )}
+                      >
+                        <span>{section.heading}</span>
+                        <AiOutlineDown
+                          aria-hidden="true"
+                          className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200 group-open:rotate-180"
+                        />
+                      </summary>
+                      <p className="max-w-[68ch] pb-4 text-[15px] leading-relaxed text-ink-muted">
+                        <InlineLinkedText text={section.body} />
+                      </p>
+                    </details>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </section>
+
+        {/* ---------------------------------------------------------------- */}
+        {/* 3. TALLER REAL EN CHILLÁN                                        */}
+        {/* ---------------------------------------------------------------- */}
+        <section
+          id="taller"
+          className="scroll-mt-24 border-y border-line bg-canvas"
+          aria-labelledby="taller-title"
+        >
+          <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+            <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-10">
+              <h2
+                id="taller-title"
+                className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl"
+              >
                 Hecho en nuestro taller en Chillán
               </h2>
+              <p className="max-w-[56ch] text-[15px] leading-relaxed text-ink-muted">
+                Trabajamos madera a pedido desde 1993. A diferencia de las imágenes referenciales de
+                la galería, estas fotos muestran el taller y trabajos reales.
+              </p>
             </div>
-            <p className="text-[15px] leading-relaxed text-ink-muted">
-              Estas fotos son de trabajos y del taller reales de Idea Madera. A diferencia de las imágenes
-              referenciales de la galería, aquí ves cómo trabajamos la madera de verdad.
-            </p>
-          </div>
 
-          <ul className={cx(photoGridClass, "mt-8")} role="list">
-            {workshopPhotos.map((photo, index) => {
-              const spansFull = hasOddPhotoCount && index === 0;
-              return (
-                <li key={photo.src} className={spansFull ? "col-span-2 lg:col-span-1" : undefined}>
-                  <figure className="overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
-                    <div className="relative aspect-[4/3] bg-canvas-deep">
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        fill
-                        loading="lazy"
-                        sizes={
-                          spansFull
-                            ? "(min-width: 1024px) 360px, (min-width: 640px) 90vw, 100vw"
-                            : workshopPhotos.length >= 4
-                              ? "(min-width: 1024px) 270px, 50vw"
-                              : "(min-width: 1024px) 360px, 50vw"
-                        }
-                        className="object-cover"
-                      />
-                    </div>
-                    <figcaption className="flex items-center gap-2 px-3 py-2.5 text-xs text-ink-muted sm:px-4">
-                      <AiOutlineSafetyCertificate aria-hidden="true" className="h-4 w-4 shrink-0 text-wood" />
-                      <span className="truncate">{photo.caption}</span>
-                    </figcaption>
-                  </figure>
-                </li>
-              );
-            })}
-          </ul>
-
-          <ul className="mt-8 grid gap-3 text-sm text-ink sm:grid-cols-2 lg:grid-cols-4" role="list">
-            <li className="flex items-start gap-3 rounded-2xl border border-line bg-white px-4 py-3">
-              <AiOutlineEnvironment aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-wood" />
-              <span className="leading-snug">Desde 1993 · Taller familiar en Chillán</span>
-            </li>
-            <li className="flex items-start gap-3 rounded-2xl border border-line bg-white px-4 py-3">
-              <AiOutlineTool aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-wood" />
-              <span className="leading-snug">Cada pieza se fabrica a medida</span>
-            </li>
-            <li className="flex items-start gap-3 rounded-2xl border border-line bg-white px-4 py-3">
-              <AiOutlineCar aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-wood" />
-              <span className="leading-snug">Retiro en taller o despacho a cargo del comprador</span>
-            </li>
-            <li className="flex items-start gap-3 rounded-2xl border border-line bg-white px-4 py-3">
-              <AiOutlineCreditCard aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-wood" />
-              <span className="leading-snug">Pagas con tarjeta o transferencia</span>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------------ */}
-      {/* ENLACES RELACIONADOS + PRODUCTOS RELACIONADOS                      */}
-      {/* ------------------------------------------------------------------ */}
-      {relatedLinks.length > 0 ? (
-        <section className="bg-white" aria-labelledby="guias-title">
-          <div className="mx-auto max-w-6xl px-4 pt-14 sm:px-6 md:pt-20 lg:px-8">
-            <p className={sectionEyebrowClass}>Sigue explorando</p>
-            <h2 id="guias-title" className={cx(h2Class, "mt-2")}>
-              Guías y servicios relacionados
-            </h2>
-            <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3" role="list">
-              {relatedLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className={cx(
-                      "group flex h-full flex-col rounded-3xl border border-line bg-white p-6 shadow-sm transition-colors hover:border-wood/40 hover:bg-canvas",
-                      focusRing,
-                    )}
+            <ul
+              className={cx(
+                "mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5",
+                hasThreePhotos ? "sm:grid-cols-3" : "lg:grid-cols-4",
+              )}
+              role="list"
+            >
+              {workshopPhotos.map((photo, index) => {
+                const isLeadOnMobile = hasThreePhotos && index === 0;
+                return (
+                  <li
+                    key={photo.src}
+                    className={isLeadOnMobile ? "col-span-2 sm:col-span-1" : undefined}
                   >
-                    <span className="text-lg font-medium text-ink group-hover:text-wood-dark">{link.title}</span>
-                    <span className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{link.description}</span>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-wood">
-                      Ver más
-                      <AiOutlineArrowRight
-                        aria-hidden="true"
-                        className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                      />
-                    </span>
-                  </Link>
-                </li>
-              ))}
+                    <figure>
+                      <div
+                        className={cx(
+                          "relative overflow-hidden rounded-lg bg-canvas-deep",
+                          isLeadOnMobile ? "aspect-[16/10] sm:aspect-[4/3]" : "aspect-[4/3]",
+                        )}
+                      >
+                        <Image
+                          src={photo.src}
+                          alt={photo.alt}
+                          fill
+                          loading="lazy"
+                          sizes={
+                            isLeadOnMobile
+                              ? "(min-width: 1024px) 360px, (min-width: 640px) 33vw, 100vw"
+                              : hasThreePhotos
+                                ? "(min-width: 1024px) 360px, (min-width: 640px) 33vw, 50vw"
+                                : "(min-width: 1024px) 270px, 50vw"
+                          }
+                          className="object-cover"
+                        />
+                      </div>
+                      <figcaption className="mt-2 text-xs leading-snug text-ink-muted">
+                        {photo.caption}
+                      </figcaption>
+                    </figure>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </section>
-      ) : null}
 
-      <div className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
-          <Related product={product} productId={productId} />
-        </div>
-      </div>
+        {/* ---------------------------------------------------------------- */}
+        {/* 4. PREGUNTAS FRECUENTES + GUÍAS Y OTRAS PIEZAS                   */}
+        {/* ---------------------------------------------------------------- */}
+        <section id="preguntas" className="scroll-mt-24 bg-white" aria-labelledby="preguntas-title">
+          <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:items-start lg:gap-14">
+              <div className="min-w-0 lg:sticky lg:top-24">
+                <h2
+                  id="preguntas-title"
+                  className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl"
+                >
+                  Preguntas frecuentes
+                </h2>
 
-      {/* ------------------------------------------------------------------ */}
-      {/* FABRICACIÓN, ENVÍOS Y PAGOS + FAQ                                  */}
-      {/* ------------------------------------------------------------------ */}
-      <section id="preguntas" className="scroll-mt-24 bg-canvas" aria-labelledby="preguntas-title">
-        <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
-          <p className={sectionEyebrowClass}>Resuelve tus dudas</p>
-          <h2 id="preguntas-title" className={cx(h2Class, "mt-2")}>
-            Fabricación, despacho y pagos
-          </h2>
+                <dl className="mt-5 space-y-4 border-t border-line pt-5 text-sm">
+                  <div>
+                    <dt className="font-medium text-ink">Fabricación</dt>
+                    <dd className="mt-0.5 leading-relaxed text-ink-muted">
+                      A medida en Chillán. {productionText}.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-medium text-ink">Retiro o despacho</dt>
+                    <dd className="mt-0.5 leading-relaxed text-ink-muted">
+                      Retiras en taller o coordinamos envío a tu comuna, con costo a cargo del
+                      comprador.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-medium text-ink">Pago</dt>
+                    <dd className="mt-0.5 leading-relaxed text-ink-muted">
+                      Tarjeta o transferencia, con el detalle al confirmar la cotización.
+                    </dd>
+                  </div>
+                </dl>
+              </div>
 
-          <div className="mt-8 grid gap-3">
-            <DetailsCard summary="Fabricación a medida" icon={<AiOutlineTool aria-hidden="true" className="h-5 w-5" />}>
-              <p>
-                Fabricamos cada pieza a medida en nuestro taller en Chillán. {productionText}. Confirmamos
-                medidas, madera y terminación contigo antes de comenzar.
-              </p>
-            </DetailsCard>
-            <DetailsCard summary="Retiro o despacho" icon={<AiOutlineCar aria-hidden="true" className="h-5 w-5" />}>
-              <p>
-                Puedes retirar en el taller o pedir despacho a tu comuna. El despacho se cotiza aparte según
-                destino y su costo es a cargo del comprador.
-              </p>
-            </DetailsCard>
-            <DetailsCard
-              summary="Formas de pago"
-              icon={<AiOutlineCreditCard aria-hidden="true" className="h-5 w-5" />}
-            >
-              <p>
-                Pagas con tarjeta o transferencia. Te enviamos el detalle por WhatsApp al confirmar la
-                cotización.
-              </p>
-            </DetailsCard>
+              {activeFaqItems.length > 0 ? (
+                <div className="min-w-0 divide-y divide-line border-y border-line">
+                  {activeFaqItems.map((faq, index) => (
+                    <details key={`${faq.question}-${index}`} className="group">
+                      <summary
+                        className={cx(
+                          "flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-left",
+                          "text-[15px] font-medium text-ink transition-colors hover:text-wood sm:text-base [&::-webkit-details-marker]:hidden",
+                          focusRing,
+                        )}
+                      >
+                        <h3 className="font-medium text-current">{faq.question}</h3>
+                        <AiOutlineDown
+                          aria-hidden="true"
+                          className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200 group-open:rotate-180"
+                        />
+                      </summary>
+                      <p className="pb-4 text-[15px] leading-relaxed text-ink-muted">
+                        <InlineLinkedText text={faq.answer} />
+                      </p>
+                    </details>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+
+            {hasRelatedBlock ? (
+              <div className="mt-12 border-t border-line pt-10 sm:mt-16 sm:pt-12">
+                <h2
+                  id="guias-title"
+                  className="font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl"
+                >
+                  Guías y otras piezas del taller
+                </h2>
+
+                <div
+                  className={cx(
+                    "mt-6 grid gap-8 lg:items-start lg:gap-14",
+                    relatedProducts.length > 0 && relatedLinks.length > 0
+                      ? "lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]"
+                      : "max-w-3xl",
+                  )}
+                >
+                  {relatedProducts.length > 0 ? (
+                    <div className="min-w-0 space-y-3">
+                      {relatedProducts.map((related) => {
+                        const relatedPath = `/products/${related.handle || related.id}`;
+                        return (
+                          <Link
+                            key={related.id}
+                            href={relatedPath}
+                            className={cx(
+                              "group flex items-center gap-4 rounded-lg border border-line bg-canvas/60 p-3 transition-colors hover:border-wood/40 hover:bg-canvas",
+                              focusRing,
+                            )}
+                          >
+                            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-md bg-canvas-deep sm:h-24 sm:w-24">
+                              {related.imageUrl ? (
+                                <ProductImage
+                                  src={related.imageUrl}
+                                  alt={productImageAlt(related)}
+                                  sizes="96px"
+                                  maxCrop={0.34}
+                                />
+                              ) : null}
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <p className="text-xs text-ink-muted">{related.category}</p>
+                              <p className="mt-0.5 font-display text-base font-medium leading-snug text-ink group-hover:text-wood">
+                                {related.name}
+                              </p>
+                              <p className="mt-1 text-xs text-ink-muted">
+                                A cotizar, fabricación a medida
+                              </p>
+                            </div>
+                          </Link>
+                        );
+                      })}
+
+                      <Link
+                        href={categoryServiceHref}
+                        className={cx(
+                          "inline-flex min-h-11 items-center text-sm font-medium text-ink underline decoration-wood/40 underline-offset-4 hover:text-wood hover:decoration-wood",
+                          focusRing,
+                        )}
+                      >
+                        Ver servicio de {product.category.toLowerCase()} a medida
+                      </Link>
+                    </div>
+                  ) : null}
+
+                  {relatedLinks.length > 0 ? (
+                    <ul
+                      className="min-w-0 divide-y divide-line border-y border-line"
+                      role="list"
+                    >
+                      {relatedLinks.map((link) => (
+                        <li key={link.href}>
+                          <Link
+                            href={link.href}
+                            className={cx(
+                              "group block min-h-11 py-3.5 transition-colors",
+                              focusRing,
+                            )}
+                          >
+                            <span className="block text-[15px] font-medium text-ink group-hover:text-wood">
+                              {link.title}
+                            </span>
+                            <span className="mt-0.5 block text-sm leading-relaxed text-ink-muted">
+                              {link.description}
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              </div>
+            ) : null}
           </div>
+        </section>
 
-          {activeFaqItems.length > 0 ? (
-            <div className="mt-12">
-              <h3 className="text-lg font-medium text-ink md:text-xl">Preguntas frecuentes</h3>
-              <div className="mt-5 grid gap-3">
-                {activeFaqItems.map((faq, index) => (
-                  <DetailsCard key={faq.question + "-" + String(index)} summary={faq.question}>
-                    <p>
-                      <InlineText text={faq.answer} />
-                    </p>
-                  </DetailsCard>
-                ))}
+        {/* ---------------------------------------------------------------- */}
+        {/* 5. CÓMO COTIZAR Y CIERRE                                         */}
+        {/* ---------------------------------------------------------------- */}
+        <section
+          id="como-cotizar"
+          className="scroll-mt-24 border-t border-line bg-canvas"
+          aria-labelledby="como-cotizar-title"
+        >
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(300px,0.75fr)] lg:items-center lg:gap-14">
+              <div className="min-w-0">
+                <h2
+                  id="como-cotizar-title"
+                  className="font-display text-balance text-2xl font-semibold tracking-tight text-ink sm:text-3xl"
+                >
+                  Cotiza tus medidas por WhatsApp
+                </h2>
+                <p className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-ink-muted sm:text-base">
+                  Envíanos tus medidas y una foto del espacio. Revisamos tu proyecto y confirmamos
+                  madera, terminación, plazo y despacho a tu comuna antes de fabricar.
+                </p>
+
+                <p className="mt-5 text-sm font-medium text-ink">
+                  Qué conviene incluir en tu mensaje
+                </p>
+                <ul
+                  className="mt-2.5 grid list-disc gap-x-8 gap-y-1.5 pl-4 text-sm leading-relaxed text-ink/85 marker:text-wood/60 sm:grid-cols-2"
+                  role="list"
+                >
+                  {quoteChecklist.map((item, index) => (
+                    <li key={`check-${index}`}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="min-w-0">
+                <div id="product-closing-cta">
+                  <WhatsAppInlineCTA
+                    productTitle={product.name}
+                    productId={productId}
+                    placement="banner"
+                    label="Cotizar por WhatsApp"
+                    fullWidth
+                    prefilledMessage={whatsappMessage}
+                  />
+                </div>
+                <p className="mt-3 text-xs leading-relaxed text-ink-muted">
+                  El mensaje se abre con este producto cargado. Atendemos desde Chillán para todo
+                  Chile.
+                </p>
               </div>
             </div>
-          ) : null}
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------------ */}
-      {/* CIERRE OSCURO CON CTA                                              */}
-      {/* ------------------------------------------------------------------ */}
-      <section className="bg-white px-4 py-14 sm:px-6 md:py-20 lg:px-8" aria-labelledby="cierre-title">
-        <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl bg-ink p-6 text-white sm:p-8 md:p-12">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-center">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-wood-light">{EYEBROW}</p>
-              <h2 id="cierre-title" className="mt-2 text-balance text-2xl font-semibold tracking-tight md:text-4xl">
-                ¿Lo fabricamos a tu medida?
-              </h2>
-              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/75">
-                Escríbenos por WhatsApp con tus medidas y comuna. Revisamos tu proyecto y te enviamos una
-                cotización clara, con retiro en taller o despacho cotizado.
-              </p>
-            </div>
-            <div className="flex flex-col gap-3">
-              <div id="product-closing-cta" className="grid">
-                <InlineCta
-                    productName={product.name}
-                  message={whatsappMessage}
-                  productId={productId}
-                  label="Cotizar por WhatsApp"
-                  className="w-full justify-center"
-                />
-              </div>
-              <a href="#como-cotizar" className={secondaryDarkButtonClass}>
-                Ver qué datos enviar
-                <AiOutlineArrowRight aria-hidden="true" className="h-4 w-4" />
-              </a>
-            </div>
           </div>
-        </div>
-      </section>
-
-      {/* Sticky mobile: aparece fuera del hero y del cierre */}
+        </section>
       </main>
-      <StickyWhatsApp
-        message={whatsappMessage}
+
+      {/* Sticky mobile/desktop: oculto mientras el CTA del hero o del cierre estén en pantalla */}
+      <WhatsAppButton
+        productTitle={product.name}
         productId={productId}
-        productName={product.name}
+        priceLabel="Fabricación a medida en Chillán"
         imageUrl={primaryImage}
+        prefilledMessage={whatsappMessage}
+        watchSelector="#product-hero-cta, #product-closing-cta"
       />
     </>
   );
