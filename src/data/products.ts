@@ -58,6 +58,11 @@ export interface ProductSpecRow {
   value: string;
 }
 
+export interface ProductDetailSection {
+  heading: string;
+  body: string;
+}
+
 export interface ProductBreadcrumbItem {
   name: string;
   path: string;
@@ -96,10 +101,16 @@ export interface Product {
   imageAlts?: Record<string, string>;
   /** Filas personalizadas para la ficha técnica (reemplazan las genéricas si existen). */
   specRows?: ProductSpecRow[];
+  /** Encabezado H2 para los bloques semánticos adicionales (medidas, madera, instalación, cuidados, despacho). */
+  detailSectionsTitle?: string;
+  /** Bloques semánticos H3 adicionales dentro de la ficha. */
+  detailSections?: ProductDetailSection[];
   /** Preguntas frecuentes propias de la ficha. */
   faqs?: ProductFaq[];
   /** Enlaces relacionados (páginas de servicio y guías) visibles en la ficha. */
   relatedLinks?: ProductRelatedLink[];
+  /** IDs explícitos de fichas relacionadas para cruces entre categorías. */
+  relatedProductIds?: string[];
   /** Campos guiados para el mensaje prellenado de WhatsApp en productos a cotizar. */
   whatsappFields?: string[];
   /** Ruta de migas de pan padre (entre Inicio y la ficha) para productos ligados a landings. */
@@ -1118,15 +1129,15 @@ export const products: Product[] = [
     id: "peldanos-de-madera-a-medida",
     updatedAt: "2026-12-27",
     name: "Peldaños de madera a medida",
-    h1: "Peldaños de madera maciza para escalera interior",
+    h1: "Peldaños de madera a medida para escalera interior",
     quoteOnly: true,
     excludeFromFeed: true,
     category: "Peldaños",
     imageUrl: "/images/peldanos-lenga-cuadrada.webp",
     shortPitch:
-      "Huellas de madera maciza cortadas a medida en Chillán, en lenga austral o pino premium secos en cámara, para escaleras de concreto, hierro o interior. Contrahuella opcional.",
+      "Peldaños de madera a medida fabricados en Chillán en lenga austral o pino premium secos en cámara, para escaleras de concreto, hierro o interior. Contrahuella opcional.",
     description:
-      "Fabricamos la huella de madera maciza —también buscada como escalón o tablón para escalera— a la medida exacta de tu proyecto: largo (ancho de la escalera), fondo de la pisada y espesor. Trabajamos lenga austral y pino premium secos en cámara; la especie y la terminación (natural, oscura, según referencia o sin terminación) se confirman al cotizar según el tránsito de tu escalera. Sirven para escaleras interiores nuevas o en remodelación, para revestir [escaleras de concreto](/peldanos-escalera-concreto) o para instalar sobre estructura metálica como [peldaños flotantes](/peldanos-flotantes). Si necesitas la contrahuella, se fabrica solo si la pides al cotizar indicando altura y espesor. No vendemos la escalera armada, las zancas, la estructura metálica ni el pasamanos o barandas, y el montaje no se asume incluido salvo confirmación expresa. Fabricamos en nuestro taller de Chillán con retiro en taller o despacho a todo Chile cotizado por comuna a cargo del comprador. Para revisar el alcance del servicio visita [peldaños a medida](/peldanos-a-medida) o [escaleras de madera](/escaleras-de-madera), y antes de medir revisa nuestras guías de [medidas de huella y contrahuella](/guias/medidas-peldanos-escalera) y [cómo elegir madera para peldaños](/guias/elegir-madera-peldanos).",
+      "Fabricamos peldaños de madera a medida —la huella o pisada horizontal de madera maciza, también buscada como escalón o tablón para escalera— cortados al largo (ancho de la escalera), fondo y espesor exactos de tu proyecto. Trabajamos lenga austral y pino premium secos en cámara; la especie y la terminación (natural, oscura, según referencia o sin terminación) se confirman al cotizar según el tránsito de tu escalera. Sirven para escaleras interiores nuevas o en remodelación, para revestir [escaleras de concreto](/peldanos-escalera-concreto) o para instalar sobre estructura metálica como [peldaños flotantes](/peldanos-flotantes). Si necesitas la contrahuella, se fabrica solo si la pides al cotizar indicando altura y espesor. No vendemos la escalera armada, las zancas, la estructura metálica ni el pasamanos o barandas, y el montaje no se asume incluido salvo confirmación expresa. Si en el mismo proyecto también necesitas una cubierta en lenga o pino, revisa nuestro [mesón de madera para quincho](/products/meson-de-madera-para-quincho). Fabricamos en nuestro taller de Chillán con retiro en taller o despacho a regiones de todo Chile cotizado por comuna a cargo del comprador. Para revisar el alcance del servicio visita [peldaños a medida](/peldanos-a-medida) o [escaleras de madera](/escaleras-de-madera), y antes de medir revisa nuestras guías de [medidas de huella y contrahuella](/guias/medidas-peldanos-escalera) y [cómo elegir madera para peldaños](/guias/elegir-madera-peldanos).",
     features: [
       "Huella de madera maciza cortada a medida (largo, fondo y espesor)",
       "Lenga austral o pino premium secos en cámara (confirmados al cotizar)",
@@ -1138,7 +1149,7 @@ export const products: Product[] = [
     productionNote: "Plazo según cantidad y terminación, confirmado al cotizar",
     stockNote: "Fabricación a medida en Chillán · Cotización por WhatsApp según medidas y cantidad.",
     priceDetail:
-      "Valor según largo, fondo, espesor, madera y cantidad de huellas. Contrahuella disponible como opción al cotizar.",
+      "Cotiza peldaños de madera a medida según largo, fondo, espesor, madera y cantidad de huellas. Contrahuella disponible como opción al cotizar.",
     galleryNotice:
       "Imágenes referenciales de diseño y aplicación (no corresponden a trabajos entregados). Fabricamos solo las huellas de madera a medida; la escalera armada, las zancas, el pasamanos, la contrahuella y la instalación no están incluidos salvo confirmación al cotizar.",
     imageAlts: {
@@ -1161,32 +1172,41 @@ export const products: Product[] = [
       { label: "Contrahuella", value: "Opcional: se fabrica solo si la solicitas al cotizar" },
       { label: "Usos compatibles", value: "Escalera interior nueva o remodelación, concreto u hormigón, o estructura de hierro" },
       { label: "No incluye", value: "Escalera armada, zancas, estructura metálica, pasamanos, barandas ni montaje" },
-      { label: "Origen y despacho", value: "Fabricación en Chillán · Retiro en taller o envío cotizado por comuna (paga el comprador)" },
+      { label: "Origen y despacho", value: "Fabricación en Chillán · Retiro en taller o envío a regiones cotizado por comuna (paga el comprador)" },
+    ],
+    detailSectionsTitle: "Medidas, tipos de madera, instalación, cuidados y despacho de peldaños",
+    detailSections: [
+      {
+        heading: "Medidas de huella, contrahuella y espesor",
+        body: "No trabajamos medidas fijas de stock: cortamos cada huella según el largo (ancho de la escalera), fondo de la pisada y espesor de tu proyecto. Si revistes hormigón o una escalera existente, mide más de un peldaño por si varían en obra y anota cada medida si cambia el primer o el último tramo. La contrahuella se fabrica solo si la pides al cotizar. Revisa cómo tomar bien las cotas en la guía de [medidas de huella y contrahuella](/guias/medidas-peldanos-escalera).",
+      },
+      {
+        heading: "Tipos de madera: lenga austral o pino premium",
+        body: "Para peldaños trabajamos lenga austral y pino premium, ambos seleccionados y secos en cámara para una mayor estabilidad dimensional. La especie y la terminación (natural, oscura, según referencia o sin terminación) se confirman al cotizar según el tránsito de la escalera. Compara criterios en [cómo elegir madera para peldaños](/guias/elegir-madera-peldanos). Si tu obra también contempla cubiertas en estas maderas, revisa nuestro [mesón de madera para quincho](/products/meson-de-madera-para-quincho).",
+      },
+      {
+        heading: "Instalación y alcance del encargo",
+        body: "El encargo corresponde a las huellas de madera maciza (y la contrahuella solo si la solicitas). No vendemos la escalera armada, las zancas, la estructura metálica ni pasamanos o barandas, y la instalación en obra no se asume incluida salvo confirmación expresa al cotizar. El espesor de la tabla conviene definirlo con quien instalará sobre tu losa de concreto o estructura de hierro.",
+      },
+      {
+        heading: "Cuidados y mantención de los peldaños",
+        body: "Para la limpieza habitual usa un paño seco o levemente húmedo sin empapar la madera y seca de inmediato; evita esponjas abrasivas y productos con amoníaco. Con el uso diario y el tránsito, el barniz puede desgastarse en las zonas de mayor roce: revisa periódicamente la capa protectora para renovarla cuando sea necesario. Más pautas en la [guía de cuidado de muebles de madera](/guias/cuidado-muebles-madera).",
+      },
+      {
+        heading: "Despacho a regiones desde Chillán",
+        body: "Fabricamos en nuestro taller familiar en Chillán (Ñuble) y coordinamos envíos a regiones de todo Chile. El despacho se cotiza aparte según tu comuna y lo paga el comprador; también puedes retirar directamente en taller una vez terminada la fabricación.",
+      },
     ],
     breadcrumbTrail: [{ name: "Peldaños a medida", path: "/peldanos-a-medida" }],
     whatsappFields: [
-      "Quiero cotizar huellas de madera a medida (indicaré cantidad, largo, fondo, espesor, si necesito contrahuellas, tipo de escalera, comuna de despacho y foto o plano).",
+      "Quiero cotizar peldaños de madera a medida (indicaré cantidad, largo, fondo, espesor, si necesito contrahuellas, tipo de escalera, comuna de despacho y foto o plano).",
     ],
+    relatedProductIds: ["meson-de-madera-para-quincho"],
     relatedLinks: [
       {
         href: "/peldanos-a-medida",
         title: "Servicio de peldaños a medida",
         description: "Detalle completo del servicio de fabricación de huellas para escaleras en todo Chile.",
-      },
-      {
-        href: "/peldanos-escalera-concreto",
-        title: "Peldaños para escalera de concreto",
-        description: "Cómo pedir huellas de madera para revestir una escalera de hormigón existente.",
-      },
-      {
-        href: "/peldanos-flotantes",
-        title: "Peldaños flotantes de madera",
-        description: "Huellas gruesas para estructura metálica abierta (la estructura no está incluida).",
-      },
-      {
-        href: "/escaleras-de-madera",
-        title: "Escaleras de madera: alcance",
-        description: "Qué piezas de una escalera fabricamos y qué queda fuera del pedido.",
       },
       {
         href: "/guias/medidas-peldanos-escalera",
@@ -1198,6 +1218,21 @@ export const products: Product[] = [
         title: "Cómo elegir madera para peldaños",
         description: "Diferencias entre lenga austral y pino premium según tránsito y terminación.",
       },
+      {
+        href: "/products/meson-de-madera-para-quincho",
+        title: "Mesón de madera para quincho",
+        description: "Cubierta maciza a medida en lenga austral o pino premium desde el mismo taller.",
+      },
+      {
+        href: "/peldanos-escalera-concreto",
+        title: "Peldaños para escalera de concreto",
+        description: "Cómo pedir huellas de madera para revestir una escalera de hormigón existente.",
+      },
+      {
+        href: "/peldanos-flotantes",
+        title: "Peldaños flotantes de madera",
+        description: "Huellas a medida para estructura metálica abierta (la estructura no está incluida).",
+      },
     ],
     faqs: [
       {
@@ -1208,12 +1243,12 @@ export const products: Product[] = [
       {
         question: "¿Venden la escalera armada, las zancas o el pasamanos?",
         answer:
-          "No. En Idea Madera fabricamos las huellas de madera maciza a medida. No vendemos la escalera armada, las zancas, la estructura metálica ni el pasamanos o barandas. El montaje en obra tampoco se asume incluido salvo confirmación expresa al cotizar.",
+          "No. En Idea Madera fabricamos los peldaños de madera a medida (huellas de madera maciza). No vendemos la escalera armada, las zancas, la estructura metálica ni el pasamanos o barandas. El montaje en obra tampoco se asume incluido salvo confirmación expresa al cotizar.",
       },
       {
-        question: "¿Sirven para escalera de concreto o de hierro?",
+        question: "¿Qué maderas trabajan y sirven para escalera de concreto o de hierro?",
         answer:
-          "Sí. Cortamos las huellas a la medida de tu escalera de hormigón o de tu estructura metálica de hierro. Si es concreto, mide más de un peldaño por si varían en obra. Revisa también [peldaños para escalera de concreto](/peldanos-escalera-concreto) y [peldaños flotantes](/peldanos-flotantes).",
+          "Trabajamos lenga austral y pino premium secos en cámara, y cortamos las huellas a la medida de tu escalera de hormigón o de tu estructura metálica de hierro. Si es concreto, mide más de un peldaño por si varían en obra. Revisa también [peldaños para escalera de concreto](/peldanos-escalera-concreto) y [peldaños flotantes](/peldanos-flotantes).",
       },
       {
         question: "¿Qué datos necesito enviar para cotizar?",
@@ -1221,14 +1256,14 @@ export const products: Product[] = [
           "Envía por WhatsApp la cantidad de huellas, el largo (ancho de la escalera), el fondo de la pisada, el espesor que necesitas, si requiere contrahuellas, tu comuna de despacho y una foto o plano. Si necesitas ayuda para medir, revisa la [guía de medidas de peldaños](/guias/medidas-peldanos-escalera).",
       },
       {
-        question: "¿Cómo funciona el despacho fuera de Chillán?",
+        question: "¿Cómo funciona el despacho a regiones fuera de Chillán?",
         answer:
-          "Fabricamos en nuestro taller en Chillán (Ñuble) y despachamos a todo Chile. El despacho se cotiza aparte según tu comuna y corre por cuenta del comprador; también puedes retirar directamente en taller.",
+          "Fabricamos en nuestro taller en Chillán (Ñuble) y despachamos a regiones de todo Chile. El despacho se cotiza aparte según tu comuna y lo paga el comprador; también puedes retirar directamente en taller.",
       },
     ],
-    seoTitle: "Peldaño de Madera Maciza para Escalera",
+    seoTitle: "Peldaños de Madera a Medida: Lenga o Pino",
     seoDescription:
-      "Huellas y peldaños de madera maciza cortados a medida en Chillán para escalera de concreto, hierro o interior. Contrahuella opcional. Cotiza por WhatsApp.",
+      "Peldaños de madera a medida en lenga austral o pino premium, secos en cámara. Huellas para escalera de concreto o hierro. Cotiza por WhatsApp.",
   },
   {
     id: "puerta-interior-de-madera",
@@ -1240,9 +1275,9 @@ export const products: Product[] = [
     category: "Puertas",
     imageUrl: "/images/puerta-interior-cuadrada.webp",
     shortPitch:
-      "Hoja de puerta interior fabricada a medida en madera nativa seca en cámara, para dormitorio, pieza, baño o cocina. Diseño moderno de tablas horizontales, liso o con paneles según tu referencia.",
+      "Puerta interior de madera nativa seca en cámara, fabricada a medida en Chillán para dormitorio, pieza, baño o cocina. Diseño moderno de tablas horizontales, liso o con paneles según tu referencia.",
     description:
-      "Hoja de puerta interior de madera maciza fabricada a medida en nuestro taller de Chillán para dormitorio, pieza, baño, cocina u oficina (uso bajo techo). Trabajamos madera nativa seca en cámara (maderas nobles del sur de Chile); la especie y el acabado se confirman al cotizar según el ambiente, indicando especialmente si es baño o cocina por la mayor presencia de vapor y humedad. El diseño puede ser hoja lisa, de líneas modernas con tablas horizontales o con paneles, en hoja simple o doble según tu referencia visual (incluso con detalles acotados como ranuras finas de vidrio o montante superior si tu proyecto lo incluye, siempre confirmando el vidrio aparte). Si buscas una puerta protagonizada por paños de vidrio para dejar pasar luz, revisa nuestra ficha de [puerta de madera con vidrio](/products/puerta-de-madera-con-vidrio). No trabajamos medidas fijas de stock: cortamos la hoja a las medidas reales de tu vano (como referencia general en Chile se ven seguido hojas de 70×200, 75×200, 80×200 y 90×200 cm, pero tu vano manda). La cotización parte por la hoja: marco, herrajes (bisagras, manillas, tiradores o cerraduras), vidrio, montantes e instalación no se asumen incluidos y se confirman aparte si los necesitas. Esta ficha es solo para interior; para entrada principal revisa [puertas de entrada y exteriores](/puertas-exteriores). Retiro en taller en Chillán o despacho a todo Chile cotizado por comuna a cargo del comprador. Consulta el detalle del servicio en [puertas interiores](/puertas-interiores), la fábrica general en [puertas a medida](/puertas-a-medida) y cómo tomar las medidas del vano en la [guía de medidas y madera para puertas](/guias/medidas-y-madera-puertas).",
+      "Hoja de puerta interior de madera nativa seca en cámara fabricada a medida en nuestro taller de Chillán para dormitorio, pieza, baño, cocina u oficina (uso bajo techo). En puertas publicamos madera nativa seca en cámara (maderas nobles del sur de Chile), sin listado fijo de especies; la especie y el acabado se confirman al cotizar según el ambiente, indicando especialmente si es baño o cocina por la mayor presencia de vapor y humedad. El diseño puede ser hoja lisa, de líneas modernas con tablas horizontales o con paneles, en hoja simple o doble según tu referencia visual (incluso con detalles acotados como ranuras finas de vidrio o montante superior si tu proyecto lo incluye, siempre confirmando el vidrio aparte). Si buscas una puerta protagonizada por paños de vidrio para dejar pasar luz, revisa nuestra ficha de [puerta de madera con vidrio](/products/puerta-de-madera-con-vidrio). No trabajamos medidas fijas de stock: cortamos la hoja a las medidas reales de tu vano (como referencia general en Chile se ven seguido hojas de 70×200, 75×200, 80×200 y 90×200 cm, pero tu vano manda). La cotización parte por la hoja: marco, herrajes (bisagras, manillas, tiradores o cerraduras), vidrio, montantes e instalación no se asumen incluidos y se confirman aparte si los necesitas. Esta ficha es solo para interior; para entrada principal revisa [puertas de entrada y exteriores](/puertas-exteriores). Retiro en taller en Chillán o despacho a regiones de todo Chile cotizado por comuna a cargo del comprador. Consulta el detalle del servicio en [puertas interiores](/puertas-interiores), la fábrica general en [puertas a medida](/puertas-a-medida) y cómo tomar las medidas del vano en la [guía de medidas y madera para puertas](/guias/medidas-y-madera-puertas).",
     features: [
       "Hoja de puerta interior a medida (simple o doble) para dormitorio, baño, pieza o cocina",
       "Madera nativa seca en cámara (especie y acabado confirmados al cotizar)",
@@ -1254,7 +1289,7 @@ export const products: Product[] = [
     productionNote: "Plazo según diseño y cantidad, confirmado al cotizar",
     stockNote: "Fabricación a medida en Chillán · Cotización por WhatsApp según medidas del vano.",
     priceDetail:
-      "Valor por hoja según alto, ancho, espesor, diseño y ambiente. Marco, herrajes, vidrio e instalación se confirman aparte si los necesitas.",
+      "Cotiza tu puerta interior de madera por hoja según alto, ancho, espesor, diseño y ambiente. Marco, herrajes, vidrio e instalación se confirman aparte.",
     galleryNotice:
       "Imágenes referenciales de diseño moderno (no corresponden a trabajos entregados), incluyendo ejemplos de hoja simple de tablas horizontales, baño con ranuras finas de vidrio y puerta doble con montante superior. La cotización parte por la hoja a medida; el marco, las bisagras, las manillas o tiradores, el vidrio, los montantes y la instalación no se asumen incluidos salvo confirmación al cotizar.",
     imageAlts: {
@@ -1277,7 +1312,30 @@ export const products: Product[] = [
       { label: "Diseño", value: "Tablas horizontales, hoja lisa o con paneles según foto o croquis de referencia" },
       { label: "Acabado", value: "Confirmado al cotizar según humedad y uso de la pieza" },
       { label: "No se asume incluido", value: "Marco, herrajes (bisagras, cerradura, manilla o tirador), vidrio, montante ni instalación" },
-      { label: "Origen y despacho", value: "Fabricación en Chillán · Retiro en taller o envío cotizado por comuna (paga el comprador)" },
+      { label: "Origen y despacho", value: "Fabricación en Chillán · Retiro en taller o envío a regiones cotizado por comuna (paga el comprador)" },
+    ],
+    detailSectionsTitle: "Medidas, madera, instalación, cuidados y despacho de puertas interiores",
+    detailSections: [
+      {
+        heading: "Medidas del vano y referencias habituales en Chile",
+        body: "No vendemos modelos fijos de stock: cortamos cada hoja a la medida exacta de tu vano. Como referencia general en Chile se ven seguido hojas de 70, 75, 80 y 90 × 200 cm (y de 60 cm en pasos angostos), pero tu vano manda. Mide el ancho arriba, al medio y abajo —quedándote con la medida menor— y el alto a ambos lados, más el espesor. Consulta el paso a paso en la [guía de medidas y madera para puertas](/guias/medidas-y-madera-puertas).",
+      },
+      {
+        heading: "Madera nativa seca en cámara para puertas interiores",
+        body: "Para puertas trabajamos madera nativa seca en cámara (maderas nobles del sur de Chile), sin publicar un listado fijo de especies. El secado en cámara ayuda a reducir el movimiento natural de la madera frente a cambios de humedad. La especie y la terminación se confirman al cotizar según si la hoja va en dormitorio, oficina, baño o cocina. Más contexto en [puertas de madera nativa](/puertas-madera-nativa).",
+      },
+      {
+        heading: "Instalación, marco, herrajes y variantes con vidrio",
+        body: "La cotización parte por la hoja de madera a medida. Marco, bisagras, manillas, tiradores, cerraduras, montante superior, detalles de vidrio e instalación no se asumen incluidos y se confirman aparte si los solicitas. Si tu proyecto busca una puerta protagonizada por paños vidriados para dar paso a la luz, revisa nuestra ficha de [puerta de madera con vidrio](/products/puerta-de-madera-con-vidrio).",
+      },
+      {
+        heading: "Cuidados y mantención en dormitorio y baño",
+        body: "Limpia la hoja con un paño seco o levemente húmedo sin empapar la superficie y seca de inmediato; evita productos abrasivos o con amoníaco que dañan el acabado. En baños y cocinas hay más vapor que en un dormitorio: indica ese uso al cotizar para definir la terminación adecuada y ventila el ambiente para prolongar la protección del acabado.",
+      },
+      {
+        heading: "Despacho a regiones desde Chillán",
+        body: "Fabricamos en nuestro taller familiar en Chillán (Ñuble) con opción de retiro en taller o despacho a regiones de todo Chile. El despacho se cotiza aparte según tu comuna y lo paga el comprador.",
+      },
     ],
     breadcrumbTrail: [
       { name: "Puertas a medida", path: "/puertas-a-medida" },
@@ -1286,6 +1344,7 @@ export const products: Product[] = [
     whatsappFields: [
       "Quiero cotizar una puerta interior de madera a medida (indicaré alto, ancho y espesor del vano o de la hoja, si es para dormitorio, baño o cocina, hoja simple o doble, si necesito marco aparte, comuna de despacho y foto de referencia).",
     ],
+    relatedProductIds: ["puerta-de-madera-con-vidrio"],
     relatedLinks: [
       {
         href: "/puertas-interiores",
@@ -1293,9 +1352,9 @@ export const products: Product[] = [
         description: "Detalle de fabricación de puertas interiores a medida para hogar y oficina.",
       },
       {
-        href: "/puertas-a-medida",
-        title: "Fábrica de puertas a medida",
-        description: "Todas las líneas de puertas fabricadas en nuestro taller de Chillán.",
+        href: "/guias/medidas-y-madera-puertas",
+        title: "Guía de medidas y madera para puertas",
+        description: "Cómo medir vano y hoja, referencias 70/80/90×200 cm y criterios de madera.",
       },
       {
         href: "/products/puerta-de-madera-con-vidrio",
@@ -1303,19 +1362,14 @@ export const products: Product[] = [
         description: "Si buscas una hoja con paños de vidrio para dejar pasar luz natural.",
       },
       {
-        href: "/guias/medidas-y-madera-puertas",
-        title: "Guía de medidas y madera para puertas",
-        description: "Cómo medir vano y hoja, referencias 70/80/90×200 cm y criterios de madera.",
+        href: "/puertas-a-medida",
+        title: "Fábrica de puertas a medida",
+        description: "Todas las líneas de puertas fabricadas en nuestro taller de Chillán.",
       },
       {
         href: "/puertas-madera-nativa",
         title: "Puertas de madera nativa",
         description: "Qué significa trabajar madera nativa seca en cámara en el taller.",
-      },
-      {
-        href: "/puertas-exteriores",
-        title: "Puertas de entrada y exteriores",
-        description: "Para accesos principales expuestos al exterior (cambia madera y acabado).",
       },
     ],
     faqs: [
@@ -1330,9 +1384,9 @@ export const products: Product[] = [
           "Esas son medidas habituales en Chile como referencia general, pero no vendemos modelos fijos de stock. Fabricamos la hoja a la medida exacta de tu vano: mide el ancho arriba, al medio y abajo (quédate con el menor) y el alto a ambos lados. Revisa la [guía de medidas y madera para puertas](/guias/medidas-y-madera-puertas).",
       },
       {
-        question: "¿Sirve igual para un dormitorio y para un baño?",
+        question: "¿Qué madera usan y sirve igual para dormitorio y para baño?",
         answer:
-          "Ambos son usos interiores bajo techo, pero el baño y la cocina tienen más vapor y humedad que un dormitorio. Indícanos en qué pieza irá la puerta para proponer la madera y terminación adecuadas al cotizar.",
+          "Para puertas trabajamos madera nativa seca en cámara (sin listado fijo de especies; la especie se confirma al cotizar). Dormitorio y baño son usos interiores bajo techo, pero baño y cocina tienen más vapor y humedad, por eso debes indicar en qué pieza irá la puerta para definir la madera y terminación adecuadas.",
       },
       {
         question: "¿Qué diferencia tiene esta ficha con la puerta de madera con vidrio?",
@@ -1342,12 +1396,12 @@ export const products: Product[] = [
       {
         question: "¿Cómo se coordina el despacho a otras regiones?",
         answer:
-          "Fabricamos en Chillán (Ñuble) y despachamos a todo Chile. El despacho se cotiza según tu comuna y corre por cuenta del comprador, o puedes retirar directo en taller.",
+          "Fabricamos en Chillán (Ñuble) y despachamos a regiones de todo Chile. El despacho se cotiza aparte según tu comuna y lo paga el comprador, o puedes retirar directo en taller.",
       },
     ],
     seoTitle: "Puerta Interior de Madera: Dormitorio y Baño",
     seoDescription:
-      "Hoja de puerta interior en madera nativa seca en cámara para dormitorio o baño. A medida de tu vano, lisa o de tablas horizontales. Cotiza por WhatsApp.",
+      "Puerta interior de madera nativa seca en cámara a medida para dormitorio o baño. Hoja lisa o de tablas horizontales según tu vano. Cotiza por WhatsApp.",
   },
   {
     id: "puerta-de-madera-con-vidrio",
@@ -1359,9 +1413,9 @@ export const products: Product[] = [
     category: "Puertas",
     imageUrl: "/images/puerta-vidrio-esmerilado-bano.webp",
     shortPitch:
-      "Hoja de madera nativa seca en cámara fabricada a medida con paños de vidrio según tu referencia (franjas horizontales, vidrio arriba o repartido), para interior o entrada. Vidrio y marco se confirman aparte.",
+      "Puerta de madera con vidrio fabricada a medida en madera nativa seca en cámara, para interior o entrada según tu referencia (franjas horizontales, vidrio arriba o repartido). Vidrio y marco se confirman aparte.",
     description:
-      "Hoja de madera nativa seca en cámara fabricada a medida en nuestro taller de Chillán para diseños con vidrio: franjas horizontales modernas, un paño amplio, vidrio solo en la parte superior o paños repartidos, en hoja simple o doble según la foto o croquis que nos envíes. Esta ficha parte por la hoja abatible (con bisagras) para interior —como comedor, cocina, pasillo, escritorio o baño— y también para entrada principal si indicas uso exterior al cotizar (cambia la madera y el acabado; no prometemos resistencia a la intemperie sin revisar el vano). Si tu proyecto requiere una hoja corredera con vidrio (como las dos referencias correderas con panel lateral fijo que incluimos en la galería), también fabricamos la hoja corredera a medida, pero se cotiza aparte porque el sistema de apertura cambia; revisa [puertas correderas](/puertas-correderas) (el riel y el panel fijo no se asumen incluidos). No publicamos un catálogo de modelos ni un tipo, marca o espesor fijo de cristal (no vendemos termopanel ni templado como producto de stock): el vidrio —sea transparente o esmerilado según tu proyecto— no se asume incluido y se confirma al cotizar si entra en la propuesta o si lo coloca tu vidriero. Cortamos la hoja a la medida exacta de tu vano (las hojas de 70×200, 80×200 o 90×200 cm son solo una referencia habitual en Chile, no medidas de stock). Marco, herrajes e instalación tampoco se asumen incluidos y se consultan aparte. Si buscas una hoja interior de madera sin protagonismo de vidrio para dormitorio o baño revisa la [puerta interior de madera](/products/puerta-interior-de-madera). Retiro en taller en Chillán o despacho a todo Chile cotizado por comuna a cargo del comprador. Más detalle en el servicio de [puertas de madera con vidrio](/puertas-de-madera-con-vidrio), en [puertas a medida](/puertas-a-medida) y en la [guía de medidas y madera para puertas](/guias/medidas-y-madera-puertas).",
+      "Fabricamos tu puerta de madera con vidrio a medida en madera nativa seca en cámara en nuestro taller de Chillán para diseños con franjas horizontales modernas, un paño amplio, vidrio solo en la parte superior o paños repartidos, en hoja simple o doble según la foto o croquis que nos envíes. Esta ficha parte por la hoja abatible (con bisagras) para interior —como comedor, cocina, pasillo, escritorio o baño— y también para entrada principal si indicas uso exterior al cotizar (cambia la madera y el acabado; no prometemos resistencia a la intemperie sin revisar el vano). Si tu proyecto requiere una hoja corredera con vidrio (como las dos referencias correderas con panel lateral fijo que incluimos en la galería), también fabricamos la hoja corredera a medida, pero se cotiza aparte porque el sistema de apertura cambia; revisa [puertas correderas](/puertas-correderas) (el riel y el panel fijo no se asumen incluidos). No publicamos un catálogo de modelos ni un tipo, marca o espesor fijo de cristal (no vendemos termopanel ni templado como producto de stock): el vidrio —sea transparente o esmerilado según tu proyecto— no se asume incluido y se confirma al cotizar si entra en la propuesta o si lo coloca tu vidriero. Cortamos la hoja a la medida exacta de tu vano (las hojas de 70×200, 80×200 o 90×200 cm son solo una referencia habitual en Chile, no medidas de stock). Marco, herrajes e instalación tampoco se asumen incluidos y se consultan aparte. Si buscas una hoja interior de madera sin protagonismo de vidrio para dormitorio o baño revisa la [puerta interior de madera](/products/puerta-interior-de-madera). Retiro en taller en Chillán o despacho a regiones de todo Chile cotizado por comuna a cargo del comprador. Más detalle en el servicio de [puertas de madera con vidrio](/puertas-de-madera-con-vidrio), en [puertas a medida](/puertas-a-medida) y en la [guía de medidas y madera para puertas](/guias/medidas-y-madera-puertas).",
     features: [
       "Hoja de madera nativa seca en cámara con paños para vidrio a medida",
       "Repartición según tu referencia: franjas horizontales, paño superior o repartido (simple o doble)",
@@ -1373,7 +1427,7 @@ export const products: Product[] = [
     productionNote: "Plazo según repartición y cantidad, confirmado al cotizar",
     stockNote: "Fabricación a medida en Chillán · Cotización por WhatsApp con vano y foto de repartición.",
     priceDetail:
-      "Valor por hoja de madera según vano, tipo de apertura, repartición de paños y uso (interior o entrada). Vidrio, marco, herrajes e instalación se confirman aparte.",
+      "Cotiza tu puerta de madera con vidrio según vano, apertura, repartición de paños y uso (interior o entrada). Vidrio, marco, herrajes e instalación aparte.",
     galleryNotice:
       "Imágenes referenciales de diseño moderno y repartición de paños (no corresponden a trabajos entregados). Las tres primeras muestran hojas abatibles con franjas horizontales de vidrio; las dos últimas muestran referencias de puerta corredera con panel lateral fijo (apertura corredera de cotización diferenciada; ver Puertas correderas). La cotización parte por la hoja de madera a medida; el vidrio (tipo y espesor), el marco, el panel lateral fijo, el riel, los tiradores y la instalación no se asumen incluidos y se confirman aparte al cotizar.",
     imageAlts: {
@@ -1396,7 +1450,30 @@ export const products: Product[] = [
       { label: "Material", value: "Madera nativa seca en cámara (especie confirmada al cotizar)" },
       { label: "Vidrio", value: "No se asume incluido ni hay catálogo fijo de cristales; se consulta y confirma al cotizar" },
       { label: "No se asume incluido", value: "Vidrio, marco, panel lateral fijo, riel, herrajes (bisagras, cerradura, tirador) ni instalación" },
-      { label: "Origen y despacho", value: "Fabricación en Chillán · Retiro en taller o envío cotizado por comuna (paga el comprador)" },
+      { label: "Origen y despacho", value: "Fabricación en Chillán · Retiro en taller o envío a regiones cotizado por comuna (paga el comprador)" },
+    ],
+    detailSectionsTitle: "Medidas, madera, instalación, cuidados y despacho de puertas con vidrio",
+    detailSections: [
+      {
+        heading: "Medidas del vano y repartición de paños",
+        body: "Cortamos la hoja al vano real de tu proyecto (70, 80 y 90 × 200 cm son solo medidas habituales de referencia en Chile). Al cotizar envía el ancho del vano arriba, al medio y abajo (quédate con el menor), el alto a ambos lados, el espesor, si es hoja simple o doble y una foto con la repartición de paños que buscas. Más detalle en la [guía de medidas y madera para puertas](/guias/medidas-y-madera-puertas).",
+      },
+      {
+        heading: "Madera nativa seca en cámara para interior o entrada",
+        body: "Trabajamos madera nativa seca en cámara (maderas nobles del sur de Chile), sin publicar un listado fijo de especies. Al cotizar confirmamos la especie y el acabado según el uso: una hoja interior (comedor, cocina, pasillo, estudio o baño) no lleva el mismo criterio que una entrada principal exterior, y no prometemos resistencia a la intemperie sin revisar el vano. Revisa [puertas de madera nativa](/puertas-madera-nativa).",
+      },
+      {
+        heading: "Instalación, vidrio, marco y tipo de apertura",
+        body: "La cotización parte por la hoja de madera abatible (con bisagras); si buscas una hoja corredera con vidrio como las dos referencias correderas de la galería, se cotiza aparte en [puertas correderas](/puertas-correderas). No tenemos catálogo fijo de cristales (ni termopanel ni templado de stock): vidrio, marco, panel lateral fijo, riel, herrajes e instalación no se asumen incluidos y se confirman aparte. Si prefieres una hoja interior sin protagonismo de vidrio, mira la [puerta interior de madera](/products/puerta-interior-de-madera).",
+      },
+      {
+        heading: "Cuidados de la madera y los junquillos",
+        body: "Limpia la superficie de madera y los junquillos con un paño seco o levemente húmedo sin empapar, secando de inmediato; evita que limpiavidrios con alcohol o amoníaco escurran sobre la madera o dañen el barniz. Si la puerta está en baño, cocina o entrada con mayor exposición, revisa periódicamente la terminación para mantener la protección.",
+      },
+      {
+        heading: "Despacho a regiones desde Chillán",
+        body: "Fabricamos en nuestro taller en Chillán (Ñuble) con retiro en taller o despacho a regiones de todo Chile. El despacho se cotiza aparte según tu comuna y lo paga el comprador.",
+      },
     ],
     breadcrumbTrail: [
       { name: "Puertas a medida", path: "/puertas-a-medida" },
@@ -1405,6 +1482,7 @@ export const products: Product[] = [
     whatsappFields: [
       "Quiero cotizar una puerta de madera con vidrio a medida (indicaré alto, ancho y espesor del vano, si es abatible o corredera, interior o entrada, hoja simple o doble, si consulto incluir vidrio o marco, comuna de despacho y foto de la repartición).",
     ],
+    relatedProductIds: ["puerta-interior-de-madera"],
     relatedLinks: [
       {
         href: "/puertas-de-madera-con-vidrio",
@@ -1412,9 +1490,9 @@ export const products: Product[] = [
         description: "Detalle de fabricación de hojas con paños de vidrio y qué revisar antes de cotizar.",
       },
       {
-        href: "/puertas-a-medida",
-        title: "Fábrica de puertas a medida",
-        description: "Taller propio en Chillán para puertas de hogar y negocio a medida.",
+        href: "/guias/medidas-y-madera-puertas",
+        title: "Guía de medidas y madera para puertas",
+        description: "Cómo medir vano y hoja antes de pedir tu cotización.",
       },
       {
         href: "/products/puerta-interior-de-madera",
@@ -1427,14 +1505,9 @@ export const products: Product[] = [
         description: "Si la hoja debe correr en riel (como las referencias correderas de la galería).",
       },
       {
-        href: "/puertas-exteriores",
-        title: "Puertas de entrada y exteriores",
-        description: "Criterios de madera y acabado cuando la puerta da al exterior.",
-      },
-      {
-        href: "/guias/medidas-y-madera-puertas",
-        title: "Guía de medidas y madera para puertas",
-        description: "Cómo medir vano y hoja antes de pedir tu cotización.",
+        href: "/puertas-a-medida",
+        title: "Fábrica de puertas a medida",
+        description: "Taller propio en Chillán para puertas de hogar y negocio a medida.",
       },
     ],
     faqs: [
@@ -1449,9 +1522,9 @@ export const products: Product[] = [
           "Sí. Partimos de la foto o croquis que nos envíes: franjas horizontales de vidrio, un paño arriba, varios paños repartidos o paño amplio, en hoja simple o doble. Te confirmamos la factibilidad en el taller junto con tus medidas.",
       },
       {
-        question: "¿Sirve para cocina, comedor interior o para la entrada exterior?",
+        question: "¿Qué madera usan y sirve para interior o para entrada exterior?",
         answer:
-          "Sí, pero debes indicar el uso al cotizar. Una puerta interior (cocina, comedor, escritorio o baño) no lleva el mismo criterio de madera y acabado que una puerta de entrada exterior. No prometemos resistencia a la intemperie sin ver el vano.",
+          "Trabajamos madera nativa seca en cámara (la especie se confirma al cotizar). Sirve para interior —cocina, comedor, escritorio o baño— y también para entrada exterior si lo indicas al cotizar, ya que cambia madera y acabado. No prometemos resistencia a la intemperie sin ver el vano.",
       },
       {
         question: "¿Por qué hay referencias de puerta corredera en la galería? ¿También las fabrican?",
@@ -1459,28 +1532,28 @@ export const products: Product[] = [
           "Esta ficha parte por hojas abatibles (con bisagras), pero también fabricamos hojas correderas de madera con vidrio a medida —como las dos últimas referencias de la galería con panel lateral fijo— y se cotizan aparte porque el sistema de apertura cambia. Si tu hoja corre, revisa [puertas correderas](/puertas-correderas) e indícalo al escribir; el riel y el panel fijo no se asumen incluidos.",
       },
       {
-        question: "¿Incluyen marco, herrajes, instalación o despacho?",
+        question: "¿Incluyen marco, herrajes, instalación o despacho a regiones?",
         answer:
-          "Marco, herrajes, riel, vidrio e instalación no se asumen incluidos y se confirman aparte si los pides. Fabricamos en Chillán con retiro en taller o despacho a todo Chile cotizado por comuna a cargo del comprador.",
+          "Marco, herrajes, riel, vidrio e instalación no se asumen incluidos y se confirman aparte si los pides. Fabricamos en Chillán con retiro en taller o despacho a regiones de todo Chile cotizado por comuna a cargo del comprador.",
       },
     ],
     seoTitle: "Puerta de Madera con Vidrio | Hoja a Medida",
     seoDescription:
-      "Hoja de madera nativa seca en cámara con paños de vidrio según tu referencia, para interior o entrada. Vidrio y marco aparte. Cotiza por WhatsApp.",
+      "Puerta de madera con vidrio a medida en madera nativa seca en cámara, para interior o entrada. Vidrio y marco aparte. Cotiza por WhatsApp.",
   },
   {
     id: "meson-de-madera-para-quincho",
     updatedAt: "2026-12-27",
     name: "Mesón de madera para quincho",
-    h1: "Mesón de madera maciza para quincho a medida",
+    h1: "Mesón de madera para quincho a medida",
     quoteOnly: true,
     excludeFromFeed: true,
     category: "Cubiertas",
     imageUrl: "/images/meson-cubierta-cuadrada.webp",
     shortPitch:
-      "Tablero y cubierta de madera maciza a medida en lenga austral o pino premium secos en cámara, para mesón de quincho, barra o cocina. Cotización por WhatsApp según largo, ancho, uso y comuna.",
+      "Mesón de madera para quincho fabricado a medida en Chillán, en lenga austral o pino premium secos en cámara, como tablero macizo para quincho, barra o cocina. Cotiza por WhatsApp según largo, ancho, uso y comuna.",
     description:
-      "Fabricamos el tablero o cubierta de madera maciza a medida para mesones de quincho, barras, islas y cubiertas de cocina en nuestro taller de Chillán. Trabajamos lenga austral y pino premium, seleccionados y secos en cámara para una mayor estabilidad dimensional; la madera y la terminación (barniz, aceite natural o sellado para exterior según corresponda) se confirman al cotizar de acuerdo con el uso y si el mesón quedará bajo techo, a medio techo o al aire libre. No publicamos largos estándar de stock: cortamos la cubierta según el largo y el ancho exactos de tu espacio (y el espesor que necesites). No prometemos resistencia al calor de la parrilla ni a la intemperie o lluvia; cuando el mesón queda expuesto al aire libre requiere sellado adecuado y mantención periódica (cada 6 a 12 meses según exposición). El encargo corresponde únicamente al tablero de madera: no es un quincho armado ni incluye muebles inferiores, base de concreto o metálica, parrilla, lavaplatos, taburetes ni instalación. Retiro en taller en Chillán o despacho a todo Chile cotizado por comuna a cargo del comprador. Revisa el alcance completo del servicio en [cubiertas a medida](/cubiertas-a-medida), las diferencias entre especies en la guía de [madera para mesón de quincho](/guias/madera-para-meson-quincho) y opciones para cocina en [muebles de cocina en Chillán](/muebles-de-cocina-chillan).",
+      "Fabricamos tu mesón de madera para quincho como cubierta o tablero macizo de tablones encolados a medida en nuestro taller de Chillán, ideal también para barras, islas y cubiertas de cocina. Trabajamos lenga austral y pino premium, seleccionados y secos en cámara para una mayor estabilidad dimensional; la madera y la terminación (barniz, aceite natural o sellado para exterior según corresponda) se confirman al cotizar de acuerdo con el uso y si el mesón quedará bajo techo, a medio techo o al aire libre. No publicamos largos estándar de stock: cortamos la cubierta según el largo y el ancho exactos de tu espacio (y el espesor que necesites). No prometemos resistencia al calor de la parrilla ni a la intemperie o lluvia; cuando el mesón queda expuesto al aire libre requiere sellado adecuado y mantención periódica (cada 6 a 12 meses según exposición). El encargo corresponde únicamente al tablero de madera: no es un quincho armado ni incluye muebles inferiores, base de concreto o metálica, parrilla, lavaplatos, taburetes ni instalación. Si tu proyecto también incluye escaleras en lenga o pino, revisa nuestros [peldaños de madera a medida](/products/peldanos-de-madera-a-medida). Retiro en taller en Chillán o despacho a regiones de todo Chile cotizado por comuna a cargo del comprador. Revisa el alcance completo del servicio en [cubiertas a medida](/cubiertas-a-medida), las diferencias entre especies en la guía de [madera para mesón de quincho](/guias/madera-para-meson-quincho) y opciones para cocina en [muebles de cocina en Chillán](/muebles-de-cocina-chillan).",
     features: [
       "Tablero de madera maciza a medida según largo, ancho y espesor de tu espacio",
       "Lenga austral o pino premium secos en cámara (confirmados al cotizar)",
@@ -1492,7 +1565,7 @@ export const products: Product[] = [
     productionNote: "Plazo según medidas y terminación, confirmado al cotizar",
     stockNote: "Fabricación a medida en Chillán · Cotización por WhatsApp según largo, ancho, uso y comuna.",
     priceDetail:
-      "Valor según largo, ancho, espesor, madera (lenga austral o pino premium), uso y acabado. Despacho cotizado por comuna a cargo del comprador.",
+      "Cotiza tu mesón de madera para quincho según largo, ancho, espesor, madera (lenga austral o pino premium) y uso. Despacho por comuna a cargo del comprador.",
     galleryNotice:
       "Imágenes referenciales de diseño y aplicación (no corresponden a trabajos entregados). Fabricamos únicamente la cubierta o tablero de madera a medida; no incluye quincho armado, muebles base, estructura de concreto, soportes, parrilla, lavaplatos, taburetes ni instalación.",
     imageAlts: {
@@ -1514,12 +1587,36 @@ export const products: Product[] = [
       { label: "Usos compatibles", value: "Mesón de quincho, barra, cubierta de cocina, isla o mesón comercial" },
       { label: "Acabado y exposición", value: "Se confirma al cotizar según si va bajo techo o al aire (no prometemos resistencia al calor ni a la intemperie)" },
       { label: "No incluye", value: "Quincho armado, muebles base, estructura de concreto o metal, parrilla, lavaplatos, taburetes ni instalación" },
-      { label: "Origen y despacho", value: "Fabricación en Chillán · Retiro en taller o envío cotizado por comuna (paga el comprador)" },
+      { label: "Origen y despacho", value: "Fabricación en Chillán · Retiro en taller o envío a regiones cotizado por comuna (paga el comprador)" },
+    ],
+    detailSectionsTitle: "Medidas, tipos de madera, instalación, cuidados y despacho del mesón",
+    detailSections: [
+      {
+        heading: "Medidas a pedido: largo, ancho y espesor",
+        body: "No publicamos largos estándar de stock: cortamos la cubierta al largo y ancho exactos de tu quincho, barra o cocina (como referencia general, en quinchos familiares suelen verse 200 a 250 cm de largo × 60 a 70 cm de ancho y espesores de 3 a 4 cm, pero tu espacio manda). Si ya tienes definido el espesor, súmalo al escribir; si no, lo revisamos contigo al cotizar.",
+      },
+      {
+        heading: "Tipos de madera: lenga austral o pino premium",
+        body: "Trabajamos dos maderas para cubiertas y mesones: lenga austral y pino premium, ambas seleccionadas y secas en cámara para mayor estabilidad. Cuál conviene se define al cotizar según el uso y el ambiente. Revisa la comparación en la guía de [madera para mesón de quincho](/guias/madera-para-meson-quincho). Si además buscas piezas para escalera en las mismas maderas, mira nuestros [peldaños de madera a medida](/products/peldanos-de-madera-a-medida).",
+      },
+      {
+        heading: "Instalación y alcance de la cubierta",
+        body: "El encargo corresponde únicamente a la cubierta o tablero de madera maciza a medida. No es un quincho armado ni incluye muebles inferiores, base de concreto o metal, soportes, parrilla, lavaplatos, taburetes ni instalación en terreno.",
+      },
+      {
+        heading: "Cuidados, mantención y límites de uso",
+        body: "No prometemos resistencia al calor directo de la parrilla ni a la intemperie o lluvia. Bajo techo se trabaja con barniz o aceite; si el mesón queda al aire libre necesita sellado para exterior y mantención periódica cada 6 a 12 meses según exposición. Limpia derrames de inmediato con paño seco o levemente húmedo sin abrasivos y utiliza protectores para evitar marcas de calor o humedad. Más recomendaciones en [cuidado de muebles de madera](/guias/cuidado-muebles-madera).",
+      },
+      {
+        heading: "Despacho a regiones desde Chillán",
+        body: "Fabricamos en nuestro taller familiar en Chillán (Ñuble) con retiro en taller o despacho a regiones de todo Chile. El despacho se cotiza aparte según tu comuna y lo paga el comprador.",
+      },
     ],
     breadcrumbTrail: [{ name: "Cubiertas a medida", path: "/cubiertas-a-medida" }],
     whatsappFields: [
       "Quiero cotizar un mesón de madera para quincho a medida (indicaré largo, ancho, espesor si lo tengo, uso —quincho bajo techo o al aire, barra o cocina—, preferencia entre lenga austral o pino premium, comuna de despacho y foto del espacio).",
     ],
+    relatedProductIds: ["peldanos-de-madera-a-medida"],
     relatedLinks: [
       {
         href: "/cubiertas-a-medida",
@@ -1532,24 +1629,19 @@ export const products: Product[] = [
         description: "Cómo elegir entre lenga austral y pino premium y qué considerar si va bajo techo o al aire.",
       },
       {
+        href: "/products/peldanos-de-madera-a-medida",
+        title: "Peldaños de madera a medida",
+        description: "Huellas macizas en lenga austral o pino premium para escaleras interiores.",
+      },
+      {
         href: "/muebles-de-cocina-chillan",
         title: "Muebles de cocina en Chillán",
         description: "Mesones, cubiertas e islas de madera a medida para cocina.",
       },
       {
-        href: "/guias/cotizar-muebles-a-medida",
-        title: "Cómo cotizar piezas a medida",
-        description: "Qué datos conviene ordenar si tu proyecto incluye varias piezas de madera.",
-      },
-      {
-        href: "/muebles-a-medida",
-        title: "Muebles a medida",
-        description: "Otras piezas fabricadas en madera desde nuestro taller en Chillán.",
-      },
-      {
-        href: "/kit-pergola",
-        title: "Kit pérgola",
-        description: "Uniones metálicas para pérgola (no incluye maderas).",
+        href: "/guias/cuidado-muebles-madera",
+        title: "Cómo cuidar muebles y cubiertas de madera",
+        description: "Limpieza, protección y mantención del barniz para conservar la superficie.",
       },
     ],
     faqs: [
@@ -1574,13 +1666,13 @@ export const products: Product[] = [
           "Sí. Cortamos el tablero a la medida que necesites para quincho, barra, cubierta de cocina, isla o mesón comercial. Revisa también [cubiertas a medida](/cubiertas-a-medida) y [muebles de cocina en Chillán](/muebles-de-cocina-chillan).",
       },
       {
-        question: "¿Qué datos envío para cotizar y cómo funciona el despacho?",
+        question: "¿Qué datos envío para cotizar y cómo funciona el despacho a regiones?",
         answer:
-          "Envía por WhatsApp largo, ancho (y espesor si ya lo tienes), uso (quincho bajo techo o al aire, barra o cocina), tu comuna y una foto del espacio o base actual. Fabricamos en Chillán con retiro en taller o despacho a todo Chile cotizado por comuna a cargo del comprador.",
+          "Envía por WhatsApp largo, ancho (y espesor si ya lo tienes), uso (quincho bajo techo o al aire, barra o cocina), tu comuna y una foto del espacio o base actual. Fabricamos en Chillán con retiro en taller o despacho a regiones de todo Chile cotizado por comuna a cargo del comprador.",
       },
     ],
     seoTitle: "Mesón de Madera para Quincho a Medida",
     seoDescription:
-      "Cubierta y tablero de madera maciza para mesón de quincho, barra o cocina en lenga austral o pino premium a medida. Cotiza largo y ancho por WhatsApp.",
+      "Mesón de madera para quincho a medida en lenga austral o pino premium secos en cámara. Cubierta para barra o cocina. Cotiza por WhatsApp.",
   },
 ];

@@ -43,6 +43,22 @@ function selectRelated(current: Product | undefined, category: string) {
     };
   }
 
+  if (current?.relatedProductIds && current.relatedProductIds.length > 0) {
+    const byId = new Map(visible.map((product) => [product.id, product]));
+    const picked = current.relatedProductIds
+      .map((id) => byId.get(id))
+      .filter((product): product is Product => Boolean(product));
+    if (picked.length > 0) {
+      const servicePath = getServiceCategoryPath(category);
+      return {
+        title: "Otras piezas a medida del taller",
+        subtitle: "Productos a medida fabricados en nuestro taller de Chillán con envío a regiones.",
+        href: servicePath ?? "/muebles-a-medida",
+        products: picked,
+      };
+    }
+  }
+
   const servicePath = getServiceCategoryPath(category);
   return {
     title: "También te puede interesar",

@@ -1062,7 +1062,7 @@ export const puertasLandingConfig: ServiceLandingConfig = {
     {
       href: "/products/puerta-de-madera-con-vidrio",
       title: "Ficha: puerta de madera con vidrio",
-      description: "Hoja abatible con paños para vidrio según tu referencia, para interior o entrada.",
+      description: "Hoja a medida con paños para vidrio según tu referencia, para interior o entrada.",
     },
     {
       href: "/puertas-interiores",
@@ -1438,7 +1438,7 @@ export const mueblesCocinaChillanLandingConfig: ServiceLandingConfig = {
       title: "Qué datos necesitas para cotizar muebles de cocina en Chillán",
       paragraphs: [
         "Para cotizar muebles de cocina a medida desde Chillán, envía por WhatsApp las medidas de las piezas que necesitas: largo, ancho y espesor del mesón o cubierta. Si es una isla, indica también la altura. Una foto de la cocina ayuda a entender el contexto (ubicación de toma de agua, encimera, ventanas) y proponer la mejor solución.",
-        "Indica también el tipo de pieza: mesón de trabajo, cubierta de isla, barra desayunador, o complementos como repisas. Si tienes preferencia de madera o terminación (barniz natural, teñido, aceite), menciónalo. Si no sabes, te orientamos según el uso y presupuesto. Fabricamos en Chillán y coordinamos envíos a tu comuna.",
+        "Indica también el tipo de pieza: mesón de trabajo, cubierta de isla, barra desayunador, o complementos como repisas. Si buscas una cubierta maciza en lenga austral o pino premium para barra o quincho, puedes revisar también la ficha de [mesón de madera para quincho](/products/meson-de-madera-para-quincho). Si tienes preferencia de madera o terminación (barniz natural, teñido, aceite), menciónalo. Si no sabes, te orientamos según el uso y presupuesto. Fabricamos en Chillán y coordinamos envíos a tu comuna.",
       ],
     },
   ],

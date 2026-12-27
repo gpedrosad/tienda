@@ -21,17 +21,20 @@ import {
 } from "@/lib/catalog";
 import {
   buildBreadcrumbSchema,
+  buildFaqPageSchema,
   buildProductOfferSchema,
   buildQuantitativeValue,
   buildSchemaGraph,
   clampMetaDescription,
   documentTitle,
+  organizationRef,
   SITE_NAME,
   DEFAULT_PRODUCTION_DAYS,
   MERCHANT_RETURN_DAYS,
   SITE_URL,
   WARRANTY_MONTHS,
 } from "@/lib/seo";
+import { getImageDimensions } from "@/lib/image-fit";
 import { faqAnswerText } from "@/lib/inline-link-text";
 import { InlineLinkedText, plainTextFromInlineLinks } from "@/lib/inline-links";
 import { COFFEE_TABLE_IDS, isDiningTableId, showsCoffeeTableGuide } from "@/lib/mesa-groups";
@@ -204,6 +207,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
   const gallery = galleryImagesForProduct(product);
   const primaryImage = gallery[0] ?? product.imageUrl;
+  const primaryDimensions = primaryImage ? getImageDimensions(primaryImage) : undefined;
   const shortPitch = getShortPitch(product);
   const seo = getProductSeo(product, shortPitch);
   const description = clampMetaDescription(seo.description);
@@ -229,6 +233,9 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
             images: [
               {
                 url: primaryImage,
+                ...(primaryDimensions
+                  ? { width: primaryDimensions[0], height: primaryDimensions[1] }
+                  : {}),
                 alt: imageAlt,
               },
             ],
@@ -239,7 +246,19 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
       card: "summary_large_image",
       title: fullTitle,
       description,
-      ...(primaryImage ? { images: [primaryImage] } : {}),
+      ...(primaryImage
+        ? {
+            images: [
+              {
+                url: primaryImage,
+                ...(primaryDimensions
+                  ? { width: primaryDimensions[0], height: primaryDimensions[1] }
+                  : {}),
+                alt: imageAlt,
+              },
+            ],
+          }
+        : {}),
     },
   };
 }
@@ -330,35 +349,61 @@ export default async function ProductPage({ params }: ProductPageProps) {
     .map((img) => (img.startsWith("http") ? img : `${origin}${img}`));
   const dimensionsCm = extractProductDimensionsCm(product);
 
-  const productSchema = {
-    "@type": "Product",
-    "@id": `${canonicalUrl}#product`,
-    url: canonicalUrl,
-    name: productH1,
-    ...(allProductImages.length > 0 ? { image: allProductImages } : {}),
-    description: plainTextFromInlineLinks(productDescription),
-    sku: productId,
-    category: product.category,
-    ...(product.material ? { material: product.material } : {}),
-    ...(dimensionsCm.width !== undefined
-      ? { width: buildQuantitativeValue(dimensionsCm.width, "CMT") }
-      : {}),
-    ...(dimensionsCm.depth !== undefined
-      ? { depth: buildQuantitativeValue(dimensionsCm.depth, "CMT") }
-      : {}),
-    ...(dimensionsCm.height !== undefined
-      ? { height: buildQuantitativeValue(dimensionsCm.height, "CMT") }
-      : {}),
-    brand: {
-      "@type": "Brand",
-      name: SITE_NAME,
-    },
-    ...(offer ? { offers: offer } : {}),
-  };
+  // En fichas solo a cotizar (sin precio ni offers) usamos Service —igual que /kit-pergola y las landings—
+  // para evitar el error de validación de Google Rich Results sobre Product sin offers/review/aggregateRating.
+  const primaryEntitySchema = hasPrice
+    ? {
+        "@type": "Product",
+        "@id": `${canonicalUrl}#product`,
+        url: canonicalUrl,
+        name: productH1,
+        ...(allProductImages.length > 0 ? { image: allProductImages } : {}),
+        description: plainTextFromInlineLinks(productDescription),
+        sku: productId,
+        category: product.category,
+        ...(product.material ? { material: product.material } : {}),
+        ...(dimensionsCm.width !== undefined
+          ? { width: buildQuantitativeValue(dimensionsCm.width, "CMT") }
+          : {}),
+        ...(dimensionsCm.depth !== undefined
+          ? { depth: buildQuantitativeValue(dimensionsCm.depth, "CMT") }
+          : {}),
+        ...(dimensionsCm.height !== undefined
+          ? { height: buildQuantitativeValue(dimensionsCm.height, "CMT") }
+          : {}),
+        brand: {
+          "@type": "Brand",
+          name: SITE_NAME,
+        },
+        ...(offer ? { offers: offer } : {}),
+      }
+    : {
+        "@type": "Service",
+        "@id": `${canonicalUrl}#service`,
+        url: canonicalUrl,
+        name: productH1,
+        serviceType: product.name,
+        ...(allProductImages.length > 0 ? { image: allProductImages } : {}),
+        description: plainTextFromInlineLinks(productDescription),
+        category: product.category,
+        provider: organizationRef(),
+        areaServed: {
+          "@type": "Country",
+          name: "Chile",
+        },
+        audience: [
+          { "@type": "Audience", audienceType: "Particulares" },
+          { "@type": "Audience", audienceType: "Empresas" },
+        ],
+      };
+
+  const faqSchema =
+    product.faqs && product.faqs.length > 0 ? buildFaqPageSchema(product.faqs) : null;
 
   const structuredData = buildSchemaGraph(
-    productSchema,
+    primaryEntitySchema,
     buildBreadcrumbSchema(breadcrumbItems),
+    faqSchema,
   );
 
   const trustItems = hasPrice
@@ -580,6 +625,31 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
         </section>
 
+        {product.detailSections && product.detailSections.length > 0 ? (
+          <section className="border-t border-line bg-canvas">
+            <div className="mx-auto max-w-6xl px-4 py-14 md:py-20">
+              <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink">
+                {product.detailSectionsTitle ?? `Medidas, madera, instalación, cuidados y despacho`}
+              </h2>
+              <div className="mt-8 grid gap-6 md:grid-cols-2">
+                {product.detailSections.map((section) => (
+                  <article
+                    key={section.heading}
+                    className="rounded-2xl border border-line bg-white p-6"
+                  >
+                    <h3 className="font-display text-lg md:text-xl font-medium tracking-tight text-ink">
+                      {section.heading}
+                    </h3>
+                    <p className="mt-3 text-sm md:text-base leading-relaxed text-ink/80">
+                      <InlineLinkedText text={section.body} />
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
+
         <section className="bg-ink text-white">
           <div className="mx-auto max-w-6xl px-4 py-14 md:py-20">
             <div className="mb-8 max-w-2xl">
@@ -654,8 +724,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
             {activeFaqItems.map((item) => (
               <details key={item.question} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base md:text-lg font-medium tracking-tight text-ink">
-                  {item.question}
-                  <span className="text-wood transition-transform group-open:rotate-180">⌄</span>
+                  <h3 className="font-display text-base md:text-lg font-medium tracking-tight text-ink">
+                    {item.question}
+                  </h3>
+                  <span aria-hidden="true" className="text-wood transition-transform group-open:rotate-180">⌄</span>
                 </summary>
                 <p className="mt-3 max-w-3xl text-sm md:text-base leading-relaxed text-ink-muted">
                   {product.faqs ? (

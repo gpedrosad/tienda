@@ -131,7 +131,7 @@ export default function ProductGallery({
               <ProductImage
                 src={imageSrc}
                 alt={altFor(index)}
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 52vw, 660px"
                 frameRatio={{ base: 1, sm: desktopRatio }}
                 priority={index === 0}
               />
