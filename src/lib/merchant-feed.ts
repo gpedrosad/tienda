@@ -503,6 +503,7 @@ export const EXCLUDED_FROM_FEED_IDS = new Set([
   "peldanos-de-madera-a-medida",
   "puerta-interior-de-madera",
   "puerta-de-madera-con-vidrio",
+  "meson-de-madera-para-quincho",
 ]);
 
 export function isExcludedFromFeed(product: Pick<Product, "id" | "handle" | "quoteOnly" | "excludeFromFeed">) {

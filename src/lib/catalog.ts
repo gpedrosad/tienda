@@ -25,6 +25,7 @@ export const CATEGORY_PRIORITY = [
 export const SERVICE_CATEGORY_PATHS: Record<string, string> = {
   Peldaños: "/peldanos-a-medida",
   Puertas: "/puertas-a-medida",
+  Cubiertas: "/cubiertas-a-medida",
 };
 
 export function getServiceCategoryPath(category: string): string | undefined {

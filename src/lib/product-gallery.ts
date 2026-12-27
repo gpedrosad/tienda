@@ -191,6 +191,13 @@ export const productImagesById: Record<string, string[]> = {
     "/images/puerta-vidrio-pino-estudio.webp",
     "/images/puerta-vidrio-cuadrada.webp",
   ],
+  "meson-de-madera-para-quincho": [
+    "/images/meson-quincho-lenga-hero.webp",
+    "/images/meson-barra-quincho-taburetes.webp",
+    "/images/meson-cubierta-cocina.webp",
+    "/images/meson-detalle-canto-veta.webp",
+    "/images/meson-cubierta-cuadrada.webp",
+  ],
 };
 
 export function galleryImagesForProduct(product: Product): string[] {

@@ -692,7 +692,7 @@ export const cubiertasLandingConfig: ServiceLandingConfig = {
       title: "Mesones de madera para quinchos",
       paragraphs: [
         "Si buscas un [mesón de madera para quincho](/guias/madera-para-meson-quincho), lo fabricamos como cubierta a medida: tablero de madera según el largo y el ancho de tu espacio. Un mesón de quincho bien hecho resiste el uso diario y le da carácter al espacio. No es un quincho armado ni incluye estructura, parrilla o instalación.",
-        "Para cotizar bien tu mesón para quincho, indica si queda bajo techo o al aire libre, el largo y el ancho (y el espesor si ya lo tienes), la comuna y una foto del vano o del mesón actual. El tipo de madera y el acabado se confirman en la respuesta según el uso; no afirmamos resistencia al calor o a la lluvia sin ver el contexto.",
+        "Para cotizar bien tu mesón para quincho, indica si queda bajo techo o al aire libre, el largo y el ancho (y el espesor si ya lo tienes), la comuna y una foto del vano o del mesón actual. El tipo de madera y el acabado se confirman en la respuesta según el uso; no afirmamos resistencia al calor o a la lluvia sin ver el contexto. Si quieres ver la especificación resumida del tablero y cotizar directo, entra a la [ficha de mesón de madera para quincho](/products/meson-de-madera-para-quincho).",
       ],
       bullets: [
         "Largo y ancho del mesón (cm)",
@@ -710,6 +710,11 @@ export const cubiertasLandingConfig: ServiceLandingConfig = {
     },
   ],
   relatedLinks: [
+    {
+      href: "/products/meson-de-madera-para-quincho",
+      title: "Ficha: mesón de madera para quincho",
+      description: "Tablero de lenga austral o pino premium a medida, solo a cotizar por WhatsApp.",
+    },
     {
       href: "/guias/cotizar-muebles-a-medida",
       title: "Cómo cotizar a medida",

@@ -16,7 +16,7 @@ const doorClusterLinks: LandingRelatedLink[] = [
   {
     href: "/products/puerta-de-madera-con-vidrio",
     title: "Ficha: puerta de madera con vidrio",
-    description: "Hoja abatible con paños para vidrio según tu referencia, para interior o entrada.",
+    description: "Hoja a medida con paños para vidrio según tu referencia, para interior o entrada.",
   },
   {
     href: "/puertas-a-medida",
