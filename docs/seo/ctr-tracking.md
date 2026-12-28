@@ -98,3 +98,21 @@ Medir el 2026-11-22. Variante aplicada: la de `after` / `recommended` del encarg
 - **H1:** Peldaños a medida para escaleras (sin cambio)
 - **Medir el:** 2026-11-22
 - **Resultado:** (pendiente)
+
+## 2026-12-28 — Corrida combinada (Claude Opus 5.6 vía Orca, effort high)
+
+### Bloque A — CTR (congeladas hasta 2027-01-04; medir 14 d el 2027-01-11)
+- `/guias/medidas-y-madera-puertas` (`src/lib/door-guide.ts`): 28d 11/4.616 (0,24 %, p4,7; score 219,8). Queries: «cuanto mide una puerta», «medidas de puertas».
+  - Title: «Medidas de puertas en Chile y qué madera usar | Idea Madera» → «Medidas de Puertas de Madera: Cómo Medir tu Vano» (48).
+  - Meta: «¿Cuánto mide una puerta? Depende de tu vano. Aprende a medir ancho, alto y espesor para puertas interiores o de entrada, y cotiza la tuya por WhatsApp.» (151).
+  - H1 sin cambios. `updatedAt: 2026-12-28`.
+- `/guias/medidas-mesa-comedor` (`src/lib/guides.ts`): 28d 9/5.324 (0,17 %, p6,8; medición 14d del lote 11/12 cerró en 0,17 % / 7d 0,28 %, por debajo de 0,40 % → reintento). Queries: «altura mesa comedor» (0/168 p12,8), «altura de mesa comedor» (1/126 p13,2).
+  - Title: «Altura y medidas de mesa de comedor: tabla por personas» → «Medidas y Altura de Mesa de Comedor: Cómo Elegir» (48).
+  - Meta: «Mide tu comedor, cuenta cuántas personas se sientan y elige largo, ancho y altura de la mesa sin bloquear el paso. ¿Otra medida? Cotiza por WhatsApp.» (149).
+  - H1 sin cambios. `updatedAt: 2026-12-28`.
+
+### Bloque B — Contenido
+- **CREATE:** omitido (molduras/cornisas prohibidas; resto con página propia).
+- **BOOST `/mesas-de-comedor-a-medida`** (`src/lib/ronda2-landings.ts`): 28d 7/381 (1,84 %, p13,2; 7d 93 vs p7 66, +41 %). Query: «mesas a medida». Nueva sección «Mesas a medida: cuándo conviene y cuándo basta el catálogo» con enlaces a Ferrara, Novara, colección de mesas y guía de madera + 2 FAQs (otra medida de catálogo y despacho por comuna). Sin cambios en title/meta/H1.
+- **ADJUST:** `src/lib/collection-seo.ts` ya enlazaba a `/mesas-de-comedor-a-medida` en el párrafo 3.
+

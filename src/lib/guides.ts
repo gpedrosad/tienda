@@ -319,10 +319,10 @@ export const cuidadoMueblesGuideConfig: GuideConfig = {
 
 export const medidasMesaGuideConfig: GuideConfig = {
   canonicalPath: "/guias/medidas-mesa-comedor",
-  updatedAt: "2026-12-11",
-  pageTitle: "Altura y medidas de mesa de comedor: tabla por personas",
+  updatedAt: "2026-12-28",
+  pageTitle: "Medidas y Altura de Mesa de Comedor: Cómo Elegir",
   pageDescription:
-    "¿Cuánto mide una mesa de comedor? Tabla de largo y ancho según cuántas personas se sientan, mesa rectangular o redonda, altura y circulación.",
+    "Mide tu comedor, cuenta cuántas personas se sientan y elige largo, ancho y altura de la mesa sin bloquear el paso. ¿Otra medida? Cotiza por WhatsApp.",
   keywords: [
     "medidas mesa comedor",
     "tamaño mesa comedor",
