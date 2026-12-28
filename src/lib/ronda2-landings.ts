@@ -642,6 +642,14 @@ export const mesasComedorAMedidaLandingConfig: ServiceLandingConfig = {
         "[Mesa Trípode redonda negra](/products/mesa-tripode-redonda-negra): Ø150×75 cm, barniz negro",
       ],
     },
+    {
+      title: "Mesas a medida: cuándo conviene y cuándo basta el catálogo",
+      paragraphs: [
+        "Si una mesa del catálogo cabe en tu comedor y te gusta su forma, parte por ahí: ya tiene foto, medidas y precio publicados. Puedes comparar la [mesa redonda Ferrara](/products/mesa-comedor-redonda-ferrara), la [mesa redonda Novara](/products/mesa-comedor-redonda-novara) y el resto de la [colección de mesas](/collections/mesas).",
+        "Una mesa a medida tiene sentido cuando el largo, el ancho o el diámetro publicado no calza con tu espacio, o cuando necesitas otra terminación. También puedes usar un modelo del catálogo como referencia y pedirnos que coticemos otra medida.",
+        "Si todavía no decides la madera, la [guía de madera para muebles](/guias/madera-para-muebles) explica cómo elegir entre lenga austral y pino premium según el uso.",
+      ],
+    },
   ],
   stepsTitle: "Cómo cotizar una mesa de comedor a medida",
   steps: [
@@ -698,6 +706,16 @@ export const mesasComedorAMedidaLandingConfig: ServiceLandingConfig = {
       question: "¿Qué medida sirve para 8 personas?",
       answer:
         "Para 6 a 8 personas, la guía de medidas de mesa de comedor usa 200×100 cm o Ø140 cm. La Mesa de comedor Trípode de 220×100×75 cm dice que es ideal para 6 a 8 comensales. Una medida especial se cotiza: el precio no está en esta página.",
+    },
+    {
+      question: "¿Puedo pedir una mesa del catálogo en otra medida?",
+      answer:
+        "Sí, se puede cotizar. Dinos qué modelo te gusta, qué medida necesitas y cuántas personas la van a usar. El precio publicado corresponde a la medida de la ficha, así que la medida especial se cotiza aparte.",
+    },
+    {
+      question: "¿El despacho de una mesa a medida está incluido?",
+      answer:
+        "No. El despacho se cotiza según tu comuna y lo paga el comprador. Incluye la comuna en tu primer mensaje para cotizarlo junto con la mesa.",
     },
   ],
   relatedLinks: [

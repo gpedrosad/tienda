@@ -4,10 +4,10 @@ export const doorGuidePath = "/guias/medidas-y-madera-puertas";
 
 export const medidasMaderaPuertasGuideConfig: GuideConfig = {
   canonicalPath: doorGuidePath,
-  updatedAt: "2026-12-09",
-  pageTitle: "Medidas de puertas en Chile y qué madera usar | Idea Madera",
+  updatedAt: "2026-12-28",
+  pageTitle: "Medidas de Puertas de Madera: Cómo Medir tu Vano",
   pageDescription:
-    "Hojas de 70, 75, 80 y 90 × 200 cm se ven seguido en Chile. Cómo medir el vano y elegir madera para interior o exterior. Cotiza a medida.",
+    "¿Cuánto mide una puerta? Depende de tu vano. Aprende a medir ancho, alto y espesor para puertas interiores o de entrada, y cotiza la tuya por WhatsApp.",
   keywords: [
     "medidas estándar de puertas",
     "medidas de puertas de madera",
