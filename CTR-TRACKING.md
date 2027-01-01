@@ -3,6 +3,16 @@
 Registro de cambios hechos para ganar el clic. Las métricas «antes» salen del encargo (Search Console), no de un pull nuevo de este entorno.
 
 
+## 2027-01-01 — CTR veladores, perchero Verona y mesa Nido Cruz chica (medir 2027-01-15)
+
+Modelo: claude-opus-5-6 vía Orca. Baseline GSC 28d 2026-12-03..30.
+
+| URL | Query | Impr | Clics | CTR | Pos | Cambio |
+|---|---|---|---|---|---|---|
+| /collections/veladores | veladores de madera (0/1155 p3,5) | 1909 | 6 | 0,31 % | 7,3 | title + meta |
+| /products/perchero-madera-verona | perchero de madera (0/238 p1,4) | 397 | 1 | 0,25 % | 2,3 | seoTitle + seoDescription nuevos |
+| /products/mesa-centro-nido-cruz-chica | mesa chica (0/166 p3,3) | 389 | 2 | 0,51 % | 3,8 | title + meta |
+
 ## 2026-12-25 — Seguimiento CTR velador / kit pérgola + BOOST puertas correderas
 
 **Baseline GSC 28 días:** 2026-11-26 a 2026-12-23. **Despliegue:** 2026-12-25.
