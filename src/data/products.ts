@@ -373,7 +373,7 @@ export const products: Product[] = [
   },
   {
     id: "perchero-madera-verona",
-    updatedAt: "2026-06-15",
+    updatedAt: "2027-01-01",
     name: "Perchero de madera modelo Verona",
     price: 149990,
     category: "Percheros",
@@ -388,6 +388,9 @@ export const products: Product[] = [
       "Combina con muebles Idea Madera",
     ],
     dimensions: { width: "90 cm", depth: "45 cm", height: "180 cm" },
+    seoTitle: "Perchero de Madera Maciza Verona 90×180 cm",
+    seoDescription:
+      "Perchero de madera maciza con barniz natural: 90 cm de ancho, 45 de fondo y 180 de alto. $149.990, hecho en Chillán. Cotiza el despacho por WhatsApp.",
     material: "Madera maciza",
     finish: "Barniz natural",
     productionDays: 15,
@@ -1027,7 +1030,7 @@ export const products: Product[] = [
   },
   {
     id: "mesa-centro-nido-cruz-chica",
-    updatedAt: "2026-11-04",
+    updatedAt: "2027-01-01",
     name: "Mesa de Centro Nido Cruz Chica",
     price: 189990,
     category: "Mesas",
@@ -1043,13 +1046,13 @@ export const products: Product[] = [
     ],
     material: "Madera tono roble",
     productionDays: 15,
-    seoTitle: "Mesa de Centro Nido Cruz Chica",
+    seoTitle: "Mesa de Centro Chica de Madera Nido Cruz",
     seoDescription:
-      "Mesa de centro redonda Nido Cruz, la chica del set. Sirve como auxiliar junto al sofá. $189.990. Cotiza por WhatsApp.",
+      "Mesa chica de centro en madera tono roble, redonda, con base en cruz. Va sola junto al sofá o bajo la mesa grande del set. $189.990. Cotiza por WhatsApp.",
   },
   {
     id: "separador-ambientes-listones",
-    updatedAt: "2026-11-04",
+    updatedAt: "2027-01-01",
     name: "Separador de ambientes de listones",
     price: 149990,
     priceNote: "por metro lineal",
@@ -1069,6 +1072,17 @@ export const products: Product[] = [
     ],
     material: "Madera sólida",
     finish: "Tono roble natural o nogal",
+    detailSectionsTitle: "Cómo preparar tu separador de ambientes de madera",
+    detailSections: [
+      {
+        heading: "Separador de ambientes de madera: cómo medir el espacio",
+        body: "Mide en centímetros el ancho que quieres cubrir y el alto de piso a cielo. Toma el alto en los dos extremos, porque el piso o el cielo pueden no estar parejos. El ancho define el valor, ya que el precio es por metro lineal, y el alto llega hasta 2,6 m. Si tu cielo es más alto, cuéntalo antes de cotizar para revisar el caso. La instalación se cotiza aparte. El despacho se cotiza según tu comuna y lo paga el comprador.",
+      },
+      {
+        heading: "Separador de listones de madera: qué definir antes de encargarlo",
+        body: "Marca en el piso la línea donde iría el separador y revisa que quede paso libre y que no tope con puertas, interruptores ni muebles. Después elige el tono, roble natural o nogal, mirando el piso y los muebles que ya tienes. La sección del listón y la separación entre ellos se confirman según el vano. Para cotizar por WhatsApp, manda las medidas, una foto del espacio y tu comuna. Puedes ver dónde se usa en [separadores de ambientes](/collections/separadores) o cotizar otra pieza en [muebles a medida](/muebles-a-medida).",
+      },
+    ],
     productionDays: 15,
     seoTitle: "Separador de Ambientes de Listones",
     seoDescription:

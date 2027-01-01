@@ -1,6 +1,24 @@
 # SEO Changelog — Idea Madera
 
 
+## 2027-01-01 — Corrida combinada (Claude Opus 5.6 vía Orca, effort high)
+
+GSC al 2026-12-30 (28d 2026-12-03..30). Modelo: claude-opus-5-6 (effort high, suscripción contacto, vía Orca). Aplicado y verificado por Grok Bot (build OK, render local OK).
+
+### Bloque A — CTR (title + meta, H1 igual; medir 2027-01-15)
+- `/collections/veladores` (28d 6/1909, 0,31 %, p7,3; «veladores de madera» 0/1155 p3,5): title «Veladores de madera: modelos y medidas» → «Veladores de Madera: Cubo y Lenga con Cajón»; meta sin «medidas» (intención de /guias/medidas-velador), con los dos modelos reales.
+- `/products/perchero-madera-verona` (1/397, 0,25 %, p2,3; «perchero de madera» 0/238 p1,4): primer seoTitle/seoDescription propios con material, medidas y precio de la ficha.
+- `/products/mesa-centro-nido-cruz-chica` (2/389, 0,51 %, p3,8; «mesa chica» 0/166 p3,3): title «Mesa de Centro Chica de Madera Nido Cruz» y meta con «mesa chica de centro en madera».
+
+### Bloque B — Contenido
+- CREATE: omitido (candidatas ya tienen página o son molduras/cornisas, vetadas).
+- BOOST `/products/separador-ambientes-listones` (28d 23/545, p9,9; 7d 76 → 193 impr): 2 secciones (cómo medir el espacio; qué definir antes de encargarlo) con datos ya publicados en la ficha (metro lineal, alto hasta 2,6 m, instalación aparte, despacho por comuna pagado por el comprador) + enlaces a /collections/separadores y /muebles-a-medida. Medir 2027-01-15.
+
+### Mediciones
+- `/guias/elegir-sillas-madera-comedor` (boost 16/12, 14 d): 1/443 0,23 % p9,2 → 4/482 0,83 % p7,2 — mejora (muestra chica); medir 28 d el 2027-01-13.
+- `/puertas-correderas` (boost 02/12, 28 d): 8/648 1,23 % p8,9 → 20/1424 1,40 % p11,8 — más volumen, CTR sin cambio claro.
+- `/collections/veladores` (contenido 18/12): 0/583 en los últimos 14 d — peor → reintento de snippet hoy.
+
 ## 2026-12-28 — Corrida combinada (Claude Opus 5.6 vía Orca, effort high)
 
 ### Bloque A — CTR (congeladas hasta 2027-01-04; medir 14 d el 2027-01-11)
